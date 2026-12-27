@@ -1,0 +1,1820 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102442">
+<title>SectionLab | Airfoil analysis</title>
+<style>:root{--ink:#122543;--muted:#586b85;--blue:#1d60eb;--line:#dae2ee;--bg:#f2f5fa;--white:#fff;--soft:#edf4ff;--orange:#ae5809;--rail:clamp(288px,22.4vw,346px);--head:68px;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-size:1rem;line-height:1.42}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;cursor:pointer;font-weight:550;font-size:.875rem;border:0;border-radius:8px;background:none;padding:8px 12px;transition:background .15s,color .15s}
+button:hover{background:#edf2fa}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #5092ff;outline-offset:2px}
+button:disabled{cursor:default;opacity:.48}
+button.active{color:var(--blue)}
+button svg,h2 svg{flex:none}
+i[data-i]{display:inline-block;width:18px}
+sub{font-size:70%;line-height:0}
+button sub{margin:7px 0 0 -6px}
+[hidden]{display:none!important}
+.plain{padding:7px;color:var(--muted)}
+.outline{border:1px solid #cbd6e5;background:#fff}
+.primary{background:var(--blue);color:#fff;border:1px solid transparent;border-radius:9px;min-height:40px;box-shadow:0 2px 3px #0649b31c}
+.primary:hover{background:#104dcc}
+.text{color:var(--blue);padding:5px 3px}
+.text:hover{background:var(--soft)}
+.red{color:#b43327}
+.wide,select,textarea{width:100%}
+header,nav,.tools,.brand,.row,.seg,h2,.tabs,.plothead,.sceneTools,.switch,.swatch,.legend,.status,.eltitle{display:flex;align-items:center}
+header{height:var(--head);padding:0 25px 0 23px;background:white;border-bottom:1px solid var(--line);gap:24px;position:relative;z-index:10}
+.brand{font-size:1.36rem;letter-spacing:-.85px;font-weight:730;gap:9px;width:calc(var(--rail) - 26px)}
+nav{height:100%;gap:14px}
+nav button,.tabs button{height:100%;border-radius:0;color:var(--muted);border-bottom:3px solid transparent;padding:3px 13px 0;font-size:.93rem;gap:9px}
+nav button:hover,.tabs button:hover{background:#f5f8fc}
+nav button.active,.tabs button.active{border-bottom-color:var(--blue)}
+.tools{margin-left:auto;gap:13px}
+.tools .outline{padding:9px 14px}
+.app{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);height:calc(100dvh - var(--head))}
+aside{background:#fff;display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
+.scroll,main{overflow:auto;scrollbar-width:thin;scrollbar-color:#c1ccdb transparent}
+.scroll{flex:1}
+section,.runbox{padding:20px 22px}
+section+section,.runbox{border-top:1px solid var(--line)}
+.runbox{padding-block:13px 17px}
+.runbox .row{margin-bottom:11px}
+#run{height:44px;font-size:.94rem}
+.row,.plothead,.sceneTools{justify-content:space-between;gap:10px}
+.row.compact{gap:4px}
+h1,h2,h3,p{margin:0}
+h1{font-size:1.45rem;letter-spacing:-.6px}
+h2{font-size:1rem;letter-spacing:-.26px;gap:9px;font-weight:650}
+h2 svg{color:#3e5674}
+h3{font-size:.94rem;margin:16px 0 8px}
+select,input[type=number],input[type=text],textarea{background:#fff;border:1px solid #cfd9e6;border-radius:7px;min-height:36px;padding:7px 10px;font-size:.89rem;line-height:1.35;outline-offset:1px;font-variant-numeric:tabular-nums}
+input[type=number]{appearance:textfield;-moz-appearance:textfield;width:100%}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input:invalid{border-color:#d0594d}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='14' height='14' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23485f7d' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:30px;cursor:pointer}
+#config{margin:13px 0 9px;font-weight:550;min-height:39px}
+#elements{display:grid;gap:3px}
+.element{border-radius:8px;border:1px solid transparent}
+.eltitle{width:100%;padding:8px 6px;gap:10px;justify-content:flex-start}
+.eltitle b{flex:1;text-align:left;font-weight:580}
+.eltitle .meta{color:var(--muted);font-size:.81rem;font-weight:450}
+.eltitle svg:last-child{color:#7587a0}
+.element.open{background:#f5f8fe;border-color:#d2e0f3}
+.element.open .eltitle{color:var(--blue)}
+.elbody{padding:4px 11px 12px}
+.elbody input,.elbody select,.dialogGrid input{width:100%}
+#add{margin-top:7px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+label,.label{display:block;font-size:.875rem;color:#405470;font-weight:500}
+label input:not([type=checkbox]),label select{margin-top:5px}
+#mode{margin:16px 0}
+.seg{gap:2px;border-radius:8px;padding:3px;background:#eaf0f7}
+.seg button{border-radius:6px;flex:1;color:var(--muted);padding:6px 12px;min-height:30px}
+.seg.small button{font-size:.85rem;padding-inline:4px}
+.seg button.active{background:white;color:var(--ink);box-shadow:0 1px 3px #0f30551f}
+.control{margin-top:12px}
+.control label{color:#324561}
+.withunit{position:relative;width:87px;flex-shrink:0}
+.withunit input{padding:5px 21px 5px 6px;text-align:right;min-height:32px;font-weight:550}
+.withunit span{position:absolute;right:8px;top:6px;font-size:.83rem;color:var(--muted);pointer-events:none}
+.withunit.blank input{padding-right:9px}
+input[type=range]{width:100%;margin:8px 0 0;height:14px;appearance:none;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--blue) var(--val),#dde5f0 var(--val));border-radius:10px}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:#fff;border:2.5px solid var(--blue);box-shadow:0 1px 3px #2549804a;width:14px;height:14px;border-radius:100%;margin-top:-5px}
+input[type=range]::-moz-range-track{height:4px;background:linear-gradient(to right,var(--blue) var(--val),#dde5f0 var(--val));border-radius:10px}
+input[type=range]::-moz-range-thumb{background:white;border:2.5px solid var(--blue);width:12px;height:12px;border-radius:50%}
+.switch{cursor:pointer;gap:9px;position:relative}
+.switch input{position:absolute;opacity:0;width:30px}
+.switch span{width:32px;background:#bdc9d9;padding:3px;border-radius:20px}
+.switch span:before{display:block;content:"";background:#fff;width:13px;height:13px;border-radius:50%;transition:transform .15s}
+.switch input:checked+span{background:var(--blue)}
+.switch input:checked+span:before{transform:translateX(13px)}
+.switch input:focus-visible+span{outline:2px solid #77a2fb}
+#settingsToggle{padding:0;color:var(--ink)}
+#settingsToggle[aria-expanded=true]>svg{transform:rotate(180deg)}
+#advanced{margin:12px 0}
+#advanced .switch{margin:14px 0}
+#summary{margin:8px 0 0}
+.muted{color:var(--muted)}
+.smallprint{font-size:.807rem;line-height:1.5}
+main{padding:20px 23px 28px;min-width:0}
+#analysis,#polars,#design{display:grid;gap:16px;max-width:1900px;margin:auto}
+.card{border:1px solid var(--line);background:white;border-radius:12px;min-width:0;box-shadow:0 2px 4px #12324804}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);padding:17px 0}
+.metric{padding:0 clamp(14px,1.65vw,32px);border-left:1px solid var(--line);line-height:1.15;min-width:0}
+.metric:first-child{border-left:none}
+.metric .label{font-size:.865rem;white-space:nowrap;color:var(--muted)}
+.metric strong{display:block;margin-top:7px;font-size:clamp(1.35rem,2vw,2.05rem);font-weight:630;letter-spacing:-.7px;font-variant-numeric:tabular-nums}
+.metric:first-child strong{color:var(--blue)}
+.metric small{color:var(--orange);margin-left:5px;font-size:.75rem}
+#scene{background:#08233f;position:relative;overflow:hidden;border-radius:12px;height:clamp(304px,39vh,585px);color:white;isolation:isolate;min-width:0}
+#scene.full{position:fixed;inset:0;z-index:100;height:100dvh;border-radius:0}
+#field,#motion{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#field{cursor:grab}
+#motion{pointer-events:none}
+.sceneTools{position:absolute;top:15px;left:16px;right:16px;pointer-events:none}
+.dark{background:#071c35d9;backdrop-filter:blur(8px);border:1px solid #d4e8ff38;pointer-events:all;box-shadow:0 1px 4px #00224225}
+.dark button{color:#e4efff;padding:6px 12px;font-size:.85rem}
+.dark button:hover{background:#ffffff22}
+.dark button.active{color:#fff;background:#ffffff30;box-shadow:none}
+#overlays button,#zoom button{padding:6px 8px}
+#overlays button.active{color:#8de4ff;background:#2b88c44a}
+#zoom{position:absolute;right:16px;top:50%;transform:translateY(-50%);flex-direction:column}
+.scale,#readout,#fieldStatus{position:absolute;bottom:16px;color:#f1f8ff;font-size:.79rem;pointer-events:none;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #03192e}
+.scale{left:20px;display:flex;align-items:start;gap:12px;font-weight:550}
+.ramp{width:clamp(158px,17vw,260px);height:8px;margin-top:4px;border-radius:2px;box-shadow:0 0 0 1px #ffffff35}
+.ticks{display:flex;justify-content:space-between;margin-top:6px;font-size:.75rem;font-weight:450}
+#readout{right:19px;bottom:15px;background:#041b3459;border-radius:5px;padding:3px 7px}
+#fieldStatus{top:50%;left:50%;bottom:auto;transform:translate(-50%,-50%);padding:7px 12px;border-radius:6px;background:#071c35da}
+.plothead{padding:0 18px 0 12px;border-bottom:1px solid var(--line);height:54px}
+.tabs{height:100%;gap:4px;overflow:auto;scrollbar-width:none}
+.tabs button{font-size:.886rem;padding-inline:12px}
+#count:not(:empty){font-size:.77rem;background:#fff0db;color:#a55b09;min-width:19px;padding:1px 5px;border-radius:6px}
+#plotBody,.pad{padding:16px 22px}
+#plotBody{min-height:245px}
+.plotwrap{position:relative;min-width:0}
+.chart{height:clamp(188px,24vh,380px);width:100%;display:block;touch-action:pan-y}
+.tip{position:absolute;background:#102540f5;pointer-events:none;padding:7px 11px;font-size:.81rem;box-shadow:0 2px 9px #04182f33;color:white;border-radius:6px;z-index:2;line-height:1.65;font-variant-numeric:tabular-nums}
+.legend,.swatch{gap:8px;font-size:.83rem;font-weight:500;color:#475d78}
+.legend{gap:18px;flex-wrap:wrap}
+.key{height:3px;width:20px;border-radius:1px;background:var(--col)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--col);display:inline-block;margin-right:6px}
+.dashed{background:none;border-top:2px dashed var(--col)}
+#statusbar,.status{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;color:var(--muted);font-size:.815rem}
+#statusbar{padding:0 3px;justify-content:space-between}
+#statusbar button{font-size:.81rem;padding:0}
+.warn,.ok,.bad,.info{background:#fff5e5;color:#975011;border:1px solid #f4d8ad;padding:9px 13px;border-radius:7px;font-size:.865rem}
+.ok{color:#086b59;background:#eaf9f3;border-color:#c6ebdd}
+.bad{background:#fff0eb;color:#a33926;border-color:#f1c6b9}
+.info{background:#eff6ff;color:#254e86;border-color:#cfe1ff}
+#notice{margin:0 auto 14px;max-width:1900px}
+#notice button{padding:3px 8px}
+#menu{position:fixed;background:white;box-shadow:0 10px 28px #0c24451f;border:1px solid var(--line);min-width:222px;border-radius:11px;padding:5px;z-index:80}
+#menu button{display:flex;justify-content:flex-start;width:100%;gap:12px;padding:10px}
+#menu hr,hr{border:0;border-top:1px solid var(--line)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#132843;color:white;border-radius:9px;font-size:.9rem;padding:12px 18px;z-index:120;box-shadow:0 3px 15px #12254333;max-width:92%}
+dialog{border:1px solid var(--line);border-radius:15px;color:var(--ink);width:min(630px,95vw);max-height:89vh;padding:22px 25px;box-shadow:0 14px 65px #15304e4d}
+dialog::backdrop{background:#10274465;backdrop-filter:blur(2px)}
+dialog h2{font-size:1.16rem}
+dialog p,dialog li,.prose{font-size:.92rem;line-height:1.58;margin:9px 0;color:#455b77}
+a{color:var(--blue)}
+textarea{font-family:Consolas,monospace;resize:vertical}
+.checks{display:grid;gap:9px}
+.tablewrap{overflow:auto;max-width:100%}
+table{border-collapse:collapse;text-align:right;white-space:nowrap;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
+th,td{padding:11px 12px;border-bottom:1px solid #e2e9f2}
+th{font-size:.81rem;background:#f4f7fb;position:sticky;top:0;color:#536680;z-index:1}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border:0}
+tbody tr:hover{background:#f7f9fc}
+tr.chosen{background:#eaf2ff}
+tr[data-index]{cursor:pointer}
+.pad{padding:21px 23px}
+.pad h2{margin-bottom:10px}
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(107px,1fr));gap:14px;align-items:end;margin:12px 0}
+.formline{display:flex;align-items:end;gap:13px;flex-wrap:wrap}
+.formline label{flex:1;min-width:95px}
+.formline label:first-child{flex:1.55;min-width:145px}
+.formline .primary{min-height:36px}
+.forms button{min-height:36px}
+.studychart .chart{height:clamp(240px,32vh,420px)}
+.viewhead{margin:1px 0 4px}
+.studytable{max-height:440px}
+.map{display:grid;gap:5px;min-width:420px;text-align:center;font-size:.81rem;align-items:stretch}
+.map>span{padding:9px 3px;align-self:center}
+.map button{padding:13px 2px;border-radius:5px;color:#fff;font-weight:650;font-size:.85rem;font-variant-numeric:tabular-nums}
+.map button.sel{outline:2px solid var(--ink);outline-offset:1px}
+.map button:hover{filter:brightness(1.12)}
+.map button:disabled{color:var(--ink);background:#edf1f6}
+#mobile{display:none}
+@media(min-width:1600px){section{padding:24px 26px}.control{margin-top:17px}main{padding:24px 30px}#analysis{gap:20px}}
+@media(max-height:870px) and (min-width:901px){section{padding:15px 19px}.runbox{padding:9px 19px 13px}.control{margin-top:8px}#mode{margin:10px 0}.eltitle{padding-block:6px}#config{margin:9px 0 6px}.runbox .row{margin-bottom:6px}.metrics{padding:14px 0}main{padding:15px 18px}#analysis{gap:13px}#scene{height:clamp(260px,36vh,330px)}.plothead{height:48px}#plotBody{padding:12px 17px}.chart{height:clamp(167px,24vh,230px)}:root{--head:60px}}
+@media(max-width:1180px){:root{--rail:275px}header{gap:12px;padding:0 16px}main{padding-inline:15px}section,.runbox{padding-inline:16px}.tabs{gap:0}.tabs button{padding-inline:9px;font-size:.82rem}.plothead{padding:0 10px 0 6px}#pin{font-size:0;gap:0}.metric{padding:0 11px}.metric .label{font-size:.8rem}#plotBody,.pad{padding:14px}nav{gap:0}.tools{gap:5px}#overlays button{padding:6px}}
+@media(max-width:950px){:root{--rail:260px}.brand{width:auto;margin-right:auto}.tools button span{display:none}#project svg:last-child,#export svg:last-child{display:none}.plothead{gap:1px}.metric .label span{display:none}#overlays button{padding:5px}.dark button{padding-inline:7px}.legend{gap:10px}.scale{left:12px;gap:6px}#readout{right:12px}.sceneTools{left:10px;right:10px}.tabs button{padding-inline:7px}.formline label{min-width:90px}#chartExport{display:none}}
+@media(max-width:810px){:root{--head:59px}.app{display:block;height:auto}header{height:var(--head);position:sticky;top:0;gap:8px}.brand{font-size:1.15rem;gap:4px}.brand svg{width:30px}aside{position:fixed;z-index:9;left:0;top:var(--head);bottom:0;width:min(342px,95vw);box-shadow:0 15px 45px #09204444;display:none}aside.show{display:flex}#mobile{display:flex}nav button{font-size:.87rem;padding:3px 9px 0;gap:6px}main{padding:14px}.metric .label span{display:inline}.tools .outline{padding:7px}#scene{height:clamp(285px,45vw,380px)}}
+@media(max-width:630px){:root{--head:100px}header{flex-wrap:wrap;padding:6px 12px 0;align-content:space-between}nav{order:5;width:100%;height:44px;justify-content:space-between}nav button{flex:1}main{padding:10px}#analysis,#polars,#design{gap:10px}.metrics{padding:12px 0;grid-template-columns:repeat(5,1fr)}.metric{padding-inline:4px;text-align:center}.metric .label span{display:none}.metric .label{font-size:.82rem}.metric strong{font-size:clamp(.85rem,3.6vw,1.16rem);letter-spacing:-.4px}.metric small{display:none}.sceneTools{flex-wrap:wrap;gap:5px;top:10px}.dark button{font-size:.77rem;padding:4px 7px;min-height:26px}#overlays{position:absolute;top:40px}#overlays button{padding:3px 6px}#zoom{right:8px;top:60%}#zoom button{padding:5px}#zoom svg{width:14px}.scale{bottom:9px}#readout{font-size:.75rem;bottom:53px;right:10px}#scene{height:300px}.plothead{height:46px}.tabs button{font-size:.82rem;padding:2px 8px 0}.legend{gap:8px;font-size:.77rem}.swatch{gap:4px;font-size:.77rem}.key{width:14px}#plotBody,.pad{padding:12px}.plotwrap{margin:0 -6px}.pad .row,.viewhead,.plotopts{flex-wrap:wrap}.pad h2{margin-bottom:2px}#pin{display:flex}.chart{height:215px}.seg button{padding-inline:8px}.studytable{max-height:310px}#statusbar{font-size:.76rem}dialog{padding:15px}.formline{gap:8px}.formline label{min-width:110px}.formline label:first-child{min-width:130px}}
+
+.metricWarn{color:#ac5b0b;vertical-align:middle;padding:0 2px;line-height:1}
+.subset{flex-wrap:wrap;margin:12px 0 4px}
+.subset label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.subset input{margin:0;accent-color:var(--blue);width:16px;height:16px}
+label[for=eangleBar]{font-size:.8rem}
+#eangleBar{margin-bottom:8px}
+@media(max-width:630px){.metricWarn{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <button id="mobile" class="plain" title="Show or hide setup"><i data-i="sliders"></i></button>
+  <div class="brand"><svg width="40" height="36" viewBox="0 0 44 36" aria-hidden="true"><path fill="#215cf5" d="M1 20Q3 -2 43 6Q25 7 11 17Q5 22 1 20Z"/><path d="M2 24Q7 26 16 19Q28 10 43 10Q29 14 20 23Q8 33 2 24" fill="#168af8"/><path fill="#19b8ca" d="M7 31Q14 33 24 24Q32 17 42 15Q32 20 25 28Q14 37 7 31"/></svg>SectionLab</div>
+  <nav id="nav"><button data-tab="analysis" class="active"><i data-i="flow"></i>Analysis</button><button data-tab="polars"><i data-i="chart"></i>Polars</button><button data-tab="design"><i data-i="design"></i>Design</button></nav>
+  <div class="tools">
+    <button class="plain" id="help" title="Methods and help"><i data-i="help"></i></button>
+    <button id="project" class="plain"><i data-i="folder"></i><span>Project</span><i data-i="down"></i></button>
+    <button id="export" class="outline"><i data-i="download"></i><span>Export</span><i data-i="down"></i></button>
+  </div>
+</header>
+<div class="app">
+<aside id="aside">
+  <div class="scroll">
+    <section><div class="row"><h2><i data-i="layers"></i>Geometry</h2><button class="text" id="import"><i data-i="upload"></i>Import</button></div>
+    <select id="config" aria-label="Airfoil configuration"><option value="single">Single element</option><option value="symmetric">Single · NACA 0012</option><option value="two">Two elements</option><option value="three" selected>Three elements</option><option value="four">Four elements</option><option value="custom" disabled>Custom geometry</option></select>
+    <div id="elements"></div><button class="text" id="add"><i data-i="plus"></i>Add element</button>
+    </section>
+    <section><h2><i data-i="sliders"></i>Flow conditions</h2>
+    <div class="seg small" id="mode"><button class="active" data-trim="false">Fixed α</button><button data-trim="true">Target C<sub>L</sub></button></div>
+    <div id="conditions"></div>
+    </section>
+    <section id="settings"><button class="plain row wide" id="settingsToggle" aria-expanded="false"><h2><i data-i="settings"></i>Solver settings</h2><i data-i="down"></i></button>
+    <div id="advanced" hidden></div><p class="muted smallprint" id="summary"></p></section>
+  </div>
+  <div class="runbox"><div class="row"><label class="switch"><input type="checkbox" id="live" checked><span></span>Auto-run</label><button class="plain" id="reset"><i data-i="reset"></i>Reset</button></div>
+    <button id="run" class="primary wide"><i data-i="play"></i>Run analysis</button>
+  </div>
+</aside>
+<main>
+  <div id="notice" hidden></div>
+  <div id="analysis">
+    <div class="card metrics" id="metrics"></div>
+    <div id="scene">
+      <canvas id="field" aria-label="Interactive velocity and pressure field. Drag an element to move it. Drag the background to pan. Scroll to zoom."></canvas>
+      <canvas id="motion"></canvas>
+      <div class="sceneTools">
+        <div class="seg dark" id="views"><button data-view="speed" class="active">Velocity</button><button data-view="cp">Pressure</button><button data-view="geom">Geometry</button></div>
+        <div class="seg dark" id="overlays">
+          <button title="Pause flow tracers" id="animate"><i data-i="pause"></i></button>
+          <button title="Show streamlines" aria-pressed="true" id="lines" class="active"><i data-i="flow"></i></button>
+          <button title="Measure gaps and overlap" aria-pressed="false" id="measure"><i data-i="ruler"></i></button>
+          <button title="Show panel nodes" aria-pressed="false" id="nodes"><i data-i="nodes"></i></button>
+          <button title="Expand view" id="expand"><i data-i="expand"></i></button>
+        </div>
+      </div>
+      <div id="zoom" class="seg dark"><button id="zin" title="Zoom in"><i data-i="plus"></i></button><button id="zout" title="Zoom out"><i data-i="minus"></i></button><button id="fit" title="Fit geometry"><i data-i="fit"></i></button></div>
+      <div class="scale" id="scale"></div><div id="readout"></div><div id="fieldStatus" hidden>Computing field</div>
+    </div>
+    <div class="card plotcard">
+      <div class="plothead">
+        <div class="tabs" id="plots"><button class="active" data-plot="cp">Pressure distribution</button><button data-plot="bl">Boundary layer</button><button data-plot="loads">Element loads</button><button data-plot="checks">Checks <span id="count"></span></button></div>
+        <div class="row compact"><button class="plain" id="pin" title="Keep the current result for comparison"><i data-i="pin"></i>Pin case</button><button class="plain" id="chartExport" title="Save surface data"><i data-i="download"></i></button></div>
+      </div>
+      <div id="plotBody"></div>
+    </div>
+    <div id="statusbar"></div>
+  </div>
+  <div id="polars" hidden></div><div id="design" hidden></div>
+</main>
+</div>
+<div id="menu" hidden></div>
+<dialog id="dialog"><div class="row"><h2 id="dialogTitle"></h2><button class="plain" id="close" title="Close"><i data-i="x"></i></button></div><div id="dialogBody"></div></dialog>
+<input type="file" id="file" hidden>
+<div id="toast" hidden role="status"></div>
+<script id="core">/*
+ * SectionLab | independent 2D airfoil analysis
+ * SI chord ratios, unit free stream, positive element angles rotate trailing edges down.
+ * Browser and CommonJS entry points. No dependencies.
+ */
+'use strict';
+const Aero = (() => {
+const pi=Math.PI, rad=pi/180, inv2pi=1/(2*pi);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const sum=(a,k)=>a.reduce((s,p)=>s+p[k],0);
+const rng=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+const finite=(v,lo,hi)=>Number.isFinite(v)&&v>=lo&&v<=hi;
+function element(name,code,chord,x,y,angle) {
+  return {name,code,chord,x,y,angle,tripU:1,tripL:1,shape:[],custom:null};
+}
+function preset(type='three') {
+  const main=element('Main','2412',.76,0,0,0);
+  const flap=element('Flap','2412',.265,.738,-.037,15);
+  const slat=element('Slat','4412',.165,-.136,-.018,-24);
+  const configs={
+    symmetric:[element('Main','0012',1,0,0,0)],
+    single:[element('Main','2412',1,0,0,0)],
+    two:[main,flap],
+    three:[slat,main,flap],
+    four:[slat,element('Main','2412',.67,0,0,0),element('Vane','2412',.15,.657,-.025,11),element('Flap','2412',.22,.79,-.078,22)]
+  };
+  return {elements:configs[type]||configs.three,alpha:3,re:2000000,mach:.12,n:100,viscous:true,refX:.25,refY:0};
+}
+function check(c){
+  if(typeof c.viscous!=='boolean')throw Error('Choose an inviscid or boundary-layer calculation.');
+  if(!Array.isArray(c.elements)||c.elements.length<1||c.elements.length>6) throw Error('Use between one and six elements.');
+  if(!finite(c.alpha,-30,30)||!finite(c.mach,0,.6)||!finite(c.re,10000,1e8)||!finite(c.refX,-5,5)||!finite(c.refY,-5,5))throw Error('Check the flow bounds and moment centre.');
+  if(!Number.isInteger(c.n)||c.n%2||!finite(c.n,40,260)||c.n*c.elements.length>960)throw Error('Use 40 to 260 even panels per element, with at most 960 panels in total.');
+  for(const e of c.elements){
+    if(typeof e.name!=='string'||!e.name.trim()||e.name.length>48||!finite(e.chord,.01,4)||!finite(e.angle,-85,85)||!finite(e.x,-5,5)||!finite(e.y,-5,5))throw Error('Check the element name, chord, position and angle.');
+    if(!finite(e.tripU,0,1)||!finite(e.tripL,0,1)) throw Error('Trip positions must lie between zero and one.');
+    if(!Array.isArray(e.shape)||e.shape.length>24||e.shape.some(t=>!t||!finite(t.x,.02,.98)||!finite(t.a,-.2,.2)||!['U','L','B'].includes(t.side))) throw Error('Invalid shape mode.');
+    if(e.custom) {
+      if(!Array.isArray(e.custom)||e.custom.length<9||e.custom.length>12000||e.custom.some(p=>!Array.isArray(p)||!finite(p[0],-2,2)||!finite(p[1],-2,2))) throw Error('Check the imported contour.');
+    } else if(!/^\d{4}$/.test(e.code)||+e.code.slice(-2)<2||+e.code.slice(-2)>40||(+e.code[0]&&!+e.code[1])) throw Error('Use a four-digit NACA section with 02 to 40% thickness and a valid camber location.');
+  }
+}
+function naca(code,n){
+  const m=+code[0]*.01,p=+code[1]*.1,t=+code.slice(-2)*.01;
+  return rng(n+1,i=>{
+    const x=.5+.5*Math.cos(2*pi*i/n), fore=x<p;
+    const f=m ? m/(fore?p*p:(1-p)**2):0;
+    const yc=f*((fore?0:1-2*p)+2*p*x-x*x), a=Math.atan(2*f*(p-x));
+    const yt=(i<n/2?1:-1)*5*t*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1036*x**4);
+    return [x-yt*Math.sin(a), yc+yt*Math.cos(a)];
+  });
+}
+function area(P){let a=0; for(let i=0;i<P.length;i++){let p=P[i],q=P[(i+1)%P.length]; a+=p[0]*q[1]-p[1]*q[0]} return a/2}
+function indexLE(p){let i=0;for(let j=1;j<p.length;j++)if(p[j][0]<p[i][0])i=j;return i}
+// Shape-preserving cubic interpolation of each coordinate as a function of arc length.
+function resampleSide(P,n){
+  if(P.length<4) throw Error('Provide at least four points per surface, ordered around the leading edge.');
+  const s=[0]; for(let j=1;j<P.length;j++)s.push(s[j-1]+dist(P[j-1],P[j]));
+  const slopes=[0,1].map(k=>{
+    const d=rng(P.length-1,i=>(P[i+1][k]-P[i][k])/(s[i+1]-s[i]));
+    return P.map((p,i)=>{
+      if(!i)return d[0]; if(i===d.length)return d[i-1];
+      const a=s[i]-s[i-1],b=s[i+1]-s[i];
+      return d[i-1]*d[i]<=0 ? 0:3*(a+b)/((2*b+a)/d[i-1]+(b+2*a)/d[i]);
+    })
+  });
+  let j=1;
+  return rng(n+1,i=>{
+    const u=s.at(-1)*(.5-.5*Math.cos(pi*i/n));
+    while(j<s.length-1&&s[j]<u)j++;
+    const h=s[j]-s[j-1],t=(u-s[j-1])/h;
+    return [0,1].map(k=>(1+2*t)*(1-t)**2*P[j-1][k]+t*t*(3-2*t)*P[j][k]+h*t*(1-t)*((1-t)*slopes[k][j-1]-t*slopes[k][j]));
+  });
+}
+function local(e,n){
+  let P;
+  if(!e.custom) P=naca(e.code,n);
+  else {
+    const l=indexLE(e.custom);
+    P=resampleSide(e.custom.slice(0,l+1),n/2).slice(0,-1).concat(resampleSide(e.custom.slice(l),n/2));
+  }
+  for(let j=0;j<=n;j++)for(const b of e.shape){
+    if(b.side==='B'||b.side===(j<n/2?'U':'L')) {
+      let x=clamp(P[j][0],0,1);
+      P[j][1]+=b.a*Math.sin(pi*x**(Math.log(.5)/Math.log(b.x)))**3;
+    }
+  }
+  P[0]=[1,0];P[n]=[1,0];return P;
+}
+function geometry(c) {
+  check(c);
+  return c.elements.map(e=>{
+    const P=local(e,c.n),a=e.angle*rad,cs=Math.cos(a),sn=Math.sin(a);
+    const G=P.map(([x,y])=>[e.x+e.chord*(x*cs+y*sn),e.y+e.chord*(y*cs-x*sn)]);
+    return {e,P,G};
+  })
+}
+function inside(p,P){let inn=false;for(let j=1;j<P.length;j++){
+  const [x,y]=P[j-1],[u,v]=P[j];
+  if((y>p[1])!==(v>p[1])&&p[0]<x+(p[1]-y)*(u-x)/(v-y))inn=!inn;
+}return inn}
+function cross(a,b,c){return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])}
+function intersect(a,b,c,d){
+  if(Math.max(a[0],b[0])<Math.min(c[0],d[0])||Math.max(c[0],d[0])<Math.min(a[0],b[0])||
+     Math.max(a[1],b[1])<Math.min(c[1],d[1])||Math.max(c[1],d[1])<Math.min(a[1],b[1]))return false;
+  return cross(a,b,c)*cross(a,b,d)<=0&&cross(c,d,a)*cross(c,d,b)<=0;
+}
+function clearance(A,B){
+  let D=Infinity,p,q;
+  function test(a,b,c,flip){
+    const dx=c[0]-b[0],dy=c[1]-b[1];
+    const t=clamp(((a[0]-b[0])*dx+(a[1]-b[1])*dy)/(dx*dx+dy*dy),0,1);
+    const x=b[0]+t*dx,y=b[1]+t*dy,d=(a[0]-x)**2+(a[1]-y)**2;
+    if(d<D){D=d;p=flip?[x,y]:a;q=flip?a:[x,y]}
+  }
+  for(let i=1;i<A.length;i++)for(let j=1;j<B.length;j++){
+    if(intersect(A[i-1],A[i],B[j-1],B[j]))return {gap:0};
+    test(A[i],B[j-1],B[j],false);test(B[j],A[i-1],A[i],true);
+  }
+  return {gap:inside(A[0],B)||inside(B[0],A)?0:Math.sqrt(D),p,q};
+}
+function inspect(gs){
+  const pairs=[],errors=[];
+  gs.forEach(({G,e},i)=>{
+    let bad=!(area(G)>1e-8);
+    for(let j=1;j<G.length&&!bad;j++){
+      if(!(dist(G[j-1],G[j])>1e-9))bad=true;
+      for(let k=j+2;k<G.length;k++){
+        if(j===1&&k===G.length-1)continue;
+        if(intersect(G[j-1],G[j],G[k-1],G[k]))bad=true;
+      }
+    }
+    if(bad)errors.push(e.name+' has a collapsed or crossed contour.');
+    for(let k=0;k<i;k++){
+      const A=gs[k].G,d=clearance(A,G);
+      const upstream=gs[k].e.x<e.x?gs[k]:gs[i],downstream=upstream===gs[k]?gs[i]:gs[k];
+      pairs.push({...d,i:k,j:i,overlap:upstream.G[0][0]-downstream.e.x});
+      if(!(d.gap>1e-5))errors.push(gs[k].e.name+' and '+e.name+' touch or overlap. Separate the contours.');
+    }
+  });
+  return {pairs,errors};
+}
+// Local linear vortex influence. Tangent points along the counter-clockwise
+// contour. Left normal points into the body. The exterior angular jump is -pi.
+function kernel(p,x,y,own){
+  const dx=x-p.x0,dy=y-p.y0, a=(dx*p.tx+dy*p.ty)/p.ds,b=(dy*p.tx-dx*p.ty)/p.ds;
+  const r=a*a+b*b,r2=(a-1)**2+b*b;
+  const B=own?-pi:Math.atan2(b,r-a),L=own?0:.5*Math.log(Math.max(1e-30,r)/Math.max(1e-30,r2));
+  const t1=-a*B+b*L,n1=a*L-1+b*B,t0=-B-t1,n0=L-n1;
+  return [(p.tx*t0-p.ty*n0)*inv2pi,(p.ty*t0+p.tx*n0)*inv2pi,
+          (p.tx*t1-p.ty*n1)*inv2pi,(p.ty*t1+p.tx*n1)*inv2pi];
+}
+function factor(A){
+  const n=A.length,perm=rng(n,i=>i);
+  for(let i=0;i<n;i++){
+    let ix=i;
+    for(let j=i+1;j<n;j++)if(Math.abs(A[j][i])>Math.abs(A[ix][i]))ix=j;
+    if(!(Math.abs(A[ix][i])>1e-12)) throw Error('Singular panel system. Inspect the element contours and gaps.');
+    [perm[i],perm[ix]]=[perm[ix],perm[i]]; [A[i],A[ix]]=[A[ix],A[i]];
+    const ai=A[i];
+    for(let j=i+1;j<n;j++){
+      let row=A[j],z=row[i]/ai[i]; row[i]=z;
+      for(let k=i+1;k<n;k++)row[k]-=z*ai[k];
+    }
+  }
+  return b=>{
+    const z=Float64Array.from(perm,j=>b[j]??0);
+    for(let i=0;i<n;i++){let v=z[i],a=A[i];for(let k=0;k<i;k++)v-=a[k]*z[k];z[i]=v}
+    for(let i=n-1;i>=0;i--){let v=z[i],a=A[i];for(let k=i+1;k<n;k++)v-=a[k]*z[k];z[i]=v/a[i]}
+    return z;
+  }
+}
+function dot(a,b){let s=0;for(let j=0;j<a.length;j++)s+=a[j]*b[j];return s}
+// Streamfunction influence of a straight panel with linear sheet strength.
+// Integrate log(radius) and its first moment analytically, including endpoint limits.
+function psiInfluence(q,x,y){
+  const dx=x-q.x0,dy=y-q.y0,t=(dx*q.tx+dy*q.ty)/q.ds;
+  const h=Math.abs((dy*q.tx-dx*q.ty)/q.ds),z=t-1;
+  // Use the convergent midpoint expansion for remote panels to avoid
+  // cancellation in the log primitive and its first moment.
+  const mid=t-.5,r2=mid*mid+h*h;
+  if(r2>576){
+    const x=mid/r2,y=h/r2,zz=x*x-y*y,uu=2*x*y;
+    const common=.25*Math.log(r2*q.ds*q.ds)-zz/48-(zz*zz-uu*uu)/640;
+    const odd=x/12+(zz*x-uu*y)/240+((zz*zz-uu*uu)*x-2*zz*uu*y)/2240;
+    return [q.ds*inv2pi*(common+odd),q.ds*inv2pi*(common-odd)];
+  }
+  const a=t*t+h*h,b=z*z+h*h,la=Math.log(Math.max(a,1e-40)),lb=Math.log(Math.max(b,1e-40));
+  const A=.5*(t*la-z*lb)-1+h*(Math.atan2(t,h)-Math.atan2(z,h));
+  const B=.25*(a*(la-1)-b*(lb-1));
+  const f=.5*Math.log(q.ds),s=q.ds*inv2pi;
+  return [s*((1-t)*A+B+f),s*(t*A-B+f)];
+}
+function prepare(c){
+  const gs=geometry(c),{errors,pairs}=inspect(gs);
+  if(errors.length)throw Error(errors.join(' '));
+  const pn=[];
+  gs.forEach(({P,G},k)=>{
+    for(let j=0;j<c.n;j++){
+      const [x0,y0]=G[j],[x1,y1]=G[j+1],ds=dist(G[j],G[j+1]);
+      const tx=(x1-x0)/ds,ty=(y1-y0)/ds;
+      pn.push({x0,y0,x:(x0+x1)*.5,y:(y0+y1)*.5,tx,ty,nx:ty,ny:-tx,ds,
+        u:(P[j][0]+P[j+1][0])/2,k,j,id:pn.length+k,side:j<c.n/2?'U':'L'});
+    }
+  });
+  const m=pn.length,n=m+gs.length,N=rng(n,()=>new Float64Array(n));
+  const psi=pn.map(p=>{
+    const row=new Float64Array(n);
+    for(const q of pn){
+      const [a,b]=psiInfluence(q,p.x0,p.y0);
+      row[q.id]+=a;row[q.id+1]+=b;
+    }
+    return row;
+  });
+  // A difference of consecutive boundary streamfunctions equals the normal
+  // flux through that complete panel. Summing round one closed body gives
+  // the exact zero row, so one row per body is available for tip regularity.
+  pn.forEach((p,i)=>{
+    const q=p.j===c.n-1?i-c.n+1:i+1;
+    for(let j=0;j<n;j++)N[i][j]=(psi[i][j]-psi[q][j])/p.ds;
+  });
+  const M=N.map(a=>a.slice()),rx=pn.map(p=>-p.nx),ry=pn.map(p=>-p.ny);
+  gs.forEach((g,k)=>{
+    const l=k*(c.n+1),u=l+c.n,last=(k+1)*c.n-1;
+    M[m+k][l]=M[m+k][u]=1;
+    const row=M[last];row.fill(0);rx[last]=ry[last]=0;
+    // Close the difference between the two tip strengths with the first
+    // interior pair. This removes the unresolved opposite-sheet mode.
+    row[l]=1;row[u]=-1;row[l+1]=-1;row[u-1]=1;
+  });
+  const lu=factor(M),sx=lu(rx),sy=lu(ry);
+  return {gs,pairs,pn,N,sx,sy};
+
+}
+function pressure(q,mach){
+  const cp=1-q*q,beta=Math.sqrt(1-mach*mach);
+  return cp/(beta+.5*(1-beta)*cp);
+}
+function sonic(m){return m>0?2/(1.4*m*m)*(((1+.2*m*m)/1.2)**3.5-1):-Infinity}
+function inviscid(pre,c){
+  let a=c.alpha*rad,vx=Math.cos(a),vy=Math.sin(a);
+  const {pn,sx,sy,N}=pre;
+  const gamma=sx.map((x,i)=>vx*x+vy*sy[i]);
+  let residual=0,clGamma=0;
+  const surfaces=pn.map((p,i)=>{
+    // The harmonic interior is stationary. The exterior tangential speed equals the sheet jump.
+    const vt=(gamma[p.id]+gamma[p.id+1])*.5;
+    residual=Math.max(residual,Math.abs(vx*p.nx+vy*p.ny+dot(N[i],gamma)));
+    const cp=pressure(vt,c.mach);
+    if(!Number.isFinite(cp)||cp>1.4)throw Error('Compressibility correction broke down. Reduce Mach, deflection or incidence.');
+    clGamma-=(gamma[p.id]+gamma[p.id+1])*p.ds;
+    return {...p,vt,cp,ue:Math.abs(vt),g0:gamma[p.id],g1:gamma[p.id+1]};
+  });
+  if(surfaces.some(p=>p.ue>15))throw Error('Extreme surface speed. Inspect near-contact slots and coordinate quality.');
+  if(!(residual<1e-7))throw Error('Panel residual is too large. Inspect the geometry.');
+  return {surfaces,vx,vy,residual,clGamma};
+}
+function loads(surface,c){
+  let fx=0,fy=0,cm=0,cpmin=Infinity,localMoment=0;
+  const e=c.elements[surface[0].k];
+  for(let p of surface){
+    const x=-p.cp*p.nx*p.ds,y=-p.cp*p.ny*p.ds;
+    fx+=x;fy+=y;cm+=(p.y-c.refY)*x-(p.x-c.refX)*y;
+    localMoment+=(p.y-e.y)*x-(p.x-e.x)*y;
+    cpmin=Math.min(cpmin,p.cp);
+  }
+  const a=c.alpha*rad;
+  return {cl:fy*Math.cos(a)-fx*Math.sin(a),cm,cpmin,fx,fy,cmLE:localMoment,cdp:fx*Math.cos(a)+fy*Math.sin(a)};
+}
+// Integral, one-way boundary layer. All lengths, including theta, use reference chord.
+function headH(h1){
+  h1=clamp(h1,3.31,24);
+  return h1>5.3?1.1+(.8234/(h1-3.3))**(1/1.287):.6778+(1.5501/(h1-3.3))**(1/3.064);
+}
+function fric(H,rt){return .246*10**(-.678*H)*Math.max(1,rt)**(-.268)}
+function boundary(row,c,trip,s0){
+  // March from the interpolated stagnation point towards one trailing edge.
+  let s=0,u=0,I=0,H=2.61,th=0,cf=0,Q=0,prev=null,transition=null,sep=null;
+  let cdF=0,stop=false,last=null;
+  const Re=c.re;
+  function rates(v,t,q,grad){
+    t=Math.max(1e-9,t);
+    const h1=Math.max(3.31,q/(v*t)),h=headH(h1);
+    return [.5*fric(h,Re*t*v)-(h+2)*t*grad/v,.0306*v*(h1-3)**(-.6169)];
+  }
+  for(const p of row){
+    p.blSide=row.at(-1).side;
+    // Ignore the last 1.5% of a sharp wedge where the inviscid edge speed is singular in slope.
+    if(stop||(p.u>.985&&s>0)){p.state=sep?'separated':'TE cut';continue}
+    const ds=prev ? .5*(p.ds+prev.ds):Math.max(1e-8,s0),v=Math.max(.002,p.ue);
+    const grad=(v-u)/ds;
+    s+=ds;
+    if(!transition){
+      // Exact integral of U^5 for piecewise-linear edge speed.
+      I+=ds*(Math.abs(v-u)<1e-10?v**5:(v**6-u**6)/(6*(v-u)));
+      th=Math.sqrt(.45*I/(Re*v**6));
+      const lam=clamp(th*th*Re*grad,-.1,.25),rt=Re*th*v,rs=Math.max(Re*s*v,1);
+      H=lam<0 ? 2.088+.0731/(lam+.14):2.61-3.75*lam+5.24*lam*lam;
+      const l=lam<0?.22+1.402*lam+.018*lam/(lam+.107):.22+1.57*lam-1.8*lam*lam;
+      cf=Math.max(0,2*l/Math.max(1,rt));
+      let why=trip<1&&p.side===p.blSide&&p.u>=trip?'trip':rt>=1.174*(1+22400/rs)*rs**.46?'Michel':lam<=-.09?'laminar separation':null;
+      if(why){
+        transition={x:p.u,why,s,rt}; H=1.45; Q=v*th*(3.3+.8234/(H-1.1)**1.287);cf=fric(H,rt);
+      }
+    }else{
+      // Midpoint RK for momentum and entrained flux U theta H1, substepped in steep gradients.
+      let m=clamp(Math.ceil(Math.max(ds/(15*th),Math.abs(v-u)/(.02*Math.min(v,u)))),1,160),h=ds/m;
+      for(let j=0;j<m;j++){
+        const w=u+grad*h*j;
+        const [a,b]=rates(w,th,Q,grad),[at,bt]=rates(w+.5*h*grad,th+.5*h*a,Q+.5*h*b,grad);
+        th=Math.max(1e-9,th+h*at);Q+=h*bt;
+        const h1=Q/((w+h*grad)*th);
+        H=headH(h1);
+        if(H>=2.4||!Number.isFinite(H)){
+          sep={x:p.u,s};stop=true;break;
+        }
+      }
+      cf=stop?0:fric(H,th*v*Re);
+    }
+    u=v;prev=p;
+    if(transition?.s===s)p.event='transition';
+    if(stop)p.event='separation';
+    p.s=s;p.cf=cf;p.theta=th;p.H=H;p.dstar=H*th;p.ret=Re*v*th;p.state=stop?'separation':transition?'turbulent':'laminar';
+    cdF+=cf*v*v*p.ds*Math.abs(Math.cos(c.alpha*rad)*p.tx+Math.sin(c.alpha*rad)*p.ty);
+    if(!stop)last=p;
+  }
+  const drag=last&&(!sep||sep.x>=.95)?2*last.theta*last.ue**((last.H+5)*.5):null;
+  return {transition,sep,drag,cdF,end:last?.u??null};
+}
+function blayer(surface,c,e){
+  let i=-1,best=Infinity,n=surface.length;
+  for(let j=1;j<n;j++){
+    if(surface[j-1].vt<=0&&surface[j].vt>=0&&Math.abs(surface[j].u)<best){
+      i=j;best=Math.abs(surface[j].u);
+    }
+  }
+  if(i<1||i>n-2||!Number.isFinite(best)||best>.45)return null;
+  const a=surface[i-1],b=surface[i],ds=(a.ds+b.ds)/2,f=a.ue/(a.ue+b.ue||1);
+  const U=boundary(surface.slice(0,i).reverse(),c,e.tripU,ds*f);
+  const L=boundary(surface.slice(i),c,e.tripL,ds*(1-f));
+  return {U,L,cd:U.drag==null||L.drag==null?null:U.drag+L.drag,cdF:U.cdF+L.cdF};
+}
+function solve(c,pre){
+  check(c);pre=pre||prepare(c);
+  const {surfaces,vx,vy,residual,clGamma}=inviscid(pre,c);
+  const cautions=[],warnings=[],notes=[];
+  const parts=c.elements.map((e,k)=>{
+    const ps=surfaces.slice(k*c.n,(k+1)*c.n);
+    const forces=loads(ps,c);
+    const bl=c.viscous?blayer(ps,c,e):null;
+    if(c.viscous){
+      if(!bl)warnings.push(e.name+': no usable stagnation point.');
+      else for(let side of ['U','L']){
+        const d=bl[side],name=e.name+(side==='U'?' upper':' lower');
+        if(d.sep)(d.sep.x>=.95?cautions:warnings).push(name+': turbulent separation indicator at '+d.sep.x.toFixed(3)+' local chord.'+(d.sep.x>=.95?' Drag uses the last attached station.':''));
+        if(d.transition?.why==='laminar separation'){
+          const early=d.transition.rt<160;
+          (early?cautions:notes).push(name+': assumed immediate transition at laminar separation ('+d.transition.x.toFixed(3)+').');
+        }
+      }
+      if(c.re*e.chord<80000)cautions.push(e.name+': local Reynolds number is below 80,000.');
+    }
+    return {...forces,name:e.name,bl,cd:bl?.cd??null,cdF:bl?.cdF??null};
+  });
+  const cpmin=Math.min(...parts.map(e=>e.cpmin)),critical=sonic(c.mach);
+  if(cpmin<=critical)warnings.push('Local sonic limit exceeded. The pressure correction is outside its range.');
+  if(c.mach>0&&cpmin>critical&&cpmin<.85*critical)cautions.push('Close to the local sonic limit. Treat the pressure correction with caution.');
+  if(c.mach>.3)cautions.push('The boundary layer and velocity field remain incompressible.');
+  if(Math.abs(c.alpha)>10||c.elements.some(e=>Math.abs(e.angle)>30))cautions.push('Large incidence or deflection. Attached flow may be unrealistic.');
+  for(let d of pre.pairs)if(d.gap<.005)cautions.push('Gap below 0.5% of reference chord. Check panel refinement and viscous blockage.');
+  const cd=parts.every(e=>e.cd>0)&&cpmin>critical?sum(parts,'cd'):null;
+  const cl=sum(parts,'cl'),cm=sum(parts,'cm'),cdp=sum(parts,'cdp');
+  return {parts,surfaces,vx,vy,cl,cm,cpmin,cd,cdp,ld:cd?cl/cd:null,alpha:c.alpha,re:c.re,mach:c.mach,
+    warnings,cautions,notes,critical,clGamma,residual,gs:pre.gs,pairs:pre.pairs};
+}
+function target(c,cl,pre){
+  pre=pre||prepare(c);let a=clamp(c.alpha,-25,25);
+  for(let i=0;i<12;i++){
+    const v=solve({...c,alpha:a},pre);
+    if(Math.abs(v.cl-cl)<1e-5 && v.cpmin>v.critical)return v;
+    const slope=(solve({...c,alpha:a+.01},pre).cl-v.cl)*100;
+    if(Math.abs(slope)<1e-6)break;
+    const b=clamp(a-(v.cl-cl)/slope,-25,25);
+    if(b===a)break;
+    a=b;
+  }
+  throw Error('Target lift could not be bracketed in the model range. Try a closer target or reduce Mach.');
+}
+// Import one Selig or Lednicer contour, or a multi-element blade file.
+function parse(text){
+  if(typeof text!=='string'||text.length>3000000)throw Error('Please use a coordinate file under 3 MB.');
+  const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).map(l=>l.split(/[!#]/)[0].trim()).filter(Boolean);
+  let groups=[[]],counts=null;
+  for(let line of lines){
+    const cols=line.replace(/([\d.])[dD]([+-]?\d+)/g,'$1e$2').split(/[,;\s]+/).map(Number);
+    if(cols.length!==2||!cols.every(Number.isFinite))continue;
+    if(cols[0]===999&&cols[1]===999){if(groups.at(-1).length)groups.push([]);continue}
+    if(!groups[0].length&&cols.every(v=>Number.isInteger(v)&&v>=4&&v<=12000)){counts=cols;continue}
+    groups.at(-1).push(cols);
+  }
+  groups=groups.filter(g=>g.length);
+  if(!groups.length||groups.length>6)throw Error('Provide one to six contours in two numeric columns. Separate elements with 999 999.');
+  if(counts&&groups.length===1&&groups[0].length===counts[0]+counts[1]){
+    const p=groups[0],u=p.slice(0,counts[0]),l=p.slice(counts[0]);
+    groups=[u.reverse().concat(l)];
+  }
+  const notes=[];
+  const elements=groups.map((ps,i)=>{
+    let P=ps.filter((p,i)=>!i||dist(p,ps[i-1])>1e-10);
+    if(P.length<9||P.length>12000)throw Error('Each contour needs 9 to 12,000 distinct samples.');
+    const te=[(P[0][0]+P.at(-1)[0])/2,(P[0][1]+P.at(-1)[1])/2];
+    const le=P.reduce((a,b)=>dist(a,te)>dist(b,te)?a:b),ch=dist(te,le);
+    if(ch<1e-7||dist(P[0],P.at(-1))>.12*ch)throw Error('Expected trailing edge, leading edge, then trailing edge. Check the order and units.');
+    const a=Math.atan2(te[1]-le[1],te[0]-le[0]),cs=Math.cos(a),sn=Math.sin(a);
+    P=P.map(([x,y])=>[((x-le[0])*cs+(y-le[1])*sn)/ch,((y-le[1])*cs-(x-le[0])*sn)/ch]);
+    if(area(P)<0)P.reverse();
+    if(dist(P[0],P.at(-1))>1e-5){
+      // Taper a finite trailing-edge gap over the final 20% chord.
+      const leading=indexLE(P),A=P[0],B=P.at(-1);
+      P=P.map(([x,y],j)=>{const t=clamp((x-.8)/.2,0,1),r=j<leading?A:B,b=t*t*(3-2*t);return [x+(1-r[0])*b,y-r[1]*b]});
+      notes.push('Element '+(i+1)+': finite trailing edge tapered closed over the aft 20% chord.');
+    }
+    P[0]=[1,0];P[P.length-1]=[1,0];
+    const e=element(groups.length===1?'Profile':'Element '+(i+1),'DAT',ch,...le,-a/rad);e.custom=P;return e;
+  });
+  return {elements,notes};
+}
+function coords(P){return P.map(p=>p.map(v=>v.toFixed(9)).join('  ')).join('\n')}
+function blade(c){
+  const gs=geometry(c);
+  const x=gs.flatMap(g=>g.G.map(p=>p[0])),y=gs.flatMap(g=>g.G.map(p=>p[1]));
+  const bounds=[Math.min(...x)-2,Math.max(...x)+2,Math.min(...y)-3,Math.max(...y)+3];
+  return 'SectionLab\n'+bounds.map(t=>t.toFixed(6)).join('  ')+'\n'+gs.map(g=>coords(g.G)).join('\n999.0  999.0\n')+'\n';
+}
+// Adjust overlap or minimum clearance while preserving the longitudinal position for gap edits.
+function adjacent(c,k){
+  const e=c.elements[k];
+  const order=c.elements.map((q,j)=>j).sort((a,b)=>c.elements[a].x-c.elements[b].x);
+  const j=order.indexOf(k);return j>0?order[j-1]:order[1];
+}
+function rig(c,k,j,overlap,gap){
+  const e=c.elements[k],other=c.elements[j],isAft=e.x>=other.x;
+  const end=t=>t.x+t.chord*Math.cos(t.angle*rad);
+  e.x=isAft?end(other)-overlap:other.x+overlap-e.chord*Math.cos(e.angle*rad);
+  if(gap==null)return;
+  if(!finite(gap,.0002,1))throw Error('Choose a positive gap between 0.02% and 100% chord.');
+  const gs=geometry(c),A=gs[k].G,B=gs[j].G;
+  const sign=isAft?-1:1;
+  const dy= isAft ? B[0][1]-e.y : other.y-A[0][1];
+  const f=t=>clearance(A.map(p=>[p[0],p[1]+dy+sign*t]),B).gap;
+  let lo=0,hi=.02;
+  if(f(lo)>gap+1e-6)throw Error('The requested gap is smaller than the horizontal clearance. Increase overlap.');
+  while(f(hi)<gap&&hi<6)hi*=2;
+  if(hi>=6)throw Error('Unable to place this element within the allowed region.');
+  for(let i=0;i<21;i++){let m=(lo+hi)/2;if(f(m)<gap)lo=m;else hi=m}
+  e.y+=dy+sign*hi;
+}
+// For field display, replace distant panels by their circulation and first moment.
+// Nearby panels and every queried surface coefficient use analytic influence functions.
+function flowAt(r,x,y,exact=false){
+  let vx=r.vx,vy=r.vy;
+  for(let p of r.surfaces){
+    const dx=x-p.x,dy=y-p.y,d2=dx*dx+dy*dy;
+    if(!exact&&d2>16*p.ds*p.ds){
+      const w=p.ds*inv2pi/d2,g=(p.g0+p.g1)*.5,h=(p.g1-p.g0)*p.ds/12;
+      const b=g+2*(p.tx*dx+p.ty*dy)*h/d2;
+      vx-=w*(dy*b-p.ty*h);vy+=w*(dx*b-p.tx*h);
+    }else{
+      const [a,b,c,d]=kernel(p,x,y,false);
+      vx+=a*p.g0+c*p.g1;vy+=b*p.g0+d*p.g1;
+    }
+  }
+  return [vx,vy];
+}
+function field(r,bounds,res=260){
+  const {left,top,w,h}=bounds;
+  const nx=res,ny=Math.max(28,Math.min(260,Math.round(nx*h/w))),q=new Float32Array(nx*ny);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+    const x=left+w*i/(nx-1),y=top-h*j/(ny-1),[u,v]=flowAt(r,x,y);
+    q[j*nx+i]=Math.sqrt(u*u+v*v);
+  }
+  const lines=[],minStep=w/470;
+  function trace(x,y,dir){
+    let path=[];
+    for(let j=0;j<600;j++){
+      if(x<left-.015*w||x>left+1.015*w||y<top-1.02*h||y>top+.02*h)break;
+      const [u,v]=flowAt(r,x,y),s=Math.sqrt(u*u+v*v);
+      if(s<.028||s>12)break;
+      path.push([x,y,s]);
+      const dt=dir*minStep/s;
+      const [u1,v1]=flowAt(r,x+.5*dt*u,y+.5*dt*v);
+      x+=dt*u1;y+=dt*v1;
+    }
+    return path;
+  }
+  // Seed across the scene centre and at every immediate slot.
+  const ns=Math.max(14,Math.min(52,Math.round(70*h/w)));
+  const seeds=rng(ns,i=>[left+.5*w,top-h*(i+.5)/ns]);
+  for(const d of r.pairs){
+    if(d.gap<.08&&d.p&&d.q)seeds.push([.5*(d.p[0]+d.q[0]),.5*(d.p[1]+d.q[1])]);
+  }
+  for(const [x,y] of seeds){
+    if(r.gs.some(g=>inside([x,y],g.G)))continue;
+    const l=trace(x,y,-1).reverse();l.pop();
+    const path=l.concat(trace(x,y,1));
+    if(path.length>8)lines.push(path);
+  }
+  return {bounds,nx,ny,q,lines};
+}
+return {element,preset,check,naca,local,geometry,inspect,prepare,solve,target,parse,blade,coords,
+        inside,clearance,adjacent,rig,flowAt,field,pressure,sonic,clamp,factor,area};
+})();
+if(typeof module!=='undefined')module.exports=Aero;
+</script>
+<script id="algorithms">/* Numerical experiments. This module runs in a local Web Worker. */
+'use strict';
+const Studies=(()=>{
+const F=typeof Aero==='undefined'?require('./solver.js'):Aero;
+const copy=c=>JSON.parse(JSON.stringify(c));
+const flags=r=>[...r.warnings,...r.cautions];
+function row(r){
+  return {alpha:r.alpha,cl:r.cl,cm:r.cm,cd:r.cd,ld:r.ld,cpmin:r.cpmin,cdp:r.cdp,clGamma:r.clGamma,
+    residual:r.residual,flags:flags(r),notes:r.notes,warn:r.warnings.length,parts:r.parts};
+}
+function getPair(c,k){
+  if(c.elements.length<2)throw Error('Add a second element to adjust a slot.');
+  const j=F.adjacent(c,k),pairs=F.inspect(F.geometry(c)).pairs;
+  return {...pairs.find(d=>d.i===Math.min(k,j)&&d.j===Math.max(k,j)),other:j};
+}
+function setParam(c,k,key,x){
+  const z=copy(c),e=z.elements[k];
+  if(key==='n')z.n=Math.round(x/2)*2;
+  else if(key==='angle')e.angle=x;
+  else if(key==='gap'||key==='overlap'){
+    const d=getPair(c,k);F.rig(z,k,d.other,key==='overlap'?x/100:d.overlap,key==='gap'?x/100:d.gap);
+  }else if(key==='re')z.re=x*1e6;
+  else if(key==='cl')z.alpha=F.target(z,x).alpha;
+  else if(['alpha','mach'].includes(key))z[key]=x;
+  else throw Error('Unknown sweep parameter.');
+  return z;
+}
+function sweep(c,o,progress=()=>{}){
+  const {k,key,start,end,step}=o;
+  if(![start,end,step].every(Number.isFinite)||step===0||start===end)throw Error('Set two different endpoints and a nonzero increment.');
+  const count=Math.floor(Math.abs((end-start)/step)+1e-7)+1;
+  if(count<2||count>151)throw Error('Choose a sweep with 2 to 151 points.');
+  const pre=['alpha','re','mach','cl'].includes(key)?F.prepare(c):null;
+  const rows=[];
+  for(let i=0;i<count;i++){
+    const x=+(start+i*Math.abs(step)*Math.sign(end-start)).toFixed(8);
+    try{
+      let z=key==='cl'?c:setParam(c,k,key,x);
+      const r=key==='cl'?F.target(z,x,pre):F.solve(z,pre);
+      rows.push({...row(r),x:key==='n'?z.n:x});
+    }catch(e){rows.push({x,error:e.message,flags:[e.message],notes:[],warn:1})}
+    progress(i+1,count);
+  }
+  return {rows,c,o};
+}
+function rigStudy(c,o,progress=()=>{}){
+  let {k,j,first,last,g0,g1,overlap,count,objective}=o;
+  if(k===j||!c.elements[j])throw Error('Select two different elements.');
+  if(![first,last,g0,g1,overlap,count].every(Number.isFinite)||first>=last||g0>=g1||g0<.02||g1>50||first< -85||last>85||!Number.isInteger(count)||count<2||count>11)throw Error('Use increasing deflections and gaps between 0.02 and 50%.');
+  const rows=[];let best=-1;
+  for(let a=0;a<count;a++)for(let b=0;b<count;b++){
+    const angle=first+(last-first)*a/(count-1),gap=g0+(g1-g0)*b/(count-1);
+    const z=copy(c);z.elements[k].angle=angle;
+    try{
+      F.rig(z,k,j,overlap/100,gap/100);
+      const r=F.solve(z),p={...row(r),angle,gap,element:z.elements[k]};
+      p.value=objective==='moment'?Math.abs(r.cm):r[objective];
+      const minimize=['cd','moment'].includes(objective);
+      const candidate=Number.isFinite(p.value)&&!r.warnings.length;
+      if(candidate&&(best<0||(minimize?p.value<rows[best].value:p.value>rows[best].value)))best=rows.length;
+      rows.push(p);
+    }catch(e){rows.push({angle,gap,error:e.message,flags:[e.message],warn:1})}
+    progress(rows.length,count*count);
+  }
+  return {c,o,rows,best};
+}
+function valueAt(r,k,side,u){
+  let v=r.surfaces.filter(p=>p.k===k&&p.side===side);
+  if(side==='U')v.reverse();
+  for(let i=1;i<v.length;i++)if(v[i].u>=u){
+    const t=F.clamp((u-v[i-1].u)/(v[i].u-v[i-1].u||1),0,1);
+    return v[i-1].cp*(1-t)+v[i].cp*t;
+  }
+  return v.at(-1).cp;
+}
+function inverse(c,o,progress=()=>{}){
+  const {k,side,targets,limit}=o;
+  if(!targets||targets.length<2||targets.length>60||!targets.every(t=>t.length===2&&t.every(Number.isFinite)&&t[0]>=.02&&t[0]<=.98&&t[1]<1.4&&t[1]>-50))throw Error('Supply 2 to 60 target pairs. Use local x/c between 0.02 and 0.98.');
+  if(!(limit>=.0005&&limit<=.03))throw Error('Set a mode limit between 0.05 and 3%.');
+  const pos=[.08,.23,.45,.67,.86],m=pos.length;
+  if(c.elements[k].shape.length+m>24)throw Error('Clear or consolidate existing shape modes first.');
+  function evaluate(b){
+    let z=copy(c);z.elements[k].shape.push(...b.map((a,i)=>({a,x:pos[i],side})));
+    const r=F.solve(z);
+    if(r.cpmin<=r.critical)throw Error('Sonic limit reached. Reduce Mach.');
+    const samples=targets.map(([u])=>valueAt(r,k,side,u)),d=samples.map((x,i)=>x-targets[i][1]);
+    return {d,b,samples,rms:Math.sqrt(d.reduce((s,v)=>s+v*v,0)/d.length),z,r:row(r)};
+  }
+  const zero=evaluate(pos.map(()=>0));let best=zero;const history=[best.rms];
+  for(let iter=0;iter<7;iter++){
+    const J=pos.map((_,i)=>{
+      let b=best.b.slice(),h=.00012;b[i]+=h;
+      let trial;
+      try{trial=evaluate(b)}catch{b[i]-=2*h;h=-h;trial=evaluate(b)}
+      return trial.d.map((v,k)=>(v-best.d[k])/h);
+    });
+    const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+    const A=J.map((v,i)=>J.map((w,j)=>dot(v,w)+(i===j?1.5:0)));
+    const step=F.factor(A)(J.map(v=>-dot(v,best.d)));
+    let improved=false;
+    for(const f of [1,.5,.25,.125,.0625]){
+      const b=best.b.map((v,i)=>F.clamp(v+f*step[i],-limit,limit));
+      try{let t=evaluate(b);if(t.rms<best.rms-1e-7){best=t;improved=true;break}}catch{}
+    }
+    history.push(best.rms);progress(iter+1,7);
+    if(!improved||best.rms<.0001)break;
+  }
+  return {c,o,zero,best,history};
+}
+return {sweep,rigStudy,inverse,getPair,valueAt,setParam};
+})();
+if(typeof module!=='undefined')module.exports=Studies;
+</script>
+<script id="worker" type="text/plain">let cacheKey='',cache=null;
+onmessage=({data})=>{
+  const {id,task,c,o}=data;
+  const progress=(n,total)=>postMessage({id,progress:n/total});
+  try{
+    let result;
+    if(task==='solve'){
+      const k=JSON.stringify([c.elements,c.n]);
+      if(!cache||cacheKey!==k){cache=Aero.prepare(c);cacheKey=k}
+      result=o.trim?Aero.target(c,o.goal,cache):Aero.solve(c,cache);
+    }else if(task==='field')result=Aero.field(o.r,o.bounds,o.res);
+    else if(['sweep','rigStudy','inverse'].includes(task))result=Studies[task](c,o,progress);
+    else throw Error('Unknown task.');
+    postMessage({id,result});
+  }catch(error){postMessage({id,error:error.message})}
+};
+</script>
+<script>'use strict';
+const $=s=>document.getElementById(s),all=s=>Array.from(document.querySelectorAll(s)),F=Aero,S=Studies;
+const esc=x=>String(x??'').replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]));
+const copy=x=>JSON.parse(JSON.stringify(x));
+const fmt=(x,n=3)=>Number.isFinite(x)?(Math.abs(x)<.5*10**(-n)?0:x).toFixed(n).replace('-','−'):'–';
+const raw=(x,n=5)=>+x.toFixed(n);
+const colors=['#008f91','#2864ec','#e36b23','#a450c5','#c44769','#668c20'];
+const color=(k,config=c)=>colors[config.elements.length===1?1:config.elements[0]?.name==='Main'?(k+1)%6:k%6];
+const paths={
+  flow:'M2 7C9 9 10 2 22 5M2 12C10 15 12 6 22 10M2 17C11 20 14 12 22 15',
+  layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+  sliders:'M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M8 4v4h4V4zM14 10v4h4v-4zM6 16v4h4v-4z',
+  chart:'M3 3v17h18M6 15l5-6 4 3 6-8',
+  design:'M5 19Q5 5 19 5M2 16h6v6H2zM16 2h6v6h-6zM3 5h13M5 5v11M3 3h4v4H3z',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2c-1 1-2 1-2 3M12 17v.1',
+  folder:'M2 6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z',
+  download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',upload:'M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4',
+  down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',plus:'M4 12h16M12 4v16',minus:'M4 12h16',x:'M5 5l14 14M5 19 19 5',
+  settings:'M9 3l.5-1h5L15 5l2 1 3-.5 2 4-2 2v2l2 2-2 4-3-.5-2 1-1 2H10l-1-2-2-1-3 .5-2-4 2-2v-2l-2-2 2-4 3 .5 2-1zM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+  play:'M6 4l13 8L6 20z',pause:'M7 5h2v14H7zM15 5h2v14h-2z',reset:'M3 5v6h6M3 11a9 9 0 1 1 1 6',
+  ruler:'M2 16 16 2l6 6-14 14zM6 12l3 3M10 8l2 2M14 4l3 3',
+  nodes:'M5 17l5-9M13 8l6 9M6 19h12M2 17h4v4H2zM10 4h4v4h-4zM18 17h4v4h-4z',
+  fit:'M8 3H3v5M16 3h5v5M3 16v5h5M16 21h5v-5M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+  expand:'M8 3H3v5M16 3h5v5M3 16v5h5M16 21h5v-5M3 3l6 6M15 15l6 6M21 3l-6 6M3 21l6-6',
+  pin:'M15 3l6 6-4 1-4 5-1 5-8-8 5-1 5-4zM3 21l5-5',
+  save:'M3 3h14l4 4v14H3zM7 3v6h9V3M7 21v-8h10v8',copy:'M8 8h13v13H8zM3 16V3h13',
+  table:'M3 4h18v16H3zM3 9h18M3 14h18M9 9v11M15 9v11',
+  photo:'M3 4h18v16H3zM3 16l5-5 5 5 3-3 5 5M17 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0',
+  check:'M4 12l5 5L20 6',warn:'M12 3 2 21h20zM12 10v4M12 17v.2'
+};
+function icon(name,s=18){return '<svg aria-hidden="true" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" stroke="currentColor" fill="'+(['play','pause'].includes(name)?'currentColor':'none')+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'}
+function icons(){all('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i,['down','right'].includes(i.dataset.i)?15:18))}
+icons();
+let c=F.preset(),preset='three',r=null,pin=null,polar=null,reference=null,study=null,inv=null,active=-1,trim=false,goal=1.5,tab='analysis',plot='cp',view='speed',design='rig',blVar='cf',dirty=true,task='',timing=0,selected=-1,importNotes=[];
+const source=['core','algorithms','worker'].map(id=>$(id).textContent).join('\n');
+const workerURL=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+let worker=null,fieldWorker=null,req=0,ftoken=0,debounce,toastTimer,fieldTimer,updateTimer;
+function toast(msg){clearTimeout(toastTimer);$('toast').textContent=msg;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3700)}
+function modal(title,html){$('dialogTitle').textContent=title;$('dialogBody').innerHTML=html;$('dialog').showModal()}
+$('close').onclick=()=>$('dialog').close();
+function msg(text,kind='info',cancel=false){
+  const e=$('notice');e.hidden=!text;e.className='row '+kind;
+  e.innerHTML=text?'<span>'+esc(text)+'</span>'+(cancel?'<button id="cancel">Cancel</button>':''):'';
+  if(cancel)$('cancel').onclick=()=>{abort();msg(dirty?'Inputs have changed. Run the analysis to refresh results.':'')};
+}
+function abort(){
+  clearTimeout(debounce);req++;if(worker&&task){worker.terminate();worker=null}
+  task='';$('run').disabled=false;
+}
+function compute(type,o,done,config=c){
+  abort();task=type;const id=++req,start=performance.now(),title=({solve:'Solving flow',sweep:'Computing polar',rigStudy:'Evaluating rigging',inverse:'Matching pressure',compare:'Solving comparison'})[type];
+  const fail=e=>{abort();$('fieldStatus').hidden=true;msg(e,'bad');if(type==='solve'){dirty=true;r=null;renderAnalysis();draw()}};
+  $('run').disabled=true;
+  if(type!=='solve')msg(title+'…','info',true);
+  try{
+    if(!worker)worker=new Worker(workerURL);
+    worker.onerror=e=>fail(e.message||'Local worker failed. Open the downloaded HTML directly in a current browser.');
+    worker.onmessage=ev=>{
+      const d=ev.data;if(d.id!==id||req!==id)return;
+      if(d.progress!=null){msg(title+' · '+Math.round(d.progress*100)+'%','info',true);return}
+      if(d.error)return fail(d.error);
+      task='';$('run').disabled=false;msg('');done(d.result,performance.now()-start);
+    };
+    worker.postMessage({task:type==='compare'?'solve':type,c:config,id,o});
+  }catch(e){fail(e.message)}
+}
+function solve(){
+  if(dirty)invalidateField();
+  if(trim&&(!Number.isFinite(goal)||Math.abs(goal)>6))return msg('Set a target lift between −6 and 6.','bad');
+  clearTimeout(debounce);
+  $('fieldStatus').hidden=false;$('fieldStatus').textContent='Solving flow…';
+  compute('solve',{trim,goal},(d,ms)=>{
+    timing=ms;c.alpha=d.alpha;r=d;dirty=false;$('fieldStatus').hidden=true;
+    if(trim)conditions();
+    renderAnalysis();
+    if(tab==='analysis'){draw();requestField()}else if(tab==='design'&&design==='inv'&&!inv)inverseView();
+  });
+}
+function changed(geom=false,fit=false){
+  abort();dirty=true;invalidateField();r=null;polar=null;study=null;inv=null;selected=-1;
+  if(geom){preset='custom';$('config').value=preset}
+  if(fit)camera=null;
+  if(tab!=='analysis')activate('analysis');
+  renderAnalysis();draw();
+  if($('live').checked){msg('');debounce=setTimeout(solve,180)}
+  else msg('Inputs have changed. Run the analysis to refresh results.');
+}
+function apply(z,keepPolar=false){
+  abort();invalidateField();c=copy(z);trim=false;active=-1;preset='custom';dirty=true;r=null;camera=null;
+  if(!keepPolar){polar=null;polarIdx=-1}study=null;inv=null;
+  controls();activate('analysis');solve();
+}
+function opt(values,sel){return values.map(t=>'<option value="'+esc(t[0])+'" '+(String(t[0])===String(sel)?'selected':'')+'>'+esc(t[1])+'</option>').join('')}
+function select(id,label,values,sel){return '<label>'+label+'<select id="'+id+'">'+opt(values,sel)+'</select></label>'}
+function num(id,label,v,min,max,step='any'){
+  return '<label>'+label+'<input type="number" id="'+id+'" value="'+v+'" min="'+min+'" max="'+max+'" step="'+step+'"></label>';
+}
+function numVal(id){
+  const el=$(id),x=el.valueAsNumber;
+  if(!el.checkValidity()||!Number.isFinite(x))throw Error('Check '+el.closest('label').textContent.trim()+' ('+el.min+' to '+el.max+').');return x;
+}
+function guard(fn){try{fn()}catch(e){if($('dialog').open){let p=$('modalError');if(!p){p=document.createElement('p');p.id='modalError';p.className='bad';$('dialogBody').append(p)}p.textContent=e.message}else msg(e.message,'bad')}}
+const elementOptions=()=>c.elements.map((e,k)=>[k,e.name]);
+function slider(id,title,v,lo,hi,step,unit='',min=lo,max=hi){
+  return '<div class="control"><div class="row"><label for="'+id+'">'+title+'</label><div class="withunit '+(!unit?'blank':'')+'"><input type="number" min="'+min+'" max="'+max+'" step="any" id="'+id+'" value="'+raw(v,5)+'"><span>'+unit+'</span></div></div><input aria-label="'+esc(title.replace(/<[^>]*>/g,''))+'" id="'+id+'Bar" type="range" value="'+v+'" min="'+lo+'" max="'+hi+'" step="'+step+'"></div>';
+}
+function linkRange(id,callback){
+  const v=$(id),b=$(id+'Bar'),fill=()=>b.style.setProperty('--val',(b.valueAsNumber-(+b.min))/(b.max-b.min)*100+'%');
+  let last=v.value;fill();b.oninput=()=>{v.value=b.value;last=v.value;fill();callback(+b.value)};
+  v.onchange=()=>{if(v.value===''||!v.checkValidity()){v.value=last;toast('Use a value between '+v.min+' and '+v.max+'.');return}
+    b.value=v.value;last=v.value;fill();callback(+v.value)};
+}
+function conditions(){
+  $('conditions').innerHTML=(trim?slider('goal','Lift coefficient',goal,-1,4,.01,'',-6,6)+'<div class="muted smallprint">Solved α = '+fmt(c.alpha,3)+'°</div>':slider('alpha','Angle of attack, α',c.alpha,-10,24,.25,'°',-30,30))+
+    slider('re','Reynolds number',c.re/1e6,.05,10,.05,'M',.01,100)+slider('mach','Mach number',c.mach,0,.6,.01);
+  all('[data-trim]').forEach(e=>{e.classList.toggle('active',String(trim)===e.dataset.trim);e.onclick=()=>{trim=e.dataset.trim==='true';if(trim&&r)goal=raw(r.cl,3);conditions();changed()}});
+  linkRange(trim?'goal':'alpha',v=>{if(trim)goal=v;else c.alpha=v;changed()});
+  linkRange('re',v=>{c.re=v*1e6;changed()});linkRange('mach',v=>{c.mach=v;changed()});
+}
+function summary(){
+  $('summary').textContent=c.n+' panels per element · '+(c.viscous?'Integral BL':'Inviscid');
+}
+function advanced(){
+  $('advanced').innerHTML=num('panels','Panels per element',c.n,40,Math.min(260,Math.floor(960/c.elements.length)),2)+
+    '<label class="switch"><input type="checkbox" id="visc" '+(c.viscous?'checked':'')+'><span></span>Estimate boundary layers</label><div class="formgrid">'+
+    num('refX','Moment x/c',c.refX,-5,5)+num('refY','Moment y/c',c.refY,-5,5)+'</div><p class="smallprint muted">Positive moment is nose-up. All positions use one reference chord.</p>';
+  for(let id of ['panels','refX','refY'])$(id).onchange=()=>guard(()=>{const key=id==='panels'?'n':id;try{c[key]=numVal(id)}catch(err){$(id).value=c[key];throw err}summary();changed()});
+  $('visc').onchange=()=>{c.viscous=$('visc').checked;summary();changed()};
+  summary();
+}
+function glyph(e,k){
+  let path='';try{path=F.local(e,50).map(([x,y],i)=>(i?'L':'M')+(x*37+1).toFixed(2)+','+(10-y*57).toFixed(2)).join('')+'Z'}catch{}
+  return '<svg width="38" height="20" viewBox="0 0 40 20" style="overflow:visible"><path d="'+path+'" fill="'+color(k)+'" stroke="'+color(k)+'" stroke-width="1" transform="rotate('+F.clamp(e.angle,-20,20)+' 20 10)"/></svg>';
+}
+function elements(){
+  $('config').value=preset;
+  $('add').hidden=c.elements.length>=6;
+  $('elements').innerHTML=c.elements.map((e,k)=>'<div class="element '+(k===active?'open':'')+'"><button class="eltitle" data-k="'+k+'" aria-expanded="'+(active===k)+'">'+glyph(e,k)+'<b>'+esc(e.name)+'</b><span class="meta">'+(e.custom?'Imported':'NACA '+esc(e.code))+'</span>'+icon(k===active?'down':'right',14)+'</button>'+(k===active?'<div class="elbody" id="editor"></div>':'')+'</div>').join('');
+  all('.eltitle').forEach(b=>b.onclick=()=>{active=active===+b.dataset.k?-1:+b.dataset.k;elements();draw()});
+  if(active<0)return;
+  const k=active,e=c.elements[k];
+  $('editor').innerHTML='<div class="formgrid"><label>Name<input type="text" id="ename" maxlength="22" value="'+esc(e.name)+'"></label><label>NACA 4-digit<input type="text" maxlength="4" id="ecode" placeholder="DAT" value="'+(e.custom?'':esc(e.code))+'"></label>'+
+    num('echord','Chord / c',raw(e.chord),.01,4)+num('eangle','Deflection °',raw(e.angle),-85,85)+num('ex','LE x / c',raw(e.x),-5,5)+num('ey','LE y / c',raw(e.y),-5,5)+'</div><label for="eangleBar">Rotate about leading edge</label><input aria-label="Element deflection" id="eangleBar" type="range" min="-85" max="85" step="0.25" value="'+e.angle+'">'+
+    (c.elements.length>1?'<button class="outline wide" id="rig">'+icon('ruler',16)+'Set gap &amp; overlap</button>':'')+
+    '<details style="margin-top:10px"><summary class="label" style="cursor:pointer">Trips and shape modes</summary><div class="formgrid">'+num('etripU','Top trip x/c',e.tripU,0,1)+num('etripL','Bottom x/c',e.tripL,0,1)+'</div><p class="muted smallprint">1 = natural transition. Coordinates use the local chord.</p><button class="text" id="modes">Shape modes ('+e.shape.length+')</button></details>'+
+    '<div class="row"><button class="text" id="replace">Load DAT</button><button class="text red" id="remove" '+(c.elements.length===1?'disabled':'')+'>Remove</button></div>';
+  for(let prop of ['chord','x','y','tripU','tripL'])$('e'+prop).onchange=()=>guard(()=>{try{e[prop]=numVal('e'+prop)}catch(err){$('e'+prop).value=e[prop];throw err}changed(true)});
+  linkRange('eangle',v=>{e.angle=v;changed(true);document.querySelector('.element.open .eltitle svg').outerHTML=glyph(e,k)});
+  $('ename').onchange=()=>{e.name=$('ename').value.trim()||'Element '+(k+1);changed(true);elements()};
+  $('ecode').onchange=()=>guard(()=>{
+    const z=copy(c);Object.assign(z.elements[k],{code:$('ecode').value.trim(),custom:null,shape:[]});
+    try{F.check(z)}catch(err){$('ecode').value=e.custom?'':e.code;throw err}c=z;changed(true);elements();
+  });
+  $('remove').onclick=()=>{c.elements.splice(k,1);active=-1;controls();changed(true,true)};
+  if($('rig'))$('rig').onclick=()=>rigDialog(k);
+  $('modes').onclick=()=>shapeDialog(k);$('replace').onclick=()=>importDialog(k);
+}
+function controls(){elements();conditions();advanced()}
+function rigDialog(k){
+  const j=F.adjacent(c,k);
+  modal('Slot geometry','<p>Move '+esc(c.elements[k].name)+' relative to another element. A positive overlap puts the downstream leading edge ahead of the upstream trailing edge.</p>'+
+    select('partner','Reference element',elementOptions().filter(t=>t[0]!==k),j)+'<div id="gapForm"></div><p class="smallprint">Gap is the shortest distance between the panelled contours. The downstream element is placed underneath the upstream trailing edge.</p><button class="primary wide" id="place">Apply position</button>');
+  function fill(){
+    let a=+($('partner').value),p=F.inspect(F.geometry(c)).pairs.find(d=>d.i===Math.min(a,k)&&d.j===Math.max(a,k));
+    $('gapForm').innerHTML='<div class="formgrid">'+num('gap','Gap (% c)',raw(p.gap*100,4),.02,100)+num('overlap','Overlap (% c)',raw(p.overlap*100,4),-100,100)+'</div>';
+  }
+  fill();$('partner').onchange=fill;
+  $('place').onclick=()=>guard(()=>{
+    const z=copy(c);F.rig(z,k,+$('partner').value,numVal('overlap')/100,numVal('gap')/100);
+    const err=F.inspect(F.geometry(z)).errors;if(err.length)throw Error(err[0]);
+    c=z;$('dialog').close();elements();changed(true,true);
+  });
+}
+function shapeDialog(k){
+  const e=c.elements[k];
+  modal('Shape modes · '+e.name,'<p>Apply a smooth Hicks-Henne bump to one surface, or move both surfaces together to change camber. Amplitude is positive upwards.</p>'+
+    '<div class="formgrid">'+select('mside','Surface',[['U','Upper'],['L','Lower'],['B','Both']],'U')+num('mpos','Peak x/c',.4,.02,.98)+num('mamp','Amplitude (% local c)',.3,-5,5)+'</div><div class="row"><button class="outline" id="clearMode">Clear '+e.shape.length+' modes</button><button class="primary" id="addMode">Add mode</button></div>');
+  $('clearMode').onclick=()=>{e.shape=[];$('dialog').close();changed(true);elements()};
+  $('addMode').onclick=()=>guard(()=>{const z=copy(c);z.elements[k].shape.push({side:$('mside').value,x:numVal('mpos'),a:numVal('mamp')/100});
+    const err=F.inspect(F.geometry(z)).errors;if(err.length)throw Error(err[0]);c=z;$('dialog').close();elements();changed(true)});
+}
+$('settingsToggle').onclick=()=>{$('advanced').hidden=!$('advanced').hidden;$('settingsToggle').setAttribute('aria-expanded',!$('advanced').hidden)};
+$('config').onchange=()=>{
+  const type=$('config').value;c.elements=F.preset(type).elements;c.n=Math.min(c.n,2*Math.floor(480/c.elements.length));active=-1;importNotes=[];preset=type;controls();changed(false,true);
+};
+$('add').onclick=()=>{
+  const x=Math.max(...c.elements.map(e=>e.x+e.chord*Math.cos(e.angle*Math.PI/180)));
+  c.elements.push(F.element('Foil '+(c.elements.length+1),'0010',.2,x+.016,Math.min(...c.elements.map(e=>e.y-e.chord*Math.sin(e.angle*Math.PI/180)))-.018,12));
+  c.n=Math.min(c.n,2*Math.floor(480/c.elements.length));active=c.elements.length-1;controls();changed(true,true);
+};
+$('reset').onclick=()=>{c=F.preset();pin=null;polar=null;reference=null;trim=false;active=-1;importNotes=[];preset='three';$('live').checked=true;controls();changed(false,true)};
+$('run').onclick=()=>{if(tab!=='analysis')activate('analysis');$('aside').classList.remove('show');solve()};
+$('live').onchange=()=>{if($('live').checked&&dirty)solve()};
+$('mobile').onclick=()=>$('aside').classList.toggle('show');
+document.querySelector('main').addEventListener('pointerdown',()=>$('aside').classList.remove('show'));
+
+// The field renderer works in world coordinates. The canvas always uses equal scales.
+let camera=null,mesh=null,preparedImage=null,drag=null,hover=null,probe=null,drawLines=true,nodes=false,measure=false,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=true;
+const canvas=$('field'),motion=$('motion'),scene=$('scene');
+function dims(el){
+  const w=el.clientWidth,h=el.clientHeight,d=Math.min(devicePixelRatio||1,2);
+  if(!w||!h)return null;
+  if(el.width!==Math.round(w*d)||el.height!==Math.round(h*d)){el.width=Math.round(w*d);el.height=Math.round(h*d)}
+  const g=el.getContext('2d');g.setTransform(d,0,0,d,0,0);
+  return {g,w,h,d};
+}
+function safeGeo(){try{return F.geometry(c)}catch{return []}}
+function world(W,H){
+  if(!camera){
+    const gs=safeGeo(),pts=gs.flatMap(a=>a.G);
+    if(!pts.length)return {left:-.2,top:.3,w:1.4,h:.6};
+    const X=pts.map(p=>p[0]),Y=pts.map(p=>p[1]);
+    let x=Math.min(...X),y=Math.min(...Y),w=Math.max(...X)-x,h=Math.max(...Y)-y;
+    camera={x:x+.5*w,y:y+.5*h+(W<500?.045:0)*w,w:Math.max(w*(W<540?1.36:1.29),h*W/H*1.64)};
+  }
+  const h=H*camera.w/W;
+  return {left:camera.x-camera.w/2,top:camera.y+h/2,w:camera.w,h};
+}
+function invalidateField(){
+  clearTimeout(fieldTimer);ftoken++;mesh=null;preparedImage=null;
+  if(fieldWorker){fieldWorker.terminate();fieldWorker=null}
+  $('fieldStatus').hidden=true;probe=null;hover=null;
+}
+function requestField(){
+  if(!r||!scene.clientWidth||tab!=='analysis'||(view==='geom'&&!drawLines))return;
+  if(mesh&&mesh.bounds.w===camera?.w&&preparedImage){draw();return}
+  const bounds=world(scene.clientWidth,scene.clientHeight),id=++ftoken;
+  if(fieldWorker)fieldWorker.terminate();
+  fieldWorker=new Worker(workerURL);
+  fieldWorker.onmessage=e=>{
+    if(id!==ftoken)return;
+    $('fieldStatus').hidden=true;
+    fieldWorker.terminate();fieldWorker=null;
+    if(e.data.error){toast(e.data.error);return}
+    mesh=e.data.result;preparedImage=null;draw();
+  };
+  fieldWorker.onerror=()=>{$('fieldStatus').hidden=true;toast('Unable to compute the velocity grid.')};
+  fieldWorker.postMessage({id,task:'field',o:{bounds,r,res:scene.classList.contains('full')?385:Math.max(208,Math.min(320,Math.round(scene.clientWidth/3.4)))}});
+  fieldTimer=setTimeout(()=>{if(id===ftoken&&!mesh){$('fieldStatus').textContent='Computing field…';$('fieldStatus').hidden=false}},400);
+}
+const palette=[[0,22,19,57],[.2,24,37,84],[.39,18,49,96],[.48,17,68,126],[.52,16,91,156],[.575,10,130,183],[.635,2,173,191],[.7,38,207,181],[.77,170,229,144],[.83,251,215,110],[.91,252,135,79],[1,226,73,59]];
+function rgb(v){
+  v=F.clamp(v,0,1);
+  let i=1;while(i<palette.length-1&&palette[i][0]<v)i++;
+  const a=palette[i-1],b=palette[i],t=(v-a[0])/(b[0]-a[0]);
+  return [1,2,3].map(j=>Math.round(a[j]+t*(b[j]-a[j])));
+}
+const lookup=Array.from({length:1025},(_,i)=>rgb(i/1024));
+function ramp(t){return view==='cp'?1-t:t}
+function scale(){
+  const labels=view==='cp'?['−3','−2','−1','0','1']:['0','0.5','1.0','1.5','2.0'];
+  const bg=palette.map(p=>'rgb('+p.slice(1).join(',')+') '+p[0]*100+'%').join(',');
+  $('scale').innerHTML=view==='geom'?'Geometry · x/c, y/c':'<span>'+(view==='cp'?'C<sub>p</sub>':'V / V<sub>∞</sub>')+'</span><div><div class="ramp" style="background:linear-gradient(to '+(view==='cp'?'left':'right')+','+bg+')"></div><div class="ticks">'+labels.map(v=>'<span>'+v+'</span>').join('')+'</div></div>';
+}
+function bitmap(){
+  if(preparedImage?.key===view)return preparedImage.el;
+  const {nx,ny,q}=mesh,el=document.createElement('canvas');el.width=nx;el.height=ny;
+  const ctx=el.getContext('2d'),im=ctx.createImageData(nx,ny);
+  for(let i=0;i<q.length;i++){
+    const v=view==='cp'?(1-F.pressure(q[i],c.mach))/4:q[i]/2;
+    const col=lookup[Math.round(1024*F.clamp(v,0,1))];
+    im.data[i*4]=col[0];im.data[i*4+1]=col[1];im.data[i*4+2]=col[2];im.data[i*4+3]=255;
+  }
+  ctx.putImageData(im,0,0);
+  preparedImage={key:view,el};return el;
+}
+function mapFun(b,W,H){
+  const s=W/b.w;return {X:x=>(x-b.left)*s,Y:y=>(b.top-y)*s,s};
+}
+function point(e){
+  const box=canvas.getBoundingClientRect(),b=world(box.width,box.height);
+  return [b.left+(e.clientX-box.left)*b.w/box.width,b.top-(e.clientY-box.top)*b.h/box.height];
+}
+function draw(){
+  if(tab!=='analysis')return;
+  const d=dims(canvas);if(!d)return;
+  const {g,w:W,h:H}=d,b=world(W,H),{X,Y,s}=mapFun(b,W,H),gs=r?r.gs:safeGeo();
+  g.fillStyle='#0b2441';g.fillRect(0,0,W,H);
+  if(mesh&&view!=='geom'){
+    const m=mesh.bounds,dx=m.w*s/(mesh.nx-1),dy=m.h*s/(mesh.ny-1);
+    g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+    g.drawImage(bitmap(),X(m.left)-dx*.5,Y(m.top)-dy*.5,m.w*s+dx,m.h*s+dy);
+  }else{
+    const step=nice(b.w/12);
+    g.strokeStyle='#c4dfff21';g.lineWidth=1;g.fillStyle='#b9d2ee96';g.font='12px Arial';g.beginPath();
+    for(let x=Math.ceil(b.left/step)*step;x<b.left+b.w;x+=step){g.moveTo(X(x),0);g.lineTo(X(x),H);if(view==='geom')g.fillText(String(raw(x,4)),X(x)+3,H-42)}
+    for(let y=Math.ceil((b.top-b.h)/step)*step;y<=b.top;y+=step){g.moveTo(0,Y(y));g.lineTo(W,Y(y));if(view==='geom')g.fillText(String(raw(y,4)),8,Y(y)-5)}
+    g.stroke();
+  }
+  if(mesh&&drawLines){
+    g.lineWidth=1;g.strokeStyle=view==='geom'?'#aedafa58':'#e0f7ff73';
+    for(const l of mesh.lines){
+      g.beginPath();for(let j=0;j<l.length;j++){let x=X(l[j][0]),y=Y(l[j][1]);if(j)g.lineTo(x,y);else g.moveTo(x,y)}
+      g.stroke();
+    }
+  }
+  gs.forEach(({G,e},k)=>{
+    g.beginPath();for(let j=0;j<G.length;j++){let x=X(G[j][0]),y=Y(G[j][1]);if(j)g.lineTo(x,y);else g.moveTo(x,y)}
+    g.closePath();g.save();g.shadowBlur=5;g.shadowOffsetY=2;g.shadowColor='#051c3966';g.fillStyle=k===active?'#e0f5ff':'#f4f9ff';g.fill();g.restore();
+    g.lineWidth=k===active?2:1.25;g.strokeStyle=k===active?'#77deff':'#122e54';g.stroke();
+    if(nodes||view==='geom'){
+      g.fillStyle='#3688fa';for(let j=0;j<G.length;j++){g.beginPath();g.arc(X(G[j][0]),Y(G[j][1]),1.85,0,Math.PI*2);g.fill()}
+    }
+    if(view==='geom'||active===k||hover===k){
+      const p=G[Math.round(.33*c.n)];
+      label(g,X(p[0]),Y(p[1])-27,e.name+' · '+fmt(e.angle,1)+'°',W,H,color(k));
+    }
+  });
+  if(plot==='bl'&&r&&c.viscous){
+    for(const p of r.surfaces.filter(p=>p.event)){
+      const x=X(p.x),y=Y(p.y);
+      g.beginPath();g.arc(x,y,4,0,2*Math.PI);g.fillStyle=p.event==='separation'?'#da3d43':'#ffc941';
+      g.fill();g.strokeStyle='#153557';g.lineWidth=1.2;g.stroke();
+    }
+  }
+  if(measure&&gs.length>1){
+    const pairs=r?r.pairs:F.inspect(gs).pairs;
+    const order=gs.map((g,i)=>i).sort((i,j)=>gs[i].e.x-gs[j].e.x);
+    for(let d of pairs){
+      if(!d.p||Math.abs(order.indexOf(d.i)-order.indexOf(d.j))!==1)continue;
+      const x=X(d.p[0]),y=Y(d.p[1]),x2=X(d.q[0]),y2=Y(d.q[1]);
+      g.lineWidth=2;g.strokeStyle='#ffe389';g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.stroke();
+      for(let u of [[x,y],[x2,y2]]){g.beginPath();g.arc(...u,3.5,0,2*Math.PI);g.fillStyle='#ffe389';g.fill()}
+      const ym=Math.min(H-52,Math.max(y,y2)+39);g.lineWidth=1;g.setLineDash([3,3]);g.beginPath();g.moveTo(x2,y2);g.lineTo(x2,ym);g.stroke();g.setLineDash([]);
+      label(g,x2,ym,'Gap '+fmt(d.gap*100,2)+'% · O/L '+fmt(d.overlap*100,2)+'%',W,H);
+    }
+  }
+  if(probe){
+    g.beginPath();g.arc(X(probe.x),Y(probe.y),4.5,0,2*Math.PI);g.fillStyle='#ffaf4b';g.fill();g.strokeStyle='white';g.lineWidth=2;g.stroke();
+  }
+  if(!drag&&hover==null)readout();
+}
+function label(g,x,y,t,W,H,col){
+  g.font='500 12px Arial';const w=g.measureText(t).width+18+(col?13:0);x=F.clamp(x,w/2+4,W-w/2-4);y=F.clamp(y,14,H-14);
+  g.fillStyle='#061d38e8';g.beginPath();g.roundRect(x-w/2,y-12,w,24,6);g.fill();
+  if(col){g.fillStyle=col;g.beginPath();g.arc(x-w/2+11,y,4,0,Math.PI*2);g.fill()}
+  g.fillStyle='#fff';g.fillText(t,x-w/2+9+(col?13:0),y+4);
+}
+function readout(){
+  $('readout').textContent=r?r.surfaces.length+' panels   ·   α '+fmt(c.alpha,2)+'°':'Geometry preview';
+}
+let frame=0,clock=0,animationClear=false;
+function animate(now){
+  requestAnimationFrame(animate);
+  if(!visible||tab!=='analysis'||now-frame<32)return;
+  const stopped=!playing||!mesh||!drawLines||view==='geom'||!camera;
+  if(stopped&&animationClear)return;
+  const d=dims(motion);if(!d)return;
+  let {w,h,g}=d;g.clearRect(0,0,w,h);
+  const delta=Math.min(60,now-frame);frame=now;
+  animationClear=stopped;if(stopped)return;
+  clock+=delta;
+  const {X,Y}=mapFun(world(w,h),w,h);
+  g.lineCap='round';g.lineWidth=1.6;
+  const drawseg=(l,j,n)=>{g.moveTo(X(l[j][0]),Y(l[j][1]));for(let i=1;i<=n;i++)g.lineTo(X(l[j+i][0]),Y(l[j+i][1]))};
+  for(let z=0;z<3;z++){
+    g.strokeStyle=['#ffffff46','#ffffff90','#ffffffed'][z];g.beginPath();
+    mesh.lines.forEach((l,i)=>{
+      if(!l.tm){let t=0;l.tm=l.map(p=>t+=1/Math.max(.2,p[2]))}
+      let next=((i*173.183+clock*.082)%118);
+      while(next<l.tm[l.length-11]){
+        let lo=0,hi=l.length-11;while(lo<hi){let m=(lo+hi)>>1;if(l.tm[m]<next)lo=m+1;else hi=m}
+        drawseg(l,lo+z*3,3);next+=118;
+      }
+    });g.stroke();
+  }
+}
+new IntersectionObserver(t=>visible=t[0].isIntersecting).observe(scene);
+function changeView(){
+  invalidateField();draw();clearTimeout(updateTimer);updateTimer=setTimeout(requestField,115);
+}
+function zoom(f,pt){
+  if(!camera)return;
+  const q=F.clamp(camera.w*f,.008,30)/camera.w;
+  if(pt){camera.x=pt[0]+(camera.x-pt[0])*q;camera.y=pt[1]+(camera.y-pt[1])*q}
+  camera.w*=q;changeView();
+}
+$('zin').onclick=()=>zoom(.75);$('zout').onclick=()=>zoom(1/.75);
+$('fit').onclick=()=>{camera=null;changeView()};
+$('expand').onclick=()=>{scene.classList.toggle('full');camera=null;changeView()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&scene.classList.contains('full'))$('expand').click()});
+function updatePlay(){
+  $('animate').innerHTML=icon(playing?'pause':'play');$('animate').title=(playing?'Pause':'Play')+' flow tracers';
+  $('animate').disabled=view==='geom'||!drawLines;
+}
+$('animate').onclick=()=>{playing=!playing;updatePlay()};updatePlay();
+for(let id of ['lines','nodes','measure'])$(id).onclick=()=>{
+  const state=$(id).classList.toggle('active');$(id).setAttribute('aria-pressed',state);
+  if(id==='lines'){drawLines=state;if(!mesh&&state)requestField();updatePlay()}
+  if(id==='nodes')nodes=state;
+  if(id==='measure'){measure=state;if(c.elements.length===1&&state)toast('Add another element to measure a slot.')}
+  draw();
+};
+all('[data-view]').forEach(btn=>btn.onclick=()=>{view=btn.dataset.view;all('[data-view]').forEach(t=>t.classList.toggle('active',t===btn));scale();updatePlay();draw();if(!mesh)requestField()});
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.14:1/1.14,point(e))},{passive:false});
+function picked(pt){return (r?.gs||safeGeo()).findIndex(g=>F.inside(pt,g.G))}
+canvas.onpointerdown=e=>{
+  if(e.button!==0||!camera)return;
+  const p=point(e),k=e.shiftKey?-1:picked(p);canvas.setPointerCapture(e.pointerId);
+  drag={x:e.clientX,y:e.clientY,cam:{...camera},k,e:k>=0?{...c.elements[k]}:null,moved:false};
+  canvas.style.cursor='grabbing';
+};
+canvas.onpointermove=e=>{
+  if(!camera)return;
+  const p=point(e);
+  if(drag){
+    const dx=(e.clientX-drag.x)*drag.cam.w/canvas.clientWidth,dy=(drag.y-e.clientY)*drag.cam.w/canvas.clientWidth;
+    if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<3)return;
+    if(!drag.moved){
+      if(drag.k>=0){abort();r=null;dirty=true;renderAnalysis()}
+      invalidateField();drag.moved=true;
+    }
+    if(drag.e){
+      const q=c.elements[drag.k];q.x=raw(F.clamp(drag.e.x+dx,-5,5));q.y=raw(F.clamp(drag.e.y+dy,-5,5));
+      $('readout').textContent='LE   '+fmt(q.x,4)+' , '+fmt(q.y,4);
+    }else{camera.x=drag.cam.x-dx;camera.y=drag.cam.y-dy}
+    draw();return;
+  }
+  const k=picked(p);if(k!==hover){hover=k;draw()}
+  canvas.style.cursor=k>=0?'move':'grab';
+  if(k>=0){$('readout').textContent=c.elements[k].name+' · drag to move';return}
+  let t='x/c '+fmt(p[0])+'   y/c '+fmt(p[1]);
+  if(r&&view!=='geom'){
+    const v=Math.hypot(...F.flowAt(r,...p,true));t+='   ·   '+(view==='cp'?'Cp '+fmt(F.pressure(v,c.mach)):'V/V∞ '+fmt(v));
+  }
+  $('readout').textContent=t;
+};
+canvas.onpointerleave=()=>{if(!drag){hover=null;readout();draw()}};
+canvas.onpointerup=canvas.onpointercancel=()=>{
+  if(!drag)return;
+  const {k,moved}=drag;drag=null;canvas.style.cursor='grab';
+  if(k>=0){active=k;elements();if(moved)changed(true);else draw()}
+  else if(moved)requestField();
+};
+new ResizeObserver(()=>{if(tab!=='analysis'||!canvas.clientWidth)return;camera=null;changeView()}).observe(scene);
+
+// Responsive line charts with nearest-sample inspection.
+function nice(v){
+  if(!(v>0))return 1;
+  const z=10**Math.floor(Math.log10(v)),t=v/z;
+  return (t<1.45?1:t<2.9?2:t<6.5?5:10)*z;
+}
+function swatch(t,col,dash=false){return '<span class="swatch"><span class="key '+(dash?'dashed':'')+'" style="--col:'+col+'"></span>'+esc(t)+'</span>'}
+function chartArea(id){return '<div class="plotwrap"><canvas class="chart" id="'+id+'"></canvas><div class="tip" hidden></div></div>'}
+function lineChart(id,series,opt={}){
+  const el=$(id);if(!el)return;
+  const tip=el.nextElementSibling,points=series.flatMap(s=>s.data.filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)));
+  const dataX=points.map(p=>p.x),dataY=points.map(p=>p.y);
+  const x0=Math.min(...dataX),x1=Math.max(...dataX),y0=Math.min(...dataY),y1=Math.max(...dataY);
+  let hover=null,coords=[];
+  function paint(){
+    const d=dims(el);if(!d)return;
+    const {g,w,h}=d;g.clearRect(0,0,w,h);
+    if(!points.length){g.fillStyle='#405573';g.font='14px Arial';g.fillText('No valid samples for this quantity.',15,48);return}
+    const left=w<500?53:60,top=16,bottom=h-37,right=w-19;
+    function ticks(low,high,count,st){
+      if(high===low){const p=Math.max(.001,Math.abs(low)*.1);low-=p;high+=p}
+      const step=st||nice((high-low)/count);
+      const mi=Math.floor(low/step+1e-9),ma=Math.ceil(high/step-1e-9);
+      const list=Array.from({length:ma-mi+1},(_,i)=>(mi+i)*step);
+      return {mi:mi*step,ma:ma*step,list,dec:Math.max(0,-Math.floor(Math.log10(step)+1e-8))};
+    }
+    const tx=ticks(x0,x1,Math.max(3,w/92)),ty=ticks(y0,y1,Math.max(3,h/45));
+    const X=x=>left+(x-tx.mi)/(tx.ma-tx.mi)*(right-left);
+    const Y=y=>opt.flip?top+(y-ty.mi)/(ty.ma-ty.mi)*(bottom-top):bottom-(y-ty.mi)/(ty.ma-ty.mi)*(bottom-top);
+    coords=[];
+    g.font='12px Arial';g.fillStyle='#536880';g.textAlign='center';
+    for(let x of tx.list){
+      g.strokeStyle='#e6ecf4';g.lineWidth=1;g.beginPath();g.moveTo(X(x),top);g.lineTo(X(x),bottom);g.stroke();
+      g.fillText(fmt(x,Math.min(tx.dec,5)),X(x),bottom+17);
+    }
+    g.textAlign='right';
+    for(let y of ty.list){
+      g.strokeStyle=y===0?'#c4d0e1':'#e4eaf2';g.beginPath();g.moveTo(left,Y(y));g.lineTo(right,Y(y));g.stroke();
+      g.fillText(fmt(y,Math.min(ty.dec,6)),left-9,Y(y)+4);
+    }
+    g.fillStyle='#354c68';g.textAlign='center';g.font='13px Arial';
+    g.fillText(opt.x||'x / c',(left+right)*.5,h-2);
+    g.save();g.translate(12,(top+bottom)*.5);g.rotate(-Math.PI/2);g.fillText(opt.y||'Cₚ',0,0);g.restore();
+    g.lineJoin='round';g.lineCap='round';
+    for(const s of series){
+      let first=true;
+      g.strokeStyle=s.col;g.lineWidth=s.width||2;g.setLineDash(s.dash?[5,4]:[]);g.beginPath();
+      for(const p of s.data){
+        if(!Number.isFinite(p.y)||!Number.isFinite(p.x)){first=true;continue}
+        const x=X(p.x),y=Y(p.y);
+        if(first){g.moveTo(x,y);first=false}else g.lineTo(x,y);
+        coords.push({x,y,p,s});
+      }
+      g.stroke();g.setLineDash([]);
+    }
+    for(const q of coords){
+      if(!(q.s.dots||q.p.mark))continue;
+      g.fillStyle=q.p.mark||q.s.col;g.beginPath();g.arc(q.x,q.y,3.6,0,Math.PI*2);g.fill();g.strokeStyle='#fff';g.lineWidth=1;g.stroke();
+    }
+    if(hover){
+      const q=hover;
+      g.strokeStyle='#8b9aad';g.lineWidth=1;g.setLineDash([3,3]);g.beginPath();g.moveTo(q.x,top);g.lineTo(q.x,bottom);g.stroke();g.setLineDash([]);
+      g.beginPath();g.arc(q.x,q.y,4.8,0,Math.PI*2);g.fillStyle=q.s.col;g.fill();g.lineWidth=1.8;g.strokeStyle='white';g.stroke();
+    }
+  }
+  const nearest=e=>{
+    const b=el.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+    let q=null,ds=Infinity;
+    for(let k of coords){const v=(k.x-x)**2+(k.y-y)**2;if(v<ds){ds=v;q=k}}
+    return q;
+  };
+  el.onpointermove=e=>{
+    const q=nearest(e);if(!q)return;
+    hover=q;paint();tip.hidden=false;
+    tip.innerHTML='<strong>'+esc(q.s.label)+'</strong><br>'+esc(opt.x||'x / c')+' '+fmt(q.p.x,4)+' &nbsp; '+esc(opt.y||'Cₚ')+' '+fmt(q.p.y,opt.digits||4)+(q.p.note?'<br>'+esc(q.p.note):'');
+    tip.style.left=Math.max(0,Math.min(el.clientWidth-tip.offsetWidth,q.x+12))+'px';
+    tip.style.top=Math.max(0,q.y-tip.offsetHeight-9)+'px';
+    if(q.p.sample){probe=q.p.sample;draw()}
+  };
+  el.onpointerleave=()=>{hover=null;paint();tip.hidden=true;probe=null;draw()};
+  if(opt.onClick){el.style.cursor='pointer';el.onclick=e=>{const q=nearest(e);if(q?.p.idx!=null)opt.onClick(q.p.idx)}}
+  el.repaint=paint;paint();
+}
+function table(head,body){return '<div class="tablewrap"><table><thead><tr>'+head.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>'}
+const tr=(cells,attrs='')=>'<tr '+attrs+'>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+function tag(e,k){return '<span class="dot" style="--col:'+color(k)+'"></span>'+esc(e.name)}
+function renderAnalysis(){
+  const data=[['Lift','C<sub>L</sub>',r?.cl,4],['Drag est.','C<sub>D</sub>',r?.cd,5],['Efficiency','L/D',r?.ld,1],['Moment','C<sub>m</sub>',r?.cm,4],['Min. pressure','C<sub>p,min</sub>',r?.cpmin,3]];
+  const issue=r?.warnings[0]||r?.cautions[0];
+  $('metrics').innerHTML=data.map(([label,sym,val,n],i)=>'<div class="metric"><div class="label"><span>'+label+' &nbsp;</span>'+sym+(issue&&i===1?' <button class="metricWarn" title="'+esc(issue)+'" aria-label="Review model warnings">'+icon('warn',15)+'</button>':'')+'</div><strong>'+fmt(val,n)+'</strong></div>').join('');
+  const flag=document.querySelector('.metricWarn');
+  if(flag)flag.onclick=()=>{choosePlot('checks');$('plotBody').scrollIntoView({block:'nearest'})};
+  const count=r?r.warnings.length+r.cautions.length:0;
+  $('count').textContent=count||'';
+  $('pin').disabled=!r&&!pin;$('chartExport').disabled=!r;
+  $('pin').innerHTML=icon('pin',16)+(pin?'Unpin':'Pin case');
+  $('pin').classList.toggle('active',!!pin);
+  $('statusbar').innerHTML=r?'<span>Linear vortex panels · '+(c.viscous?'One-way integral boundary layer':'Inviscid')+' · '+Math.round(timing)+' ms</span><button id="details" class="text" style="color:'+(count?'#995005':'#087563')+'">'+icon(count?'warn':'check',15)+(count?count+' model '+(count===1?'warning':'warnings'):'Numerical checks')+'</button>':'<span>Run an analysis to calculate surface loads.</span>';
+  if($('details'))$('details').onclick=()=>choosePlot('checks');
+  plotPart();
+}
+function choosePlot(key){plot=key;probe=null;draw();all('[data-plot]').forEach(t=>t.classList.toggle('active',t.dataset.plot===plot));plotPart()}
+all('[data-plot]').forEach(b=>b.onclick=()=>choosePlot(b.dataset.plot));
+$('pin').onclick=()=>{pin=pin?null:r;renderAnalysis();toast(pin?'Pinned. Change a condition to compare pressure curves.':'Baseline removed.')};
+const blOpts=[['cf','Skin friction · Cf'],['dstar','Displacement · δ*/c'],['theta','Momentum · θ/c'],['H','Shape factor · H'],['ret','Reynolds · Reθ'],['ue','Edge speed · Ue/V∞']];
+function plotPart(){
+  const body=$('plotBody');
+  if(!r){body.innerHTML='<p class="muted prose">Results appear here after a successful solve.</p>';return}
+  if(plot==='checks'){
+    body.innerHTML='<div class="checks"><div class="ok">Panel solve completed. Maximum panel-averaged normal velocity residual '+r.residual.toExponential(2)+' V∞. '+r.surfaces.length+' panels with '+r.parts.length+' Kutta condition'+(r.parts.length===1?'':'s')+'.</div>'+
+      r.warnings.map(t=>'<div class="bad">'+esc(t)+'</div>').join('')+r.cautions.map(t=>'<div class="warn">'+esc(t)+'</div>').join('')+
+      [...r.notes,...importNotes].map(t=>'<div class="info">'+esc(t)+'</div>').join('')+
+      '<p class="prose">Incompressible circulation C<sub>L</sub> = '+fmt(r.clGamma,5)+'. Integrated pressure drag projection = '+fmt(r.cdp,6)+'. This projection is a numerical diagnostic. Lift and moment use '+(c.mach?'Kármán-Tsien corrected':'incompressible')+' pressures. Boundary layers do not feed back into the pressure field.</p></div>'+
+      (r.pairs.length?table(['Pair','Min. gap (% c)','Overlap (% c)'],r.pairs.map(d=>tr([esc(c.elements[d.i].name)+' / '+esc(c.elements[d.j].name),fmt(100*d.gap,4),fmt(d.overlap*100,4)])).join('')):'')+
+      '<button class="text" id="refine">Run panel refinement study</button>';
+    $('refine').onclick=()=>{activate('polars');$('sweepKey').value='n';sweepDefaults();$('sweepRun').click()};
+    return;
+  }
+  if(plot==='loads'){
+    const total=tr(['<b>Assembly</b>',fmt(r.cl,5),fmt(r.cd,6),fmt(r.cm,5),fmt(r.cpmin,4),'–','–']);
+    body.innerHTML=table(['Element','C<sub>L</sub>','Est. C<sub>D</sub>','C<sub>m</sub>','C<sub>p,min</sub>','Moment about LE','Local Re'],r.parts.map((p,k)=>tr([tag(p,k),fmt(p.cl,5),fmt(p.cd,6),fmt(p.cm,5),fmt(p.cpmin,4),fmt(p.cmLE,5),Math.round(c.re*c.elements[k].chord).toLocaleString('en-US')])).join('')+total)+'<p class="prose">Loads use the common reference chord. Moments are positive nose-up about ('+fmt(c.refX)+', '+fmt(c.refY)+'). The leading-edge column uses each element’s own leading edge.</p>';
+    if(pin)body.innerHTML+='<div class="info">Current assembly minus pinned '+esc(pin.parts.map(p=>p.name).join(' + '))+' at α = '+fmt(pin.alpha,2)+'° &nbsp; · &nbsp; ΔC<sub>L</sub> '+fmt(r.cl-pin.cl,4)+' &nbsp; ΔC<sub>m</sub> '+fmt(r.cm-pin.cm,4)+(pin.cd&&r.cd?' &nbsp; ΔC<sub>D</sub> '+fmt(r.cd-pin.cd,5):'')+'</div>';
+    if(r.parts.length>1){
+      const main=c.elements.reduce((m,e,i)=>e.chord>c.elements[m].chord?i:m,0);
+      body.insertAdjacentHTML('beforeend','<h3>Compare a subset of the assembly</h3><p class="smallprint muted">Choose the elements in the baseline. The solver keeps the same angle, positions and reference chord. Pinning adds this baseline to the pressure plot.</p><div class="row subset"><div class="legend">'+c.elements.map((e,k)=>'<label><input type="checkbox" data-base="'+k+'" '+(k===main?'checked':'')+'> '+esc(e.name)+'</label>').join('')+'</div><button class="outline" id="compare">'+icon('pin',16)+'Solve and pin</button></div>');
+      $('compare').onclick=()=>{
+        const subset=all('[data-base]:checked').map(el=>c.elements[+el.dataset.base]);
+        if(!subset.length)return toast('Select at least one baseline element.');
+        compute('compare',{},d=>{pin=d;renderAnalysis();toast('Pinned '+d.parts.map(p=>p.name).join(' + ')+'.')},{...c,elements:subset});
+      };
+    }
+    return;
+  }
+  if(plot==='bl'&&!c.viscous){body.innerHTML='<p class="prose">Enable boundary-layer estimates in Solver settings to see this view.</p>';return}
+  const key=plot==='bl'?blVar:'cp',series=[];
+  const legend=r.parts.map((p,k)=>swatch(p.name,color(k))).join('');
+  body.innerHTML='<div class="row plotopts"><div class="legend">'+legend+(pin&&plot==='cp'?swatch('Pinned · '+pin.parts.map(p=>p.name).join(' + '),'#94a3ba'):'')+'</div><div class="legend">'+swatch('Upper','#566b88')+swatch('Lower','#566b88',true)+(plot==='bl'?'<select id="blValue" style="width:auto">'+opt(blOpts,key)+'</select>':'')+'</div></div>'+chartArea('surfaceChart');
+  if($('blValue'))$('blValue').onchange=()=>{blVar=$('blValue').value;plotPart()};
+  function addSet(result,pinned){
+    result.parts.forEach((p,k)=>{
+      for(let side of ['U','L']){
+        const ps=result.surfaces.filter(t=>t.k===k&&(plot==='bl'?(t.blSide||t.side):t.side)===side);
+        series.push({label:(pinned?'Pinned · ':'')+p.name+(side==='U'?' upper':' lower'),dash:side==='L',col:pinned?'#97a8bd':color(k),width:pinned?1.45:2.15,
+          data:ps.map(t=>({x:t.x,y:t[key],sample:pinned?null:t,mark:plot==='bl'&&t.event?(t.event==='transition'?'#e4a10b':'#d93a42'):null,note:plot==='bl'?(t.event||t.state):'Local x/c '+fmt(t.u,4)}))});
+      }
+    });
+  }
+  if(pin&&plot==='cp')addSet(pin,true);addSet(r,false);
+  lineChart('surfaceChart',series,{flip:key==='cp',y:key==='cp'?'Cₚ':blOpts.find(t=>t[0]===key)[1].split(' · ')[1],digits:plot==='bl'?6:4});
+  if(plot==='bl'){
+    let rows='';
+    r.parts.forEach((p,k)=>{for(const side of ['U','L']){
+      const z=p.bl?.[side];rows+=tr([tag(p,k),side==='U'?'Upper':'Lower',fmt(z?.transition?.x),esc(z?.transition?.why||'None'),fmt(z?.sep?.x),fmt(z?.drag,6)]);
+    }});
+    body.insertAdjacentHTML('beforeend','<div class="legend" style="margin:8px 0"><span><i class="dot" style="--col:#e4a10b"></i>Transition</span><span><i class="dot" style="--col:#d93a42"></i>Turbulent separation indicator</span></div>'+table(['Element','Surface','Transition x/c','Trigger','Turbulent sep. x/c','Est. C<sub>D</sub>'],rows)+'<p class="smallprint muted">Table stations use local chord. Chart positions use the assembly chord. Laminar separation triggers immediate transition by assumption.</p>');
+  }
+  if(r.warnings.length||r.cautions.length){
+    body.insertAdjacentHTML('beforeend','<button class="text" style="color:#9c570d;white-space:normal;text-align:left" id="cautionLink">'+icon('warn',16)+esc((r.warnings[0]||r.cautions[0]))+'</button>');$('cautionLink').onclick=()=>choosePlot('checks');
+  }
+}
+new ResizeObserver(()=>all('.chart').forEach(el=>el.repaint?.())).observe(document.querySelector('main'));
+
+const variables={alpha:'Angle of attack (°)',cl:'Target CL',re:'Reynolds (millions)',mach:'Mach number',angle:'Deflection (°)',gap:'Gap (% c)',overlap:'Overlap (% c)',n:'Panels per element'};
+const traces={cl:'Lift · CL',cd:'Estimated drag · CD',cm:'Pitching moment · Cm',ld:'Efficiency · L/D',cpmin:'Minimum Cp',alpha:'Solved α (°)',drag:'Drag polar · CL vs CD',cdp:'Pressure drag diagnostic',clGamma:'Circulation lift · M = 0'};
+let polarY='cl',polarIdx=-1;
+function polarView(){
+  const o=polar?.o||{key:'alpha',k:active>=0?active:c.elements.length-1,start:-4,end:12,step:1};
+  $('polars').innerHTML='<div class="row viewhead"><h1>Polars</h1><button class="outline" id="polarExport" '+(!polar?'disabled':'')+'>'+icon('download')+'Export CSV</button></div>'+
+    '<div class="card pad"><h2>Parameter sweep</h2><div class="formline">'+select('sweepKey','Variable',Object.entries(variables).filter(([v])=>c.elements.length>1||!['overlap','gap'].includes(v)),o.key)+
+    select('sweepEl','Element',elementOptions(),o.k)+num('from','Start',o.start,-1000,1000)+num('to','End',o.end,-1000,1000)+num('step','Increment',o.step,.00001,1000)+
+    '<button class="primary" id="sweepRun">'+icon('play',16)+'Run sweep</button></div><p class="muted smallprint" id="sweepNote" style="margin-top:13px"></p></div>'+
+    '<div id="polarBody" style="display:contents"></div>';
+  $('sweepKey').onchange=sweepDefaults;$('sweepEl').onchange=sweepDefaults;sweepNote();
+  $('sweepRun').onclick=()=>guard(()=>{
+    const key=$('sweepKey').value,k=+$('sweepEl').value;
+    const options={key,k,start:numVal('from'),end:numVal('to'),step:numVal('step')};
+    if(key==='n'&&[options.start,options.step,options.end].some(v=>v%2))throw Error('Panel counts and increments must be even.');
+    compute('sweep',options,d=>{polar=d;polarIdx=-1;polarY=key==='cl'?'alpha':key==='n'?'cl':key==='re'&&c.viscous?'cd':'cl';if(tab==='polars')polarView()});
+  });
+  $('polarExport').onclick=()=>polarCSV();
+  polarBody();
+}
+function sweepNote(){
+  const key=$('sweepKey').value;
+  $('sweepEl').closest('label').hidden=!['angle','gap','overlap'].includes(key);
+  $('sweepNote').textContent=({gap:'Moves the selected element vertically at fixed overlap to its neighbour.',overlap:'Changes longitudinal position at fixed minimum gap to the neighbouring element.',angle:'Rotation is about the selected leading edge. Positive angles move the trailing edge down.',n:'Use even panel counts. Check load convergence before comparing configurations.',cl:'The solver varies incidence to reach each target lift. No stall constraint is imposed.',re:'Reynolds number changes only the one-way boundary-layer calculation.'})[key]||'Each point uses the current geometry. Only the selected variable changes.';
+}
+function sweepDefaults(){
+  const k=+$('sweepEl').value,a=c.elements[k].angle;
+  const ranges={alpha:[-4,12,1],cl:[.2,2,.1],re:[.2,4,.2],mach:[0,.4,.025],angle:[raw(Math.max(-85,a-10)),raw(Math.min(85,a+10)),2],gap:[.5,5,.5],overlap:[.5,5,.5],n:[40,Math.min(200,20*Math.floor(48/c.elements.length)),20]};
+  const v=ranges[$('sweepKey').value];['from','to','step'].forEach((id,i)=>$(id).value=v[i]);sweepNote();
+}
+function statusText(d){
+  if(d.error)return 'Invalid';
+  if(d.warn)return 'Outside model';
+  if(d.flags.length)return 'Caution';
+  return 'Solved';
+}
+function grade(d){return d.warn?'#af3a2a':d.flags.length?'#985309':'#08755e'}
+function polarBody(){
+  const body=$('polarBody');
+  if(!polar){
+    body.innerHTML='<div class="card pad"><h2>Compare operating points</h2><p class="prose">Run the sweep above to plot the results. Pin a curve, change the geometry and run the same variable again to compare both cases.</p><div class="info">A rising lift curve at high incidence is the attached-flow solution. It cannot establish maximum lift or stall angle.</div></div>';return;
+  }
+  const {rows,c:base,o}=polar,key=o.key;
+  const isEl=['angle','gap','overlap'].includes(key);
+  const title=variables[key]+(isEl?' · '+esc(base.elements[o.k].name):'');
+  let flagCount=rows.filter(p=>p.flags.length).length;
+  body.innerHTML='<div class="card pad studychart"><div class="row"><h2>'+title+'</h2><div class="row"><select id="trace" style="width:auto" aria-label="Polar quantity">'+opt(Object.entries(traces),polarY)+'</select><button id="pinCurve" class="outline">'+icon('pin',16)+(reference?'Clear baseline':'Pin polar')+'</button></div></div>'+
+    '<div class="legend" id="curveLegend" style="margin:8px 0"></div>'+chartArea('polarChart')+
+    '<p class="muted smallprint">'+rows.length+' operating points · '+flagCount+' flagged. Select a point to inspect it. Missing drag indicates an unavailable estimate.</p></div>'+
+    '<div class="card pad"><div class="row"><h2>Operating points</h2><button class="primary" id="usePoint" disabled>Open point in analysis</button></div><div id="polarInfo" style="margin:9px 0"></div><div id="polarTable" class="studytable tablewrap"></div></div>';
+  $('trace').onchange=()=>{polarY=$('trace').value;paintPolar()};
+  $('pinCurve').onclick=()=>{reference=reference?null:polar;polarBody()};
+  $('polarTable').innerHTML=table([variables[key],'α (°)','CL','CD est.','L/D','Cm','Cp,min','Status'],rows.map((d,i)=>
+    tr([fmt(d.x,key==='n'?0:3),fmt(d.alpha,3),fmt(d.cl,5),fmt(d.cd,6),fmt(d.ld,1),fmt(d.cm,5),fmt(d.cpmin),'<span style="color:'+grade(d)+'">'+statusText(d)+'</span>'],'data-index="'+i+'" tabindex="0"')).join(''));
+  all('[data-index]').forEach(el=>{el.onclick=()=>polarSelect(+el.dataset.index);el.onkeydown=e=>{if(e.key==='Enter')el.click()}});
+  $('usePoint').onclick=()=>guard(()=>{
+    const d=rows[polarIdx];const z=key==='cl'?{...base,alpha:d.alpha}:S.setParam(base,o.k,key,d.x);
+    apply(z,true);
+  });
+  paintPolar();if(polarIdx>=0&&polarIdx<rows.length)polarSelect(polarIdx);
+}
+function polarSelect(i){
+  const d=polar.rows[i];polarIdx=i;
+  all('[data-index]').forEach(el=>el.classList.toggle('chosen',+el.dataset.index===i));
+  $('usePoint').disabled=!!d.error;
+  $('polarInfo').innerHTML='<div class="'+(d.warn?'bad':d.flags.length?'warn':'info')+'"><b>'+variables[polar.o.key]+' '+fmt(d.x)+' &nbsp; · &nbsp; CL '+fmt(d.cl,4)+'</b> '+esc(d.flags.join(' '))+' '+esc(d.notes.join(' '))+'</div>';
+  paintPolar();
+}
+function paintPolar(){
+  const drag=polarY==='drag',key=polar.o.key,arr=[];
+  function add(p,col,label){
+    arr.push({col,label,dash:p===reference&&p!==polar,dots:true,data:p.rows.map((d,i)=>({x:drag?d.cd:d.x,y:d[drag?'cl':polarY],idx:label==='Current'?i:null,note:statusText(d),mark:label!=='Current'?null:polarIdx===i?'#102542':d.warn?'#c23833':d.flags.length?'#e99433':null}))});
+  }
+  if(reference&&(reference.o.key===key||drag))add(reference,'#8c9eb6','Pinned');
+  add(polar,'#1d60eb','Current');
+  $('curveLegend').innerHTML=arr.map(s=>swatch(s.label,s.col,s.dash)).join('')+swatch('Caution','#e99433')+swatch('Outside model','#c23833')+(reference&&arr.length<2?'Baseline uses a different variable.':'');
+  lineChart('polarChart',arr,{x:drag?'CD (est.)':variables[key],y:drag?'CL':traces[polarY].split(' · ').at(-1),onClick:polarSelect,digits:6});
+}
+const objectives={cl:'Highest CL',ld:'Highest L/D',cd:'Lowest estimated CD',moment:'Smallest |Cm|',cpmin:'Least suction peak'};
+function designView(){
+  if(c.elements.length===1)design='inv';
+  $('design').innerHTML='<div class="row viewhead"><h1>Design</h1><div class="seg"><button id="desRig" class="'+(design==='rig'?'active':'')+'" '+(c.elements.length<2?'disabled':'')+'>Rigging study</button><button id="desInv" class="'+(design==='inv'?'active':'')+'">Pressure matching</button></div></div><div id="desBody" style="display:contents"></div>';
+  $('desRig').onclick=()=>{design='rig';designView()};$('desInv').onclick=()=>{design='inv';designView()};
+  if(design==='rig')rigView();else inverseView();
+}
+function rigView(){
+  const o=study?.o,k=o?.k??(active>=0?active:c.elements.length-1),a=c.elements[k].angle,d=S.getPair(c,k);
+  const g0=raw(Math.max(.1,d.gap*100-1.5),2);
+  $('desBody').innerHTML='<div class="card pad"><h2>Gap and deflection</h2><p class="prose">Compare element positions at fixed overlap and α = '+fmt(c.alpha,2)+'°. Gaps and overlaps are percentages of the common reference chord.</p>'+
+    '<div class="forms">'+select('moveEl','Moving element',elementOptions(),k)+select('anchorEl','Reference',elementOptions().filter(t=>t[0]!==k),o?.j??d.other)+select('objective','Objective',Object.entries(objectives),o?.objective||'cl')+'</div>'+
+    '<div class="forms">'+num('first','First angle (°)',o?.first??raw(Math.max(-85,a-8),2),-85,85)+num('last','Last angle (°)',o?.last??raw(Math.min(85,a+8),2),-85,85)+num('g0','Min gap (%)',o?.g0??g0,.02,50)+num('g1','Max gap (%)',o?.g1??raw(g0+3,2),.02,50)+num('ov','Overlap (%)',o?.overlap??raw(d.overlap*100,3),-100,100)+select('samples','Grid',[[3,'3 × 3'],[5,'5 × 5'],[7,'7 × 7'],[9,'9 × 9'],[11,'11 × 11']],o?.count??5)+'</div>'+
+    '<div class="row"><div class="smallprint muted">Each cell solves the full assembly. Rankings exclude failed cases and strong separation flags.</div><button id="runStudy" class="primary">'+icon('play',16)+'Run study</button></div></div><div id="studyResult" class="card pad"></div>';
+  $('moveEl').onchange=()=>{
+    const t=+$('moveEl').value,e=c.elements[t],d=S.getPair(c,t);
+    $('anchorEl').innerHTML=opt(elementOptions().filter(v=>v[0]!==t),d.other);
+    $('first').value=raw(Math.max(-85,e.angle-8),2);$('last').value=raw(Math.min(85,e.angle+8),2);$('ov').value=raw(100*d.overlap,3);
+    $('g0').value=raw(Math.max(.1,d.gap*100-1.5),2);$('g1').value=raw(+$('g0').value+3,2);
+  };
+  $('runStudy').onclick=()=>guard(()=>{
+    const obj={k:+$('moveEl').value,j:+$('anchorEl').value,first:numVal('first'),last:numVal('last'),g0:numVal('g0'),g1:numVal('g1'),overlap:numVal('ov'),count:+$('samples').value,objective:$('objective').value};
+    compute('rigStudy',obj,d=>{study=d;selected=study.best>=0?study.best:study.rows.findIndex(t=>!t.error);if(tab==='design'&&design==='rig')rigView()});
+  });
+  if(!study){$('studyResult').innerHTML='<h2>Reading the map</h2><p class="prose">Columns vary the gap. Rows vary deflection. Select a result to see its aerodynamic coefficients and warnings before applying it.</p><div class="warn">Lift is inviscid. The best sampled value is not a stall prediction. Check the local flow and refine the panels before using a candidate.</div>';return}
+  const vals=study.rows.map(t=>t.value).filter(Number.isFinite),lo=Math.min(...vals),hi=Math.max(...vals),n=o.count;
+  let map='<span>° / % c</span>'+study.rows.slice(0,n).map(p=>'<span>'+fmt(p.gap,2)+'</span>').join('');
+  study.rows.forEach((p,i)=>{
+    if(i%n===0)map+='<span>'+fmt(p.angle,1)+'°</span>';
+    const u=(p.value-lo)/(hi-lo||1),v=['cd','moment'].includes(o.objective)?1-u:u;
+    const bg=p.error?'#d6dfea':p.warn||!Number.isFinite(p.value)?'#677892':'hsl('+(222-49*v)+' 71% '+(43-15*v)+'%)';
+    map+='<button class="'+(selected===i?'sel':'')+'" data-cell="'+i+'" title="'+esc(p.flags.join(' ')||'Select case')+'" style="background:'+bg+'">'+fmt(p.value,o.objective==='cd'?5:3)+(p.flags.length?' *':'')+'</button>';
+  });
+  $('studyResult').innerHTML='<div class="row"><h2>'+esc(c.elements[o.k].name)+' · '+objectives[o.objective]+'</h2><button id="studyExport" class="outline">'+icon('download')+'CSV</button></div><p class="prose">Deflection (rows) and minimum gap (columns). Teal indicates a better value. Grey cells are excluded. An asterisk marks a warning.</p><div class="tablewrap" style="padding:4px"><div class="map" style="grid-template-columns:70px repeat('+n+',minmax(56px,1fr))">'+map+'</div></div><div id="candidate"></div>';
+  $('studyExport').onclick=studyCSV;
+  all('[data-cell]').forEach(el=>el.onclick=()=>showCandidate(+el.dataset.cell));
+  if(selected>=0)showCandidate(selected);else $('candidate').innerHTML='<p class="warn">No valid placements in this region. Change the range or the overlap.</p>';
+}
+function showCandidate(i){
+  selected=i;const p=study.rows[i],o=study.o;
+  all('[data-cell]').forEach(el=>el.classList.toggle('sel',+el.dataset.cell===i));
+  $('candidate').innerHTML='<hr><div class="row"><h3>'+(study.best===i?'Best eligible sample':'Selected sample')+' · '+fmt(p.angle,2)+'° · '+fmt(p.gap,2)+'% gap</h3><button id="accept" class="primary" '+(p.error?'disabled':'')+'>Apply geometry</button></div>'+
+    '<p class="prose">CL '+fmt(p.cl,4)+' &nbsp; · &nbsp; CD est. '+fmt(p.cd,5)+' &nbsp; · &nbsp; L/D '+fmt(p.ld,2)+' &nbsp; · &nbsp; Cm '+fmt(p.cm,4)+'</p>'+
+    (p.flags.length?'<div class="warn">'+esc(p.flags.join(' '))+'</div>':'')+
+    '<div class="row"><p class="smallprint muted">'+(study.best<0?'No eligible sample for this objective.':'Attached-flow ranking on this grid only.')+'</p>'+(study.best>=0&&study.best!==i?'<button class="text" id="best">Select best sample</button>':'')+'</div>';
+  if($('best'))$('best').onclick=()=>showCandidate(study.best);
+  $('accept').onclick=()=>{let z=copy(study.c);z.elements[o.k]=p.element;pin=r;apply(z)};
+}
+function inverseView(){
+  const o=inv?.o,k=o?.k??(active>=0?active:Math.max(0,c.elements.findIndex(e=>e.name==='Main')));
+  $('desBody').innerHTML='<div class="card pad"><h2>Pressure matching</h2><p class="prose">Set target pressure coefficients for a surface at the current angle of attack. The solver fits five bounded Hicks-Henne shape modes while keeping all elements in the flow solution.</p>'+
+    '<div class="forms">'+select('invK','Element',elementOptions(),k)+select('invSide','Surface',[['U','Upper'],['L','Lower']],o?.side??'U')+num('invLimit','Mode limit (% local c)',o?o.limit*100:1,.05,3)+'</div>'+
+    '<div class="row"><label for="targets">Local x/c and target Cp, one pair per line</label><button id="currentTargets" class="text">Read current Cp</button></div><textarea rows="7" id="targets" spellcheck="false"></textarea>'+
+    '<div class="row"><p class="smallprint muted">Use 2 to 60 stations between 0.02 and 0.98. Edit the second column to set a target.</p><button class="primary" id="match">'+icon('play',16)+'Fit shape</button></div></div><div id="invResult" class="card pad"></div>';
+  function load(){
+    if(!r){$('targets').value='';$('invResult').textContent='Run the current geometry in Analysis first.';return}
+    $('targets').value=[.08,.15,.25,.4,.55,.7,.85,.93].map(x=>x.toFixed(3)+'   '+S.valueAt(r,+$('invK').value,$('invSide').value,x).toFixed(5)).join('\n');
+  }
+  $('currentTargets').onclick=load;$('invK').onchange=load;$('invSide').onchange=load;
+  if(o)$('targets').value=o.targets.map(t=>t.join('   ')).join('\n');else load();
+  $('match').onclick=()=>guard(()=>{
+    const targets=$('targets').value.trim().split(/\n+/).map(l=>l.trim().split(/[\s,;]+/).map(Number)).sort((a,b)=>a[0]-b[0]);
+    const params={targets,k:+$('invK').value,side:$('invSide').value,limit:numVal('invLimit')/100};
+    compute('inverse',params,d=>{inv=d;if(tab==='design'&&design==='inv')inverseView()});
+  });
+  if(inv){
+    const b=inv.best;
+    $('invResult').innerHTML='<div class="row"><h2>RMS pressure error &nbsp; '+fmt(inv.zero.rms,6)+' to '+fmt(b.rms,6)+'</h2><button id="acceptShape" class="primary" '+(inv.zero.rms-b.rms<1e-7?'disabled':'')+'>Apply shape</button></div>'+
+      '<div class="legend">'+swatch('Initial','#96a7be')+swatch('Target','#dc7327')+swatch('Fit','#1a64ed')+'</div>'+chartArea('matchChart')+
+      '<p class="prose">Fitted CL '+fmt(b.r.cl,4)+' · Cm '+fmt(b.r.cm,4)+' · '+(inv.history.length-1)+' iterations. Applying the shape pins the original analysis.</p>'+(b.r.flags.length?'<p class="warn">'+esc(b.r.flags.join(' '))+'</p>':'')+
+      (inv.zero.rms-b.rms<1e-7?'<p class="info">No measurable improvement. Change the target pressures or limits.</p>':'');
+    const set=(ys,col,label,dash)=>({col,label,dots:true,dash,data:ys.map((y,i)=>({x:o.targets[i][0],y}))});
+    lineChart('matchChart',[set(inv.zero.samples,'#96a7be','Initial'),set(b.samples,'#1a64ed','Fit'),set(o.targets.map(t=>t[1]),'#dc7327','Target',true)],{x:'Local x/c',flip:true});
+    $('acceptShape').onclick=()=>{pin=r;apply(b.z)};
+  }else if(r)$('invResult').innerHTML='<h2>Starting pressures</h2><p class="prose">The initial table comes from the selected surface. For a first trial, change Cp at x/c = 0.40 by −0.05 and choose Fit shape. The fit stays separate until you apply it.</p>';
+}
+
+// Local-only data exchange. No remote code, uploads, or persistence services.
+function saveFile(name,body,type='text/plain'){
+  const blob=body instanceof Blob?body:new Blob([body],{type}),a=document.createElement('a');
+  a.download=name;a.href=URL.createObjectURL(blob);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+function csv(name,rows){
+  const cell=v=>{if(v==null)return '';if(typeof v==='number')return Number.isFinite(v)?String(v):'';
+    const t=String(v);return '"'+(/^[\s]*[=@+\-]/.test(t)?"'":'')+t.replaceAll('"','""')+'"'};
+  saveFile(name+'.csv',rows.map(row=>row.map(cell).join(',')).join('\r\n')+'\r\n','text/csv;charset=utf-8');
+}
+function surfaceCSV(){
+  if(!r)return;
+  csv('sectionlab_surfaces',[['element','panel','geometry_surface','BL_branch','x_ref','y_ref','x_local','ds_ref','Vt_over_Vinf','Cp','s_ref','Cf_edge','theta_ref','dstar_ref','H','Re_theta','regime','alpha_deg','Re_ref','Mach','status'],
+    ...r.surfaces.map(p=>[r.parts[p.k].name,p.j+1,p.side,p.blSide,p.x,p.y,p.u,p.ds,p.vt,p.cp,p.s,p.cf,p.theta,p.dstar,p.H,p.ret,p.state,c.alpha,c.re,c.mach,[...r.warnings,...r.cautions,...r.notes].join(' ')])]);
+}
+function loadsCSV(){
+  const cols=['element','alpha_deg','Re_ref','Mach','moment_x','moment_y','CL','CD_est','LD_est','Cm','Cp_min','Fx_pressure','Fy_pressure','Cm_LE','CD_friction_integral','CD_pressure_diagnostic','transition_upper','transition_lower','sep_upper','sep_lower','notes'];
+  const data=(p,tag)=>[tag,c.alpha,c.re,c.mach,c.refX,c.refY,p.cl,p.cd,p.cd?p.cl/p.cd:null,p.cm,p.cpmin,p.fx,p.fy,p.cmLE,p.cdF,p.cdp,p.bl?.U.transition?.x,p.bl?.L.transition?.x,p.bl?.U.sep?.x,p.bl?.L.sep?.x,[...r.warnings,...r.cautions,...r.notes].join(' ')];
+  csv('sectionlab_loads',[cols,...r.parts.map(p=>data(p,p.name)),data({...r,fx:r.parts.reduce((x,p)=>x+p.fx,0),fy:r.parts.reduce((x,p)=>x+p.fy,0),cdF:r.parts.every(p=>p.cdF!=null)?r.parts.reduce((x,p)=>x+p.cdF,0):null},'Assembly')]);
+}
+function polarCSV(){
+  if(!polar)return;const {rows,o,c}=polar;
+  const labels=c.elements.flatMap((e,k)=>['CL','CD_est','Cm','xtr_U','xtr_L','xsep_U','xsep_L'].map(v=>'E'+(k+1)+'_'+v));
+  csv('sectionlab_polar',[['sweep_variable','value','element','alpha_deg','Re_ref','Mach','panels_per_element','CL','CD_est','LD_est','Cm','Cp_min','CL_circulation_M0','CD_pressure_diagnostic','residual','status','messages',...labels],
+    ...rows.map(d=>[variables[o.key],d.x,['angle','gap','overlap'].includes(o.key)?c.elements[o.k].name:'',d.alpha,o.key==='re'?d.x*1e6:c.re,o.key==='mach'?d.x:c.mach,o.key==='n'?d.x:c.n,d.cl,d.cd,d.ld,d.cm,d.cpmin,d.clGamma,d.cdp,d.residual,statusText(d),[...d.flags,...d.notes].join(' '),...(d.parts?.flatMap(p=>[p.cl,p.cd,p.cm,p.bl?.U.transition?.x,p.bl?.L.transition?.x,p.bl?.U.sep?.x,p.bl?.L.sep?.x])||Array(labels.length).fill(null))])]);
+}
+function studyCSV(){
+  const {rows,c,o,best}=study;
+  csv('sectionlab_rigging',[['element','reference','alpha_deg','Re_ref','Mach','angle_deg','gap_pct','overlap_pct','x_LE','y_LE','CL','CD_est','LD_est','Cm','Cp_min','objective','best_eligible','status','messages'],...rows.map((p,i)=>[c.elements[o.k].name,c.elements[o.j].name,c.alpha,c.re,c.mach,p.angle,p.gap,o.overlap,p.element?.x,p.element?.y,p.cl,p.cd,p.ld,p.cm,p.cpmin,o.objective,i===best?'yes':'no',statusText(p),[...p.flags,...(p.notes||[])].join(' ')])]);
+}
+function fieldCSV(){
+  if(!mesh||!r)return;
+  const {q,nx,ny,bounds:b}=mesh,out=[['x_ref','y_ref','speed_ratio_M0','Cp','inside_body']];
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+    const x=b.left+b.w*i/(nx-1),y=b.top-b.h*j/(ny-1),v=q[j*nx+i],body=r.gs.some(g=>F.inside([x,y],g.G));
+    out.push([x,y,body?null:v,body?null:F.pressure(v,c.mach),+body]);
+  }
+  csv('sectionlab_view_field',out);
+}
+function picture(){
+  const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;
+  const ctx=out.getContext('2d');ctx.drawImage(canvas,0,0);
+  const s=out.width/canvas.clientWidth;ctx.scale(s,s);
+  ctx.fillStyle='#0b213edb';ctx.fillRect(0,0,canvas.clientWidth,30);
+  ctx.fillStyle='white';ctx.font='13px Arial';
+  ctx.fillText('SectionLab   ·   '+({cp:'Cp  [−3, 1]',speed:'V/V∞  [0, 2]',geom:'Geometry'})[view]+'   ·   α '+fmt(c.alpha,2)+'°   ·   Re '+fmt(c.re/1e6,2)+' M   ·   M '+fmt(c.mach,2),12,20);
+  if(view!=='geom'){
+    const W=Math.min(canvas.clientWidth*.38,240),y=canvas.clientHeight-33;
+    for(let i=0;i<W;i++){ctx.fillStyle='rgb('+rgb(ramp(i/W)).join(',')+')';ctx.fillRect(12+i,y,1.2,7)}
+    ctx.fillStyle='#fff';ctx.fillText(view==='cp'?'−3':'0',12,y+24);ctx.fillText(view==='cp'?'1':'2',W+5,y+24);
+  }
+  out.toBlob(blob=>saveFile('sectionlab_'+view+'.png',blob),'image/png');
+}
+function chooseFile(types,cb){
+  const input=$('file');input.value='';input.accept=types;
+  input.onchange=async()=>{
+    const file=input.files[0];if(!file)return;
+    if(file.size>12000000){toast('Choose a file smaller than 12 MB.');return}
+    try{const t=await file.text();guard(()=>cb(t,file.name))}catch(e){toast(e.message)}
+  };input.click();
+}
+function importDialog(k=-1){
+  modal(k<0?'Import geometry':'Replace '+c.elements[k].name+' profile',
+    '<p>Use Selig DAT, Lednicer or a blade file. Enter x and y from trailing edge around the nose and back. Separate multiple contours with <b>999 999</b>.</p>'+
+    '<button id="browse" class="outline">'+icon('folder')+'Choose a file</button><span id="filename" class="muted smallprint" style="margin-left:10px"></span>'+
+    '<textarea id="coordinates" aria-label="Airfoil coordinates" spellcheck="false" rows="9" placeholder="Paste x, y columns here" style="margin-top:12px"></textarea>'+
+    '<p>'+(k<0?'A single contour becomes a unit-chord section. Multi-element files keep their global coordinates, so use reference-chord units. This replaces the current assembly.':'The new profile keeps the current position, chord and deflection. Existing shape modes on this element are cleared.')+' Finite trailing edges are tapered closed.</p>'+
+    '<button class="primary wide" id="loadGeom">Import geometry</button>');
+  $('browse').onclick=()=>chooseFile('',(t,name)=>{$('filename').textContent=name;$('coordinates').value=t});
+  $('loadGeom').onclick=()=>guard(()=>{
+    const obj=F.parse($('coordinates').value),z=copy(c),es=obj.elements;
+    if(k<0){
+      if(es.length===1)Object.assign(es[0],{x:0,y:0,angle:0,chord:1,name:'Main'});
+      z.elements=es;
+    }else{
+      if(es.length!==1)throw Error('Choose a single contour to replace this profile.');
+      Object.assign(z.elements[k],{code:'DAT',custom:es[0].custom,shape:[]});
+    }
+    z.n=Math.min(z.n,2*Math.floor(480/z.elements.length));
+    const err=F.inspect(F.geometry(z)).errors;if(err.length)throw Error(err[0]);
+    importNotes=obj.notes;$('dialog').close();apply(z);if(importNotes.length)toast(importNotes[0]);
+  });
+}
+function loadProject(t){
+  const p=JSON.parse(t);
+  if(p.format!=='SectionLab/1'||!p.config||typeof p.config.viscous!=='boolean')throw Error('Choose a SectionLab project JSON file.');
+  F.check(p.config);
+  if(p.config.elements.some(e=>typeof e.code!=='string'))throw Error('Invalid section code.');
+  const err=F.inspect(F.geometry(p.config)).errors;if(err.length)throw Error(err[0]);
+  importNotes=Array.isArray(p.importNotes)?p.importNotes.slice(0,6).map(String):[];pin=null;reference=null;
+  apply(p.config);
+  if(p.trim&&Number.isFinite(p.goal)&&Math.abs(p.goal)<=6){trim=true;goal=p.goal;conditions();solve()}
+}
+function saveProject(){
+  F.check(c);
+  const err=F.inspect(F.geometry(c)).errors;if(err.length)throw Error(err[0]);
+  saveFile('sectionlab_project.json',JSON.stringify({format:'SectionLab/1',config:c,trim,goal,importNotes},null,2),'application/json');
+}
+function exportProfile(){
+  modal('Export a profile',select('datElt','Element',elementOptions(),active>=0?active:0)+'<p>Exports the panelled section with unit local chord, before translation and rotation. The full assembly is available in blade format.</p><button class="primary" id="getDAT">Save DAT</button>');
+  $('getDAT').onclick=()=>{const k=+$('datElt').value;saveFile('sectionlab_element_'+(k+1)+'.dat','SectionLab '+(k+1)+'\n'+F.coords(F.geometry(c)[k].P)+'\n');$('dialog').close()};
+}
+function menu(btn,options){
+  const m=$('menu'),rect=btn.getBoundingClientRect();
+  if(!m.hidden&&m.dataset.which===btn.id){m.hidden=true;return}
+  m.dataset.which=btn.id;
+  m.innerHTML=options.map(([i,t,fn,off],k)=>'<button data-option="'+k+'" '+(off?'disabled':'')+'>'+icon(i,16)+esc(t)+'</button>').join('');
+  m.style.top=(rect.bottom+7)+'px';m.style.right=Math.max(8,window.innerWidth-rect.right)+'px';m.hidden=false;
+  all('[data-option]').forEach(b=>b.onclick=()=>{m.hidden=true;guard(options[+b.dataset.option][2])});
+}
+document.addEventListener('click',e=>{if(!e.target.closest('#menu,#export,#project'))$('menu').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('menu').hidden=true});
+$('chartExport').onclick=surfaceCSV;
+$('import').onclick=()=>importDialog();
+$('project').onclick=()=>menu($('project'),[['folder','Open project',()=>chooseFile('.json',loadProject)],['save','Save project JSON',saveProject],['upload','Import coordinates',()=>importDialog()],['help','Methods and help',()=>help()]]);
+$('export').onclick=()=>menu($('export'),[
+  ['table','Surface and BL · CSV',surfaceCSV,!r],['layers','Element loads · CSV',loadsCSV,!r],['flow','Visible field · CSV',fieldCSV,!mesh||!r],
+  ['chart','Polar · CSV',polarCSV,!polar],['design','Rigging study · CSV',studyCSV,!study],['photo','Flow view · PNG',picture,!r||tab!=='analysis'||(!mesh&&view!=='geom')],
+  ['download','Element profile · DAT',exportProfile],['download','Assembly · blade',()=>saveFile('blade.section',F.blade(c))]]);
+function help(){
+  modal('SectionLab · Methods and help',
+    '<div class="info" style="margin-top:14px">This independent low-speed model supports preliminary comparisons. It has no dependency on MIT MSES. All calculations and files stay in your browser.</div>'+
+    '<h3>Set up a case</h3><p>Choose a preset or import coordinates. Click a section name to change its NACA code, chord, leading edge, deflection, trips or shape. You can drag any element. Drag the background to pan, use the wheel to zoom and select the ruler to measure slots. Use the fit button to recentre.</p>'+
+    '<p>All coordinates and loads use a fixed reference chord of 1. The example sections are illustrative. Deflection is positive trailing-edge down. Set the moment centre in Solver settings. Re is in millions. A trip at 1 permits natural transition.</p>'+
+    '<h3>Compare and design</h3><p>Pin a case for a pressure overlay. In Element loads, select the main element alone and use Solve and pin to quantify the combined change due to the slat and flap. In Polars, select a sweep and click a point to open it in Analysis. Choose Design to vary gap and deflection together or edit target pressures on a surface. Use Project to save and restore inputs. Export results separately as CSV, DAT, blade or PNG.</p>'+
+    '<h3>Flow model</h3><p>Linear-strength vortex panels enforce no penetration and one Kutta condition per element. Pressure integration supplies lift and nose-up moment. Nonzero Mach applies a Kármán-Tsien pressure correction. The velocity view is incompressible. Colours saturate at the displayed limits. Tracers illustrate a steady velocity field.</p>'+
+    '<p>Boundary layers are marched from the stagnation region with Thwaites and Head integral methods. Michel’s correlation, trips or laminar separation trigger transition. Immediate turbulent reattachment after laminar separation is assumed. Estimated profile drag sums Squire-Young extrapolations near the trailing edges. The last 1.5% of each chord is omitted. Turbulent separation at or beyond 95% uses the last attached point. Earlier separation suppresses total drag and L/D.</p>'+
+    '<div class="warn">The boundary layer does not alter lift or pressure. There is no separated wake mixing, stall model, shock capturing, eⁿ stability solver or fully coupled Euler solution. Check panel sensitivity and compare high-lift results with measurements or higher-fidelity CFD.</div>'+
+    '<h3>Numerical checks and limits</h3><p>The incompressible, 220-panel symmetric Joukowski test at 5° gave C<sub>L</sub> = 0.59749 against the analytic 0.59740. The three-element example at Mach 0 gave 1.67788 and 1.67771 with 100 and 160 panels per element.</p>'+
+    '<p>For the <a target="_blank" rel="noopener" href="https://tmbwg.github.io/turbmodels/naca0012_val.html">TMR modified NACA 0012</a> at Mach 0.15, Re = 6 million and trips at 1%, lift was 12.3% higher at 10° and 19.2% higher at 15° than the <a target="_blank" rel="noopener" href="https://tmbwg.github.io/turbmodels/naca0012_val_sa.html">CFL3D Spalart-Allmaras results</a>. This is a single-section comparison. There is no experimental multi-element calibration.</p>'+
+    '<h3>Further reading</h3><p><a target="_blank" rel="noopener" href="https://www.engapplets.vt.edu/fluids/vpm/vpminfo.html">Vortex panels</a> · <a target="_blank" rel="noopener" href="https://elth.ucv.ro/fisiere/anale/2011/14.pdf">Integral boundary layers</a> · <a target="_blank" rel="noopener" href="https://web.mit.edu/drela/Public/web/mses/mses.pdf">MSES file conventions</a>. These optional links require internet access.</p>');
+}
+$('help').onclick=help;
+
+function activate(next){
+  tab=next;all('[data-tab]').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
+  for(let id of ['analysis','polars','design'])$(id).hidden=id!==tab;
+  document.querySelector('main').scrollTop=0;
+  if(tab==='analysis'){renderAnalysis();draw();if(r&&!mesh)requestField()}
+  if(tab==='polars')polarView();
+  if(tab==='design')designView();
+}
+all('[data-tab]').forEach(t=>t.onclick=()=>activate(t.dataset.tab));
+controls();scale();renderAnalysis();draw();solve();requestAnimationFrame(animate);
+</script>
+</body>
+</html>
