@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102442">
-<title>SectionLab | Airfoil analysis</title>
+<title>MultiElementAirfoil | Airfoil analysis</title>
 <style>:root{--ink:#122543;--muted:#586b85;--blue:#1d60eb;--line:#dae2ee;--bg:#f2f5fa;--white:#fff;--soft:#edf4ff;--orange:#ae5809;--rail:clamp(288px,22.4vw,346px);--head:68px;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);font-synthesis:none}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-size:1rem;line-height:1.42}
@@ -206,13 +206,105 @@ tr[data-index]{cursor:pointer}
 label[for=eangleBar]{font-size:.8rem}
 #eangleBar{margin-bottom:8px}
 @media(max-width:630px){.metricWarn{display:none}}
+/* Viscous polar comparison */
+.brand{flex-shrink:0;font-size:1.22rem}
+.brand svg{flex:none}
+#viscous,#vBody{display:grid;gap:15px;max-width:1900px;min-width:0;width:100%;margin:auto;grid-template-columns:minmax(0,1fr)}
+#viscSettings{display:grid;gap:10px;margin-bottom:12px}
+#vSetup{padding-block:17px}
+.vGrid,.vCharts,.vAngles,.vTripGrid{display:grid;gap:12px;align-items:end}
+.vGrid{grid-template-columns:1.65fr 1.35fr .8fr 1.15fr}
+.vGrid label{min-width:0}
+.vGrid .vAngles{grid-column:span 2}
+.vAngles{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#vRe{width:100%}
+#viscous select:disabled,#viscous input:disabled{background-color:#f2f6fa;color:#8290a5}
+.vRunRow{margin-top:14px}
+#vHint{max-width:70%}
+.vTripGrid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:14px;font-size:.9rem;border-top:1px solid var(--line);padding:12px 0 0}
+.vTripGrid b{overflow-wrap:anywhere}
+.vSummary{font-size:.85rem;color:var(--muted);margin:0 3px;flex-wrap:wrap;gap:4px 12px}
+.vSummary b{color:var(--ink)}
+.vCharts{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:15px}
+.vCharts .pad,#vDetails{padding:15px 18px}
+.vCharts .pad{display:flex;flex-direction:column}
+.vCharts h2,#vDetails h2{margin:0}
+.vCharts select,#vDetails select{width:auto;max-width:56%;font-size:.84rem;min-height:32px;padding-block:4px}
+.vCharts .chart{height:clamp(208px,25vh,320px)}
+.vCharts .plotwrap{margin-top:auto}
+.vCharts .row,#vDetails .row{flex-wrap:wrap;gap:6px 10px}
+.vKeys{margin:9px 0;min-height:32px;gap:6px 13px}
+.vKeys .legend{gap:9px}
+.vMetrics{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:14px 0;border-block:1px solid var(--line);padding:12px 0;gap:12px}
+.vMetrics span,.vMetrics b{display:block}
+.vMetrics span{font-size:.79rem;color:var(--muted)}
+.vMetrics b{font-size:1.04rem;margin-top:3px;font-weight:620;font-variant-numeric:tabular-nums}
+.vMetrics>div:first-child b{color:var(--blue)}
+.vTrack{min-width:130px;height:11px;border-radius:3px;background:linear-gradient(to right,#18a99e 0 var(--tr),#366ce0 var(--tr) var(--end),var(--tail) var(--end) 100%)}
+.vFocus{background:#f5f9ff}
+.vAmber{color:#a45500}
+#vTable{overflow:auto}
+#vTable>.tablewrap{overflow:visible}
+#viscous td,#viscous th{padding:8px 10px}
+tr[data-vpoint]{cursor:pointer}
+#vPoint td:nth-child(3){width:30%}
+.vFoot{margin-top:10px}
+@media(max-width:1230px){
+  nav{gap:2px}nav button{padding-inline:10px;gap:6px}
+  .brand{width:auto;font-size:1.12rem;gap:6px}
+  .vGrid{grid-template-columns:1.4fr .8fr 1.1fr 1.2fr}
+  .vCharts .pad,#vDetails{padding:13px}
+  .vCharts .row,.vKeys{gap:5px 8px}
+  .vCharts .row select{max-width:100%}
+}
+@media(max-width:1080px){
+  nav button{padding-inline:8px}
+  nav button svg{display:none}
+  .tools button span{display:none}
+  #project svg:last-child,#export svg:last-child{display:none}
+  .vCharts{grid-template-columns:minmax(0,1fr)}
+  .vGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vGrid .vAngles{grid-row:1}
+  .vMetrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:810px){
+  header{flex-wrap:wrap;padding:6px 12px 0;align-content:space-between}
+  :root{--head:100px}
+  nav{order:5;width:100%;height:44px;justify-content:space-between}
+  nav button{flex:1}
+  #viscous,#vBody,.vCharts{gap:10px}
+  .brand{font-size:1.06rem}
+  .vRunRow button{width:100%}
+  .vRunRow{flex-wrap:wrap}
+  #vHint{max-width:100%}
+}
+@media(max-width:530px){
+  nav button{padding-inline:4px;font-size:.8rem;flex:auto}
+  .brand{font-size:.96rem;gap:3px}
+  .brand svg{width:25px}
+  .tools{gap:1px}
+  main .viewhead h1{font-size:1.22rem}
+  #vDetails select{max-width:100%}
+  .vMetrics{gap:10px 5px}
+  .vMetrics b{font-size:.86rem}
+  .vGrid{gap:10px 8px}
+  .vGrid label{font-size:.8rem}
+  .vGrid select,.vGrid input{font-size:.8rem;padding-left:6px}
+}
+@media(max-width:370px){
+  .tools .plain,.tools .outline,#mobile{padding:4px}
+  header{gap:2px;padding-inline:6px}
+  nav button{font-size:.74rem}
+  .vGrid{grid-template-columns:minmax(0,1fr)}
+  .vGrid .vAngles{grid-column:auto}
+}
 </style>
 </head>
 <body>
 <header>
   <button id="mobile" class="plain" title="Show or hide setup"><i data-i="sliders"></i></button>
-  <div class="brand"><svg width="40" height="36" viewBox="0 0 44 36" aria-hidden="true"><path fill="#215cf5" d="M1 20Q3 -2 43 6Q25 7 11 17Q5 22 1 20Z"/><path d="M2 24Q7 26 16 19Q28 10 43 10Q29 14 20 23Q8 33 2 24" fill="#168af8"/><path fill="#19b8ca" d="M7 31Q14 33 24 24Q32 17 42 15Q32 20 25 28Q14 37 7 31"/></svg>SectionLab</div>
-  <nav id="nav"><button data-tab="analysis" class="active"><i data-i="flow"></i>Analysis</button><button data-tab="polars"><i data-i="chart"></i>Polars</button><button data-tab="design"><i data-i="design"></i>Design</button></nav>
+  <div class="brand"><svg width="40" height="36" viewBox="0 0 44 36" aria-hidden="true"><path fill="#215cf5" d="M1 20Q3 -2 43 6Q25 7 11 17Q5 22 1 20Z"/><path d="M2 24Q7 26 16 19Q28 10 43 10Q29 14 20 23Q8 33 2 24" fill="#168af8"/><path fill="#19b8ca" d="M7 31Q14 33 24 24Q32 17 42 15Q32 20 25 28Q14 37 7 31"/></svg>MultiElementAirfoil</div>
+  <nav id="nav"><button data-tab="analysis" class="active"><i data-i="flow"></i>Analysis</button><button data-tab="polars"><i data-i="chart"></i>Polars</button><button data-tab="viscous"><i data-i="layers"></i>Viscous polars</button><button data-tab="design"><i data-i="design"></i>Design</button></nav>
   <div class="tools">
     <button class="plain" id="help" title="Methods and help"><i data-i="help"></i></button>
     <button id="project" class="plain"><i data-i="folder"></i><span>Project</span><i data-i="down"></i></button>
@@ -238,7 +330,7 @@ label[for=eangleBar]{font-size:.8rem}
   </div>
 </aside>
 <main>
-  <div id="notice" hidden></div>
+  <div id="notice" role="status" hidden></div>
   <div id="analysis">
     <div class="card metrics" id="metrics"></div>
     <div id="scene">
@@ -266,7 +358,7 @@ label[for=eangleBar]{font-size:.8rem}
     </div>
     <div id="statusbar"></div>
   </div>
-  <div id="polars" hidden></div><div id="design" hidden></div>
+  <div id="polars" hidden></div><div id="viscous" hidden></div><div id="design" hidden></div>
 </main>
 </div>
 <div id="menu" hidden></div>
@@ -274,7 +366,7 @@ label[for=eangleBar]{font-size:.8rem}
 <input type="file" id="file" hidden>
 <div id="toast" hidden role="status"></div>
 <script id="core">/*
- * SectionLab | independent 2D airfoil analysis
+ * MultiElementAirfoil | independent 2D airfoil analysis
  * SI chord ratios, unit free stream, positive element angles rotate trailing edges down.
  * Browser and CommonJS entry points. No dependencies.
  */
@@ -303,6 +395,10 @@ function preset(type='three') {
   return {elements:configs[type]||configs.three,alpha:3,re:2000000,mach:.12,n:100,viscous:true,refX:.25,refY:0};
 }
 function check(c){
+  if(c.transition!==undefined&&!['en','michel'].includes(c.transition))throw Error('Select an available transition model.');
+  if(c.ncrit!==undefined&&!finite(c.ncrit,1,18))throw Error('Ncrit must be between 1 and 18.');
+  if(c.maxIter!==undefined&&(!Number.isInteger(c.maxIter)||!finite(c.maxIter,2,100)))throw Error('Use 2 to 100 displacement iterations.');
+  if(c.coupled!==undefined&&typeof c.coupled!=='boolean')throw Error('Invalid interaction option.');
   if(typeof c.viscous!=='boolean')throw Error('Choose an inviscid or boundary-layer calculation.');
   if(!Array.isArray(c.elements)||c.elements.length<1||c.elements.length>6) throw Error('Use between one and six elements.');
   if(!finite(c.alpha,-30,30)||!finite(c.mach,0,.6)||!finite(c.re,10000,1e8)||!finite(c.refX,-5,5)||!finite(c.refY,-5,5))throw Error('Check the flow bounds and moment centre.');
@@ -505,7 +601,7 @@ function prepare(c){
     row[l]=1;row[u]=-1;row[l+1]=-1;row[u-1]=1;
   });
   const lu=factor(M),sx=lu(rx),sy=lu(ry);
-  return {gs,pairs,pn,N,sx,sy};
+  return {gs,pairs,pn,N,sx,sy,lu};
 
 }
 function pressure(q,mach){
@@ -513,19 +609,104 @@ function pressure(q,mach){
   return cp/(beta+.5*(1-beta)*cp);
 }
 function sonic(m){return m>0?2/(1.4*m*m)*(((1+.2*m*m)/1.2)**3.5-1):-Infinity}
-function inviscid(pre,c){
+// The source sheet prescribes a normal-velocity jump d(U_t delta*)/ds.
+// Its influence on each panel is an integrated angle difference. The
+// internal limit has strength -1/2 on the source panel itself.
+function sourceMap(pre){
+  const P=pre.pn, m=P.length;
+  const B=rng(m,()=>new Float64Array(m));
+  function angle(p,q){
+    const dx=p.x0-q.x0,dy=p.y0-q.y0;
+    const t=(dx*q.tx+dy*q.ty)/q.ds, h=(dy*q.tx-dx*q.ty)/q.ds;
+    const u=t-1,h2=h*h;
+    // Integral from 0 to 1 of arg(t - s + ih) ds.
+    return t*Math.atan2(h,t)-u*Math.atan2(h,u)+
+       .5*h*Math.log(Math.max(t*t+h2,1e-40)/Math.max(u*u+h2,1e-40));
+  }
+  for(let j=0;j<m;j++){
+    const q=P[j],ang=P.map(p=>angle(p,q));
+    for(let i=0;i<m;i++){
+      const p=P[i],next=p.j===pre.gs[p.k].G.length-2?i-p.j:i+1;
+      let d=ang[next]-ang[i];
+      if(d>pi)d-=2*pi;
+      if(d< -pi)d+=2*pi;
+      B[i][j]=i===j?-.5:d*inv2pi*q.ds/p.ds;
+    }
+  }
+  // A Gaussian average of the signed defect regularises its derivative at
+  // discrete transition stations. Each component has an independent grid.
+  const filter=[];
+  for(let k=0;k<pre.gs.length;k++){
+    const n=pre.gs[k].G.length-1,off=k*n,arc=[0];
+    for(let i=0;i<n;i++)arc.push(arc[i]+P[off+i].ds);
+    const width=.016*pre.gs[k].e.chord;
+    const interp=arc.map(t=>{
+      const weights=[];let norm=0;
+      for(let j=0;j<n;j++){
+        const d=(.5*(arc[j]+arc[j+1])-t)/width;
+        if(Math.abs(d)>4)continue;
+        const w=Math.exp(-.5*d*d)*P[off+j].ds;
+        norm+=w;weights.push([off+j,w]);
+      }
+      if(!weights.length)throw Error('Too few panels for displacement interaction.');
+      return weights.map(([i,w])=>[i,w/norm]);
+    });
+    filter.push({off,interp});
+  }
+  return {B,filter};
+}
+function displacementSources(pre,ps){
+  const defect=new Float64Array(ps.length),sigma=new Float64Array(ps.length);
+  for(const {off,interp} of pre.src.filter){
+    const n=interp.length-1;
+    // Outside the attached march freeze the last mass defect. Those
+    // stations have no BL predictions. A separated case stays flagged.
+    let first=-1,last=-1;
+    for(let i=off;i<off+n;i++){
+      if(ps[i].state!=='separation'&&Number.isFinite(ps[i].dstar)){
+        if(first===-1)first=i;
+        defect[i]=ps[i].vt*ps[i].dstar;last=i;
+      }
+    }
+    if(first<0)return null;
+    defect.fill(defect[first],off,first);
+    defect.fill(defect[last],last+1,off+n);
+    const flux=interp.map(list=>list.reduce((s,[i,w])=>s+defect[i]*w,0));
+    for(let j=0;j<n;j++)sigma[off+j]=(flux[j+1]-flux[j])/ps[off+j].ds;
+  }
+  return sigma;
+}
+function correction(pre,sigma){
+  const rhs=pre.src.B.map(row=>-dot(row,sigma));
+  const forcing=rhs.slice();
+  for(let i=0;i<pre.pn.length;i++){
+    if(i===pre.pn.length-1||pre.pn[i].k!==pre.pn[i+1].k)rhs[i]=0;
+  }
+  return {dg:pre.lu(rhs),forcing,sigma};
+}
+// Simplified spatial amplification envelope (Stuttgart STAB 1996,
+// equations 1 to 4). H is the incompressible shape factor.
+function envelopeRate(H,rt,theta){
+  const z=1/(H-1);
+  const onset=2.492*z**.43+.7*(Math.tanh(14*z-9.24)+1);
+  if(Math.log10(Math.max(1,rt))<onset)return 0;
+  const m=-.05+2.7*z-5.5*z*z+3*z**3;
+  const slope=.028*(H-1)-.0345*Math.exp(-((3.87*z-2.52)**2));
+  return Math.max(0,m*slope/Math.max(theta,1e-12));
+}
+function panelFlow(pre,c,corr){
   let a=c.alpha*rad,vx=Math.cos(a),vy=Math.sin(a);
   const {pn,sx,sy,N}=pre;
-  const gamma=sx.map((x,i)=>vx*x+vy*sy[i]);
+  const gamma=sx.map((x,i)=>vx*x+vy*sy[i]+(corr?corr.dg[i]:0));
   let residual=0,clGamma=0;
   const surfaces=pn.map((p,i)=>{
     // The harmonic interior is stationary. The exterior tangential speed equals the sheet jump.
     const vt=(gamma[p.id]+gamma[p.id+1])*.5;
-    residual=Math.max(residual,Math.abs(vx*p.nx+vy*p.ny+dot(N[i],gamma)));
+    residual=Math.max(residual,Math.abs(vx*p.nx+vy*p.ny+dot(N[i],gamma)-(corr?corr.forcing[i]:0)));
     const cp=pressure(vt,c.mach);
     if(!Number.isFinite(cp)||cp>1.4)throw Error('Compressibility correction broke down. Reduce Mach, deflection or incidence.');
     clGamma-=(gamma[p.id]+gamma[p.id+1])*p.ds;
-    return {...p,vt,cp,ue:Math.abs(vt),g0:gamma[p.id],g1:gamma[p.id+1]};
+    return {...p,vt,cp,sigma:corr?corr.sigma[i]:0,ue:Math.abs(vt),g0:gamma[p.id],g1:gamma[p.id+1]};
   });
   if(surfaces.some(p=>p.ue>15))throw Error('Extreme surface speed. Inspect near-contact slots and coordinate quality.');
   if(!(residual<1e-7))throw Error('Panel residual is too large. Inspect the geometry.');
@@ -543,7 +724,7 @@ function loads(surface,c){
   const a=c.alpha*rad;
   return {cl:fy*Math.cos(a)-fx*Math.sin(a),cm,cpmin,fx,fy,cmLE:localMoment,cdp:fx*Math.cos(a)+fy*Math.sin(a)};
 }
-// Integral, one-way boundary layer. All lengths, including theta, use reference chord.
+// Integral boundary layer. All lengths, including theta, use reference chord.
 function headH(h1){
   h1=clamp(h1,3.31,24);
   return h1>5.3?1.1+(.8234/(h1-3.3))**(1/1.287):.6778+(1.5501/(h1-3.3))**(1/3.064);
@@ -553,6 +734,7 @@ function boundary(row,c,trip,s0){
   // March from the interpolated stagnation point towards one trailing edge.
   let s=0,u=0,I=0,H=2.61,th=0,cf=0,Q=0,prev=null,transition=null,sep=null;
   let cdF=0,stop=false,last=null;
+  let amp=0,rate=0,lamSep=null,peakH=0;
   const Re=c.re;
   function rates(v,t,q,grad){
     t=Math.max(1e-9,t);
@@ -574,9 +756,17 @@ function boundary(row,c,trip,s0){
       H=lam<0 ? 2.088+.0731/(lam+.14):2.61-3.75*lam+5.24*lam*lam;
       const l=lam<0?.22+1.402*lam+.018*lam/(lam+.107):.22+1.57*lam-1.8*lam*lam;
       cf=Math.max(0,2*l/Math.max(1,rt));
-      let why=trip<1&&p.side===p.blSide&&p.u>=trip?'trip':rt>=1.174*(1+22400/rs)*rs**.46?'Michel':lam<=-.09?'laminar separation':null;
+      const growth=envelopeRate(H,rt,th);
+      amp+=.5*ds*(growth+rate);rate=growth;
+      p.amp=amp;p.lambda=lam;
+      const natural=c.transition==='en'?(amp>=(c.ncrit??9)?'e^N':null):
+        (rt>=1.174*(1+22400/rs)*rs**.46?'Michel':null);
+      const forced=trip<1&&p.side===p.blSide&&p.u>=trip;
+      let why=forced?'trip':natural;
+      if(!why&&lam<=-.09){why='laminar separation';lamSep={x:p.u,s,rt}}
+
       if(why){
-        transition={x:p.u,why,s,rt}; H=1.45; Q=v*th*(3.3+.8234/(H-1.1)**1.287);cf=fric(H,rt);
+        transition={x:p.u,why,s,rt,amp}; H=1.45; Q=v*th*(3.3+.8234/(H-1.1)**1.287);cf=fric(H,rt);
       }
     }else{
       // Midpoint RK for momentum and entrained flux U theta H1, substepped in steep gradients.
@@ -596,12 +786,12 @@ function boundary(row,c,trip,s0){
     u=v;prev=p;
     if(transition?.s===s)p.event='transition';
     if(stop)p.event='separation';
-    p.s=s;p.cf=cf;p.theta=th;p.H=H;p.dstar=H*th;p.ret=Re*v*th;p.state=stop?'separation':transition?'turbulent':'laminar';
+    peakH=Math.max(peakH,H);p.s=s;p.cf=cf;p.theta=th;p.H=H;p.dstar=H*th;p.ret=Re*v*th;p.state=stop?'separation':transition?'turbulent':'laminar';
     cdF+=cf*v*v*p.ds*Math.abs(Math.cos(c.alpha*rad)*p.tx+Math.sin(c.alpha*rad)*p.ty);
     if(!stop)last=p;
   }
   const drag=last&&(!sep||sep.x>=.95)?2*last.theta*last.ue**((last.H+5)*.5):null;
-  return {transition,sep,drag,cdF,end:last?.u??null};
+  return {transition,lamSep,sep,drag,cdF,amp,peakH,end:last?.u??null};
 }
 function blayer(surface,c,e){
   let i=-1,best=Infinity,n=surface.length;
@@ -618,7 +808,38 @@ function blayer(surface,c,e){
 }
 function solve(c,pre){
   check(c);pre=pre||prepare(c);
-  const {surfaces,vx,vy,residual,clGamma}=inviscid(pre,c);
+  const base=pass(c,pre,null);
+  if(!c.viscous||!c.coupled)return base;
+  if(!pre.src)pre.src=sourceMap(pre);
+  const sigma=new Float64Array(pre.pn.length);
+  let run=base,conv=false,history=[],reason='',omega=.35;
+  const maxIter=c.maxIter??32;
+  for(let i=0;i<maxIter;i++){
+    if(run.parts.some(p=>!p.bl)){reason='Missing stagnation point';break}
+    if(run.cpmin<=run.critical){reason='Local sonic limit';break}
+    const target=displacementSources(pre,run.surfaces);
+    if(!target){reason='No attached branch';break}
+    let norm=0;
+    for(let j=0;j<sigma.length;j++)norm=Math.max(norm,Math.abs(target[j]-sigma[j]));
+    if(!Number.isFinite(norm)||norm>.6){reason='Excessive displacement slope';break}
+    history.push(norm);
+    if(norm<.0005&&i>=2){conv=true;break}
+    if(i+1===maxIter)break;
+    if(i>2&&norm>1.4*history[i-1])omega=Math.max(.13,.75*omega);
+    for(let j=0;j<sigma.length;j++)sigma[j]+=omega*(target[j]-sigma[j]);
+    run=pass(c,pre,correction(pre,sigma));
+  }
+  run.interaction={converged:conv,iterations:history.length,defect:history.at(-1)??null,history,
+    baseCL:base.cl,baseCm:base.cm,reason:conv?'':reason||'Iteration limit'};
+  if(!conv){
+    run.warnings.push('Displacement iteration did not converge. '+run.interaction.reason+'. Coefficients are diagnostic only.');
+    run.cd=null;run.ld=null;
+    for(const part of run.parts)part.cd=null;
+  }
+  return run;
+}
+function pass(c,pre,corr){
+  const {surfaces,vx,vy,residual,clGamma}=panelFlow(pre,c,corr);
   const cautions=[],warnings=[],notes=[];
   const parts=c.elements.map((e,k)=>{
     const ps=surfaces.slice(k*c.n,(k+1)*c.n);
@@ -646,15 +867,18 @@ function solve(c,pre){
   for(let d of pre.pairs)if(d.gap<.005)cautions.push('Gap below 0.5% of reference chord. Check panel refinement and viscous blockage.');
   const cd=parts.every(e=>e.cd>0)&&cpmin>critical?sum(parts,'cd'):null;
   const cl=sum(parts,'cl'),cm=sum(parts,'cm'),cdp=sum(parts,'cdp');
-  return {parts,surfaces,vx,vy,cl,cm,cpmin,cd,cdp,ld:cd?cl/cd:null,alpha:c.alpha,re:c.re,mach:c.mach,
+  return {parts,surfaces,vx,vy,cl,cm,cpmin,cd,cdF:parts.every(p=>p.bl)?sum(parts,"cdF"):null,cdp,ld:cd?cl/cd:null,alpha:c.alpha,re:c.re,mach:c.mach,
     warnings,cautions,notes,critical,clGamma,residual,gs:pre.gs,pairs:pre.pairs};
 }
 function target(c,cl,pre){
   pre=pre||prepare(c);let a=clamp(c.alpha,-25,25);
   for(let i=0;i<12;i++){
     const v=solve({...c,alpha:a},pre);
+    if(v.interaction&&!v.interaction.converged)throw Error('Displacement iteration failed during lift targeting. Adjust incidence or use one-way mode.');
     if(Math.abs(v.cl-cl)<1e-5 && v.cpmin>v.critical)return v;
-    const slope=(solve({...c,alpha:a+.01},pre).cl-v.cl)*100;
+    const next=solve({...c,alpha:a+.01},pre);
+    if(next.interaction&&!next.interaction.converged)throw Error('Lift slope needs a converged neighbouring point.');
+    const slope=(next.cl-v.cl)*100;
     if(Math.abs(slope)<1e-6)break;
     const b=clamp(a-(v.cl-cl)/slope,-25,25);
     if(b===a)break;
@@ -706,7 +930,7 @@ function blade(c){
   const gs=geometry(c);
   const x=gs.flatMap(g=>g.G.map(p=>p[0])),y=gs.flatMap(g=>g.G.map(p=>p[1]));
   const bounds=[Math.min(...x)-2,Math.max(...x)+2,Math.min(...y)-3,Math.max(...y)+3];
-  return 'SectionLab\n'+bounds.map(t=>t.toFixed(6)).join('  ')+'\n'+gs.map(g=>coords(g.G)).join('\n999.0  999.0\n')+'\n';
+  return 'MultiElementAirfoil\n'+bounds.map(t=>t.toFixed(6)).join('  ')+'\n'+gs.map(g=>coords(g.G)).join('\n999.0  999.0\n')+'\n';
 }
 // Adjust overlap or minimum clearance while preserving the longitudinal position for gap edits.
 function adjacent(c,k){
@@ -740,10 +964,10 @@ function flowAt(r,x,y,exact=false){
     if(!exact&&d2>16*p.ds*p.ds){
       const w=p.ds*inv2pi/d2,g=(p.g0+p.g1)*.5,h=(p.g1-p.g0)*p.ds/12;
       const b=g+2*(p.tx*dx+p.ty*dy)*h/d2;
-      vx-=w*(dy*b-p.ty*h);vy+=w*(dx*b-p.tx*h);
+      vx+=w*(dx*p.sigma-dy*b+p.ty*h);vy+=w*(dy*p.sigma+dx*b-p.tx*h);
     }else{
       const [a,b,c,d]=kernel(p,x,y,false);
-      vx+=a*p.g0+c*p.g1;vy+=b*p.g0+d*p.g1;
+      vx+=a*p.g0+c*p.g1+(b+d)*p.sigma;vy+=b*p.g0+d*p.g1-(a+c)*p.sigma;
     }
   }
   return [vx,vy];
@@ -796,7 +1020,7 @@ const copy=c=>JSON.parse(JSON.stringify(c));
 const flags=r=>[...r.warnings,...r.cautions];
 function row(r){
   return {alpha:r.alpha,cl:r.cl,cm:r.cm,cd:r.cd,ld:r.ld,cpmin:r.cpmin,cdp:r.cdp,clGamma:r.clGamma,
-    residual:r.residual,flags:flags(r),notes:r.notes,warn:r.warnings.length,parts:r.parts};
+    reason:r.interaction?.reason,residual:r.residual,flags:flags(r),notes:r.notes,warn:r.warnings.length,parts:r.parts};
 }
 function getPair(c,k){
   if(c.elements.length<2)throw Error('Add a second element to adjust a slot.');
@@ -872,6 +1096,7 @@ function inverse(c,o,progress=()=>{}){
   function evaluate(b){
     let z=copy(c);z.elements[k].shape.push(...b.map((a,i)=>({a,x:pos[i],side})));
     const r=F.solve(z);
+    if(r.interaction&&!r.interaction.converged)throw Error('Pressure matching needs a converged solution. Reduce incidence or switch to one-way mode.');
     if(r.cpmin<=r.critical)throw Error('Sonic limit reached. Reduce Mach.');
     const samples=targets.map(([u])=>valueAt(r,k,side,u)),d=samples.map((x,i)=>x-targets[i][1]);
     return {d,b,samples,rms:Math.sqrt(d.reduce((s,v)=>s+v*v,0)/d.length),z,r:row(r)};
@@ -897,7 +1122,77 @@ function inverse(c,o,progress=()=>{}){
   }
   return {c,o,zero,best,history};
 }
-return {sweep,rigStudy,inverse,getPair,valueAt,setParam};
+// A series combines one reference Reynolds number and one trip schedule.
+// Use this same constructor when opening a saved operating point in Analysis.
+function viscousConfig(c,o,{alpha,re,tripped}){
+  const z={...c,viscous:true,coupled:o.coupled,transition:o.transition,ncrit:o.ncrit,
+    maxIter:o.maxIter??32,alpha,re};
+  z.elements=c.elements.map((e,k)=>({...e,tripU:tripped?o.trips[k].U:1,tripL:tripped?o.trips[k].L:1}));
+  return z;
+}
+function viscousPlan(c,o){
+  const {start,end,step,re,mode,trips}=o;
+  if(![start,end,step].every(Number.isFinite)||Math.max(Math.abs(start),Math.abs(end))>30||step<.01||start===end)
+    throw Error('Set two different angles from −30° to 30° and a positive step of at least 0.01°.');
+  if(!(Array.isArray(re)&&re.length>=1&&re.length<=5&&new Set(re).size===re.length&&
+    re.every(x=>Number.isFinite(x)&&x>=10000&&x<=1e8)))
+    throw Error('Enter 1 to 5 distinct Reynolds numbers between 0.01 and 100 million.');
+  if(!['natural','tripped','both'].includes(mode)||!['en','michel'].includes(o.transition)||
+     typeof o.coupled!=='boolean'||!Number.isFinite(o.ncrit))throw Error('Check the transition and displacement settings.');
+  if(mode!=='natural'){
+    if(!Array.isArray(trips)||trips.length!==c.elements.length||
+      !trips.every(p=>p&&[p.U,p.L].every(x=>Number.isFinite(x)&&x>=0&&x<=1)))
+      throw Error('Each upper and lower trip must be between 0 and 1 local chord.');
+    if(trips.every(t=>t.U===1&&t.L===1))throw Error('Choose a trip below 1 on at least one surface or select natural transition.');
+  }
+  const groups=re.flatMap((v,k)=>(mode==='both'?[false,true]:[mode==='tripped']).map(tripped=>({re:v,k,tripped})));
+  const count=1+Math.floor(Math.abs(end-start)/step+1e-8),total=count*groups.length;
+  if(count<2||total>450)throw Error('Use at least two angles and at most 450 operating points across all curves.');
+  const initial=viscousConfig(c,o,{...groups[0],alpha:start});
+  F.check(initial);
+  return {groups,count,total,initial};
+}
+function viscousPolar(c,o,progress=()=>{}){
+  const {groups,count,total,initial}=viscousPlan(c,o);
+  const {start,end,step}=o;
+  const pre=F.prepare(initial),rows=[];
+  for(const [group,g] of groups.entries())for(let j=0;j<count;j++){
+    const alpha=+(start+Math.sign(end-start)*step*j).toFixed(8);
+    const key={alpha,group,re:g.re,tripped:g.tripped,idx:rows.length};
+    try{
+      const run=F.solve(viscousConfig(c,o,key),pre);
+      const t=run.interaction;
+      const solved=(!t||t.converged)&&run.cpmin>run.critical&&run.parts.every(p=>p.bl);
+      rows.push({...key,...row(run),solved,cdF:run.cdF,iterations:t?.iterations,
+        defect:t?.defect,reason:t?.reason,baseCL:t?.baseCL,baseCm:t?.baseCm});
+    }catch(e){rows.push({...key,solved:false,error:e.message,flags:[e.message],notes:[],warn:1})}
+    progress(rows.length,total);
+  }
+  return {c,o,groups,rows};
+}
+function viscousTable({c,o,rows}){
+  const data=[['alpha_deg','Re_ref','Mach','panels_per_element','interaction','iteration_limit',
+    'iterations','max_source_defect','status','transition_model','Ncrit','trip_schedule',
+    'CL','CD_est','LD_est','Cm','CD_friction_integral','Cp_min','CL_initial','Cm_initial',
+    'element_number','element','Re_element','branch','trip_xc','transition_xc','trigger','transition_Re_theta',
+    'N_end_laminar','laminar_sep_xc','turbulent_sep_xc','last_attached_xc','CD_branch_est',
+    'CD_friction_branch','peak_H','normal_residual','messages']];
+  for(const d of rows){
+    const status=d.error?'error':!d.solved?d.reason||'outside model':d.cd==null?'no drag':
+      d.flags.length?'caution':'solved';
+    for(const [k,e] of c.elements.entries())for(const side of ['U','L']){
+      const b=d.parts?.[k].bl?.[side],t=b?.transition;
+      data.push([d.alpha,d.re,c.mach,c.n,o.coupled?'iterative':'one-way',o.coupled?(o.maxIter??32):null,
+        d.iterations,d.defect,status,o.transition,o.transition==='en'?o.ncrit:null,d.tripped?'prescribed':'free',
+        d.solved?d.cl:null,d.cd,d.ld,d.solved?d.cm:null,d.solved?d.cdF:null,d.solved?d.cpmin:null,d.baseCL,d.baseCm,
+        k+1,e.name,d.re*e.chord,side==='U'?'upper':'lower',d.tripped?o.trips[k][side]:1,
+        t?.x,t?.why,t?.rt,b?.amp,b?.lamSep?.x,b?.sep?.x,b?.end,d.solved?b?.drag:null,d.solved?b?.cdF:null,
+        b?.peakH,d.residual,[...d.flags,...d.notes].join(' ')]);
+    }
+  }
+  return data;
+}
+return {viscousPlan,viscousPolar,viscousConfig,viscousTable,sweep,rigStudy,inverse,getPair,valueAt,setParam};
 })();
 if(typeof module!=='undefined')module.exports=Studies;
 </script>
@@ -912,7 +1207,7 @@ onmessage=({data})=>{
       if(!cache||cacheKey!==k){cache=Aero.prepare(c);cacheKey=k}
       result=o.trim?Aero.target(c,o.goal,cache):Aero.solve(c,cache);
     }else if(task==='field')result=Aero.field(o.r,o.bounds,o.res);
-    else if(['sweep','rigStudy','inverse'].includes(task))result=Studies[task](c,o,progress);
+    else if(['viscousPolar','sweep','rigStudy','inverse'].includes(task))result=Studies[task](c,o,progress);
     else throw Error('Unknown task.');
     postMessage({id,result});
   }catch(error){postMessage({id,error:error.message})}
@@ -968,7 +1263,7 @@ function abort(){
   task='';$('run').disabled=false;
 }
 function compute(type,o,done,config=c){
-  abort();task=type;const id=++req,start=performance.now(),title=({solve:'Solving flow',sweep:'Computing polar',rigStudy:'Evaluating rigging',inverse:'Matching pressure',compare:'Solving comparison'})[type];
+  abort();task=type;const id=++req,start=performance.now(),title=({solve:'Solving flow',sweep:'Computing polar',viscousPolar:'Computing viscous polars',rigStudy:'Evaluating rigging',inverse:'Matching pressure',compare:'Solving comparison'})[type];
   const fail=e=>{abort();$('fieldStatus').hidden=true;msg(e,'bad');if(type==='solve'){dirty=true;r=null;renderAnalysis();draw()}};
   $('run').disabled=true;
   if(type!=='solve')msg(title+'…','info',true);
@@ -1000,12 +1295,15 @@ function changed(geom=false,fit=false){
   abort();dirty=true;invalidateField();r=null;polar=null;study=null;inv=null;selected=-1;
   if(geom){preset='custom';$('config').value=preset}
   if(fit)camera=null;
-  if(tab!=='analysis')activate('analysis');
+  resetViscous();
+  if(tab==='viscous')viscousView(false);
+  else if(tab!=='analysis')activate('analysis');
   renderAnalysis();draw();
   if($('live').checked){msg('');debounce=setTimeout(solve,180)}
   else msg('Inputs have changed. Run the analysis to refresh results.');
 }
-function apply(z,keepPolar=false){
+function apply(z,keepPolar=false,keepViscous=false){
+  if(!keepViscous)resetViscous();
   abort();invalidateField();c=copy(z);trim=false;active=-1;preset='custom';dirty=true;r=null;camera=null;
   if(!keepPolar){polar=null;polarIdx=-1}study=null;inv=null;
   controls();activate('analysis');solve();
@@ -1038,14 +1336,26 @@ function conditions(){
   linkRange('re',v=>{c.re=v*1e6;changed()});linkRange('mach',v=>{c.mach=v;changed()});
 }
 function summary(){
-  $('summary').textContent=c.n+' panels per element · '+(c.viscous?'Integral BL':'Inviscid');
+  $('summary').textContent=c.n+' panels per element · '+(c.viscous?(c.coupled?'Interacting BL':'One-way BL'):'Inviscid');
 }
 function advanced(){
   $('advanced').innerHTML=num('panels','Panels per element',c.n,40,Math.min(260,Math.floor(960/c.elements.length)),2)+
-    '<label class="switch"><input type="checkbox" id="visc" '+(c.viscous?'checked':'')+'><span></span>Estimate boundary layers</label><div class="formgrid">'+
+    '<label class="switch"><input type="checkbox" id="visc" '+(c.viscous?'checked':'')+'><span></span>Estimate boundary layers</label>'+
+    (c.viscous?'<div id="viscSettings">'+
+      select('feedback','Viscous interaction',[['one','One-way'],['iter','Iterative displacement']],c.coupled?'iter':'one')+
+      select('trModel','Transition model',[['michel','Michel'],['en','Simplified e^N']],c.transition||'michel')+
+      (c.transition==='en'?num('singleCrit','Ncrit',c.ncrit??9,1,18):'')+
+      (c.coupled?num('singleIter','Iteration limit',c.maxIter??32,2,100,1):'')+'</div>':'')+
+    '<div class="formgrid">'+
     num('refX','Moment x/c',c.refX,-5,5)+num('refY','Moment y/c',c.refY,-5,5)+'</div><p class="smallprint muted">Positive moment is nose-up. All positions use one reference chord.</p>';
   for(let id of ['panels','refX','refY'])$(id).onchange=()=>guard(()=>{const key=id==='panels'?'n':id;try{c[key]=numVal(id)}catch(err){$(id).value=c[key];throw err}summary();changed()});
-  $('visc').onchange=()=>{c.viscous=$('visc').checked;summary();changed()};
+  $('visc').onchange=()=>{c.viscous=$('visc').checked;advanced();changed()};
+  if(c.viscous){
+    $('feedback').onchange=()=>{c.coupled=$('feedback').value==='iter';advanced();changed()};
+    $('trModel').onchange=()=>{c.transition=$('trModel').value;advanced();changed()};
+    for(const [id,key] of [['singleCrit','ncrit'],['singleIter','maxIter']])if($(id))
+      $(id).onchange=()=>guard(()=>{try{c[key]=numVal(id)}catch(err){advanced();throw err}changed()});
+  }
   summary();
 }
 function glyph(e,k){
@@ -1371,8 +1681,8 @@ function lineChart(id,series,opt={}){
   function paint(){
     const d=dims(el);if(!d)return;
     const {g,w,h}=d;g.clearRect(0,0,w,h);
-    if(!points.length){g.fillStyle='#405573';g.font='14px Arial';g.fillText('No valid samples for this quantity.',15,48);return}
-    const left=w<500?53:60,top=16,bottom=h-37,right=w-19;
+    if(!points.length){g.fillStyle='#405573';g.font='14px Arial';g.fillText(opt.empty||'No valid samples for this quantity.',15,48);return}
+    const left=opt.wideY?74:w<500?53:60,top=16,bottom=h-37,right=w-(opt.wideX?29:19);
     function ticks(low,high,count,st){
       if(high===low){const p=Math.max(.001,Math.abs(low)*.1);low-=p;high+=p}
       const step=st||nice((high-low)/count);
@@ -1380,7 +1690,7 @@ function lineChart(id,series,opt={}){
       const list=Array.from({length:ma-mi+1},(_,i)=>(mi+i)*step);
       return {mi:mi*step,ma:ma*step,list,dec:Math.max(0,-Math.floor(Math.log10(step)+1e-8))};
     }
-    const tx=ticks(x0,x1,Math.max(3,w/92)),ty=ticks(y0,y1,Math.max(3,h/45));
+    const tx=ticks(opt.xmin??x0,opt.xmax??x1,Math.max(3,w/92)),ty=ticks(opt.ymin??y0,opt.ymax??y1,Math.max(3,h/45));
     const X=x=>left+(x-tx.mi)/(tx.ma-tx.mi)*(right-left);
     const Y=y=>opt.flip?top+(y-ty.mi)/(ty.ma-ty.mi)*(bottom-top):bottom-(y-ty.mi)/(ty.ma-ty.mi)*(bottom-top);
     coords=[];
@@ -1411,7 +1721,7 @@ function lineChart(id,series,opt={}){
     }
     for(const q of coords){
       if(!(q.s.dots||q.p.mark))continue;
-      g.fillStyle=q.p.mark||q.s.col;g.beginPath();g.arc(q.x,q.y,3.6,0,Math.PI*2);g.fill();g.strokeStyle='#fff';g.lineWidth=1;g.stroke();
+      g.fillStyle=q.p.mark||q.s.col;g.beginPath();g.arc(q.x,q.y,q.p.selected?5.5:3.6,0,Math.PI*2);g.fill();g.strokeStyle='#fff';g.lineWidth=1;g.stroke();
     }
     if(hover){
       const q=hover;
@@ -1428,7 +1738,7 @@ function lineChart(id,series,opt={}){
   el.onpointermove=e=>{
     const q=nearest(e);if(!q)return;
     hover=q;paint();tip.hidden=false;
-    tip.innerHTML='<strong>'+esc(q.s.label)+'</strong><br>'+esc(opt.x||'x / c')+' '+fmt(q.p.x,4)+' &nbsp; '+esc(opt.y||'Cₚ')+' '+fmt(q.p.y,opt.digits||4)+(q.p.note?'<br>'+esc(q.p.note):'');
+    tip.innerHTML='<strong>'+esc(q.s.label)+'</strong><br>'+esc(opt.x||'x / c')+' '+fmt(q.p.x,opt.xdigits||4)+' &nbsp; '+esc(opt.y||'Cₚ')+' '+fmt(q.p.y,opt.digits||4)+(q.p.note?'<br>'+esc(q.p.note):'');
     tip.style.left=Math.max(0,Math.min(el.clientWidth-tip.offsetWidth,q.x+12))+'px';
     tip.style.top=Math.max(0,q.y-tip.offsetHeight-9)+'px';
     if(q.p.sample){probe=q.p.sample;draw()}
@@ -1443,6 +1753,7 @@ function tag(e,k){return '<span class="dot" style="--col:'+color(k)+'"></span>'+
 function renderAnalysis(){
   const data=[['Lift','C<sub>L</sub>',r?.cl,4],['Drag est.','C<sub>D</sub>',r?.cd,5],['Efficiency','L/D',r?.ld,1],['Moment','C<sub>m</sub>',r?.cm,4],['Min. pressure','C<sub>p,min</sub>',r?.cpmin,3]];
   const issue=r?.warnings[0]||r?.cautions[0];
+  if(r?.interaction?.converged===false){for(const item of data)item[2]=null}
   $('metrics').innerHTML=data.map(([label,sym,val,n],i)=>'<div class="metric"><div class="label"><span>'+label+' &nbsp;</span>'+sym+(issue&&i===1?' <button class="metricWarn" title="'+esc(issue)+'" aria-label="Review model warnings">'+icon('warn',15)+'</button>':'')+'</div><strong>'+fmt(val,n)+'</strong></div>').join('');
   const flag=document.querySelector('.metricWarn');
   if(flag)flag.onclick=()=>{choosePlot('checks');$('plotBody').scrollIntoView({block:'nearest'})};
@@ -1451,14 +1762,15 @@ function renderAnalysis(){
   $('pin').disabled=!r&&!pin;$('chartExport').disabled=!r;
   $('pin').innerHTML=icon('pin',16)+(pin?'Unpin':'Pin case');
   $('pin').classList.toggle('active',!!pin);
-  $('statusbar').innerHTML=r?'<span>Linear vortex panels · '+(c.viscous?'One-way integral boundary layer':'Inviscid')+' · '+Math.round(timing)+' ms</span><button id="details" class="text" style="color:'+(count?'#995005':'#087563')+'">'+icon(count?'warn':'check',15)+(count?count+' model '+(count===1?'warning':'warnings'):'Numerical checks')+'</button>':'<span>Run an analysis to calculate surface loads.</span>';
+  $('statusbar').innerHTML=r?'<span>Linear vortex panels · '+(c.viscous?(r.interaction?'Displacement BL · '+r.interaction.iterations+' iterations'+(r.interaction.converged?'':' · unconverged'):'One-way integral boundary layer'):'Inviscid')+' · '+Math.round(timing)+' ms</span><button id="details" class="text" style="color:'+(count?'#995005':'#087563')+'">'+icon(count?'warn':'check',15)+(count?count+' model '+(count===1?'warning':'warnings'):'Numerical checks')+'</button>':'<span>Run an analysis to calculate surface loads.</span>';
+  if(r?.interaction?.converged===false)$('statusbar').insertAdjacentHTML('afterbegin','<span class="bad">Unconverged. Surface data and loads show the last iterate only.</span>');
   if($('details'))$('details').onclick=()=>choosePlot('checks');
   plotPart();
 }
 function choosePlot(key){plot=key;probe=null;draw();all('[data-plot]').forEach(t=>t.classList.toggle('active',t.dataset.plot===plot));plotPart()}
 all('[data-plot]').forEach(b=>b.onclick=()=>choosePlot(b.dataset.plot));
 $('pin').onclick=()=>{pin=pin?null:r;renderAnalysis();toast(pin?'Pinned. Change a condition to compare pressure curves.':'Baseline removed.')};
-const blOpts=[['cf','Skin friction · Cf'],['dstar','Displacement · δ*/c'],['theta','Momentum · θ/c'],['H','Shape factor · H'],['ret','Reynolds · Reθ'],['ue','Edge speed · Ue/V∞']];
+const blOpts=[['cf','Skin friction · Cf'],['dstar','Displacement · δ*/c'],['theta','Momentum · θ/c'],['H','Shape factor · H'],['ret','Reynolds · Reθ'],['ue','Edge speed · Ue/V∞'],['amp','Amplification · N'],['lambda','Thwaites · λ'],['sigma','Source strength · σ/V∞']];
 function plotPart(){
   const body=$('plotBody');
   if(!r){body.innerHTML='<p class="muted prose">Results appear here after a successful solve.</p>';return}
@@ -1466,7 +1778,9 @@ function plotPart(){
     body.innerHTML='<div class="checks"><div class="ok">Panel solve completed. Maximum panel-averaged normal velocity residual '+r.residual.toExponential(2)+' V∞. '+r.surfaces.length+' panels with '+r.parts.length+' Kutta condition'+(r.parts.length===1?'':'s')+'.</div>'+
       r.warnings.map(t=>'<div class="bad">'+esc(t)+'</div>').join('')+r.cautions.map(t=>'<div class="warn">'+esc(t)+'</div>').join('')+
       [...r.notes,...importNotes].map(t=>'<div class="info">'+esc(t)+'</div>').join('')+
-      '<p class="prose">Incompressible circulation C<sub>L</sub> = '+fmt(r.clGamma,5)+'. Integrated pressure drag projection = '+fmt(r.cdp,6)+'. This projection is a numerical diagnostic. Lift and moment use '+(c.mach?'Kármán-Tsien corrected':'incompressible')+' pressures. Boundary layers do not feed back into the pressure field.</p></div>'+
+      '<p class="prose">Incompressible circulation C<sub>L</sub> = '+fmt(r.clGamma,5)+'. Integrated pressure drag projection = '+fmt(r.cdp,6)+'. This projection is a numerical diagnostic. Lift and moment use '+(c.mach?'Kármán-Tsien corrected':'incompressible')+' pressures.</p>'+
+      (r.interaction?'<div class="'+(r.interaction.converged?'info':'bad')+'"><b>Displacement feedback · '+(r.interaction.converged?'converged':'unconverged')+'</b> · '+r.interaction.iterations+' checks · max source change '+(r.interaction.defect?.toExponential(2)??'unavailable')+' (tolerance 5 × 10⁻⁴).<br>Initial CL '+fmt(r.interaction.baseCL,5)+' · Final CL '+fmt(r.cl,5)+' · Initial Cm '+fmt(r.interaction.baseCm,5)+' · Final Cm '+fmt(r.cm,5)+'</div>':
+       c.viscous?'<p class="prose">One-way mode keeps the pressure field fixed during the boundary-layer march.</p>':'')+'</div>'+
       (r.pairs.length?table(['Pair','Min. gap (% c)','Overlap (% c)'],r.pairs.map(d=>tr([esc(c.elements[d.i].name)+' / '+esc(c.elements[d.j].name),fmt(100*d.gap,4),fmt(d.overlap*100,4)])).join('')):'')+
       '<button class="text" id="refine">Run panel refinement study</button>';
     $('refine').onclick=()=>{activate('polars');$('sweepKey').value='n';sweepDefaults();$('sweepRun').click()};
@@ -1474,7 +1788,7 @@ function plotPart(){
   }
   if(plot==='loads'){
     const total=tr(['<b>Assembly</b>',fmt(r.cl,5),fmt(r.cd,6),fmt(r.cm,5),fmt(r.cpmin,4),'–','–']);
-    body.innerHTML=table(['Element','C<sub>L</sub>','Est. C<sub>D</sub>','C<sub>m</sub>','C<sub>p,min</sub>','Moment about LE','Local Re'],r.parts.map((p,k)=>tr([tag(p,k),fmt(p.cl,5),fmt(p.cd,6),fmt(p.cm,5),fmt(p.cpmin,4),fmt(p.cmLE,5),Math.round(c.re*c.elements[k].chord).toLocaleString('en-US')])).join('')+total)+'<p class="prose">Loads use the common reference chord. Moments are positive nose-up about ('+fmt(c.refX)+', '+fmt(c.refY)+'). The leading-edge column uses each element’s own leading edge.</p>';
+    body.innerHTML=table(['Element','C<sub>L</sub>','Est. C<sub>D</sub>','C<sub>m</sub>','C<sub>p,min</sub>','Moment about LE','Local Re'],r.parts.map((p,k)=>tr([tag(p,k),fmt(p.cl,5),fmt(r.interaction?.converged===false?null:p.cd,6),fmt(p.cm,5),fmt(p.cpmin,4),fmt(p.cmLE,5),Math.round(c.re*c.elements[k].chord).toLocaleString('en-US')])).join('')+total)+'<p class="prose">Loads use the common reference chord. Moments are positive nose-up about ('+fmt(c.refX)+', '+fmt(c.refY)+'). The leading-edge column uses each element’s own leading edge.</p>';
     if(pin)body.innerHTML+='<div class="info">Current assembly minus pinned '+esc(pin.parts.map(p=>p.name).join(' + '))+' at α = '+fmt(pin.alpha,2)+'° &nbsp; · &nbsp; ΔC<sub>L</sub> '+fmt(r.cl-pin.cl,4)+' &nbsp; ΔC<sub>m</sub> '+fmt(r.cm-pin.cm,4)+(pin.cd&&r.cd?' &nbsp; ΔC<sub>D</sub> '+fmt(r.cd-pin.cd,5):'')+'</div>';
     if(r.parts.length>1){
       const main=c.elements.reduce((m,e,i)=>e.chord>c.elements[m].chord?i:m,0);
@@ -1506,9 +1820,9 @@ function plotPart(){
   if(plot==='bl'){
     let rows='';
     r.parts.forEach((p,k)=>{for(const side of ['U','L']){
-      const z=p.bl?.[side];rows+=tr([tag(p,k),side==='U'?'Upper':'Lower',fmt(z?.transition?.x),esc(z?.transition?.why||'None'),fmt(z?.sep?.x),fmt(z?.drag,6)]);
+      const z=p.bl?.[side];rows+=tr([tag(p,k),side==='U'?'Upper':'Lower',fmt(z?.transition?.x),esc(!z?'Unavailable':z.transition?.why||'None'),fmt(z?.amp,2),fmt(z?.lamSep?.x),fmt(z?.sep?.x),fmt(r.interaction?.converged===false?null:z?.drag,6)]);
     }});
-    body.insertAdjacentHTML('beforeend','<div class="legend" style="margin:8px 0"><span><i class="dot" style="--col:#e4a10b"></i>Transition</span><span><i class="dot" style="--col:#d93a42"></i>Turbulent separation indicator</span></div>'+table(['Element','Surface','Transition x/c','Trigger','Turbulent sep. x/c','Est. C<sub>D</sub>'],rows)+'<p class="smallprint muted">Table stations use local chord. Chart positions use the assembly chord. Laminar separation triggers immediate transition by assumption.</p>');
+    body.insertAdjacentHTML('beforeend','<div class="legend" style="margin:8px 0"><span><i class="dot" style="--col:#e4a10b"></i>Transition</span><span><i class="dot" style="--col:#d93a42"></i>Turbulent separation indicator</span></div>'+table(['Element','Surface','Transition x/c','Trigger','Final N','Laminar sep. x/c','Turbulent sep. x/c','Est. C<sub>D</sub>'],rows)+'<p class="smallprint muted">'+(r.interaction?.converged===false?'Unconverged. Last iterate shown for diagnosis only. ':'')+'Table stations use local chord. Chart positions use the assembly chord. Laminar separation triggers immediate transition by assumption.</p>');
   }
   if(r.warnings.length||r.cautions.length){
     body.insertAdjacentHTML('beforeend','<button class="text" style="color:#9c570d;white-space:normal;text-align:left" id="cautionLink">'+icon('warn',16)+esc((r.warnings[0]||r.cautions[0]))+'</button>');$('cautionLink').onclick=()=>choosePlot('checks');
@@ -1539,7 +1853,7 @@ function polarView(){
 function sweepNote(){
   const key=$('sweepKey').value;
   $('sweepEl').closest('label').hidden=!['angle','gap','overlap'].includes(key);
-  $('sweepNote').textContent=({gap:'Moves the selected element vertically at fixed overlap to its neighbour.',overlap:'Changes longitudinal position at fixed minimum gap to the neighbouring element.',angle:'Rotation is about the selected leading edge. Positive angles move the trailing edge down.',n:'Use even panel counts. Check load convergence before comparing configurations.',cl:'The solver varies incidence to reach each target lift. No stall constraint is imposed.',re:'Reynolds number changes only the one-way boundary-layer calculation.'})[key]||'Each point uses the current geometry. Only the selected variable changes.';
+  $('sweepNote').textContent=({gap:'Moves the selected element vertically at fixed overlap to its neighbour.',overlap:'Changes longitudinal position at fixed minimum gap to the neighbouring element.',angle:'Rotation is about the selected leading edge. Positive angles move the trailing edge down.',n:'Use even panel counts. Check load convergence before comparing configurations.',cl:'The solver varies incidence to reach each target lift. No stall constraint is imposed.',re:!c.viscous?'Turn on boundary layers for Reynolds-number effects.':c.coupled?'Reynolds number changes the boundary layer and the displacement feedback.':'Reynolds number changes only the one-way boundary-layer calculation.'})[key]||'Each point uses the current geometry. Only the selected variable changes.';
 }
 function sweepDefaults(){
   const k=+$('sweepEl').value,a=c.elements[k].angle;
@@ -1548,6 +1862,7 @@ function sweepDefaults(){
 }
 function statusText(d){
   if(d.error)return 'Invalid';
+  if(d.reason)return 'Unconverged';
   if(d.warn)return 'Outside model';
   if(d.flags.length)return 'Caution';
   return 'Solved';
@@ -1618,7 +1933,7 @@ function rigView(){
     const obj={k:+$('moveEl').value,j:+$('anchorEl').value,first:numVal('first'),last:numVal('last'),g0:numVal('g0'),g1:numVal('g1'),overlap:numVal('ov'),count:+$('samples').value,objective:$('objective').value};
     compute('rigStudy',obj,d=>{study=d;selected=study.best>=0?study.best:study.rows.findIndex(t=>!t.error);if(tab==='design'&&design==='rig')rigView()});
   });
-  if(!study){$('studyResult').innerHTML='<h2>Reading the map</h2><p class="prose">Columns vary the gap. Rows vary deflection. Select a result to see its aerodynamic coefficients and warnings before applying it.</p><div class="warn">Lift is inviscid. The best sampled value is not a stall prediction. Check the local flow and refine the panels before using a candidate.</div>';return}
+  if(!study){$('studyResult').innerHTML='<h2>Reading the map</h2><p class="prose">Columns vary the gap. Rows vary deflection. Select a result to see its aerodynamic coefficients and warnings before applying it.</p><div class="warn">Lift comes from pressure integration. The study cannot determine stall. Check the local flow and refine the panels before using a candidate.</div>';return}
   const vals=study.rows.map(t=>t.value).filter(Number.isFinite),lo=Math.min(...vals),hi=Math.max(...vals),n=o.count;
   let map='<span>° / % c</span>'+study.rows.slice(0,n).map(p=>'<span>'+fmt(p.gap,2)+'</span>').join('');
   study.rows.forEach((p,i)=>{
@@ -1683,23 +1998,23 @@ function csv(name,rows){
 }
 function surfaceCSV(){
   if(!r)return;
-  csv('sectionlab_surfaces',[['element','panel','geometry_surface','BL_branch','x_ref','y_ref','x_local','ds_ref','Vt_over_Vinf','Cp','s_ref','Cf_edge','theta_ref','dstar_ref','H','Re_theta','regime','alpha_deg','Re_ref','Mach','status'],
-    ...r.surfaces.map(p=>[r.parts[p.k].name,p.j+1,p.side,p.blSide,p.x,p.y,p.u,p.ds,p.vt,p.cp,p.s,p.cf,p.theta,p.dstar,p.H,p.ret,p.state,c.alpha,c.re,c.mach,[...r.warnings,...r.cautions,...r.notes].join(' ')])]);
+  csv('MultiElementAirfoil_surfaces',[['element','panel','geometry_surface','BL_branch','x_ref','y_ref','x_local','ds_ref','Vt_over_Vinf','Cp','s_ref','Cf_edge','theta_ref','dstar_ref','H','Re_theta','regime','N_laminar','lambda','sigma_over_Vinf','event','transition_trigger','alpha_deg','Re_ref','Mach','status'],
+    ...r.surfaces.map(p=>[r.parts[p.k].name,p.j+1,p.side,p.blSide,p.x,p.y,p.u,p.ds,p.vt,p.cp,p.s,p.cf,p.theta,p.dstar,p.H,p.ret,p.state,p.amp,p.lambda,p.sigma,p.event,p.event==='transition'?r.parts[p.k].bl?.[p.blSide]?.transition?.why:null,c.alpha,c.re,c.mach,[...r.warnings,...r.cautions,...r.notes].join(' ')])]);
 }
 function loadsCSV(){
   const cols=['element','alpha_deg','Re_ref','Mach','moment_x','moment_y','CL','CD_est','LD_est','Cm','Cp_min','Fx_pressure','Fy_pressure','Cm_LE','CD_friction_integral','CD_pressure_diagnostic','transition_upper','transition_lower','sep_upper','sep_lower','notes'];
   const data=(p,tag)=>[tag,c.alpha,c.re,c.mach,c.refX,c.refY,p.cl,p.cd,p.cd?p.cl/p.cd:null,p.cm,p.cpmin,p.fx,p.fy,p.cmLE,p.cdF,p.cdp,p.bl?.U.transition?.x,p.bl?.L.transition?.x,p.bl?.U.sep?.x,p.bl?.L.sep?.x,[...r.warnings,...r.cautions,...r.notes].join(' ')];
-  csv('sectionlab_loads',[cols,...r.parts.map(p=>data(p,p.name)),data({...r,fx:r.parts.reduce((x,p)=>x+p.fx,0),fy:r.parts.reduce((x,p)=>x+p.fy,0),cdF:r.parts.every(p=>p.cdF!=null)?r.parts.reduce((x,p)=>x+p.cdF,0):null},'Assembly')]);
+  csv('MultiElementAirfoil_loads',[cols,...r.parts.map(p=>data(p,p.name)),data({...r,fx:r.parts.reduce((x,p)=>x+p.fx,0),fy:r.parts.reduce((x,p)=>x+p.fy,0),cdF:r.parts.every(p=>p.cdF!=null)?r.parts.reduce((x,p)=>x+p.cdF,0):null},'Assembly')]);
 }
 function polarCSV(){
   if(!polar)return;const {rows,o,c}=polar;
   const labels=c.elements.flatMap((e,k)=>['CL','CD_est','Cm','xtr_U','xtr_L','xsep_U','xsep_L'].map(v=>'E'+(k+1)+'_'+v));
-  csv('sectionlab_polar',[['sweep_variable','value','element','alpha_deg','Re_ref','Mach','panels_per_element','CL','CD_est','LD_est','Cm','Cp_min','CL_circulation_M0','CD_pressure_diagnostic','residual','status','messages',...labels],
+  csv('MultiElementAirfoil_polar',[['sweep_variable','value','element','alpha_deg','Re_ref','Mach','panels_per_element','CL','CD_est','LD_est','Cm','Cp_min','CL_circulation_M0','CD_pressure_diagnostic','residual','status','messages',...labels],
     ...rows.map(d=>[variables[o.key],d.x,['angle','gap','overlap'].includes(o.key)?c.elements[o.k].name:'',d.alpha,o.key==='re'?d.x*1e6:c.re,o.key==='mach'?d.x:c.mach,o.key==='n'?d.x:c.n,d.cl,d.cd,d.ld,d.cm,d.cpmin,d.clGamma,d.cdp,d.residual,statusText(d),[...d.flags,...d.notes].join(' '),...(d.parts?.flatMap(p=>[p.cl,p.cd,p.cm,p.bl?.U.transition?.x,p.bl?.L.transition?.x,p.bl?.U.sep?.x,p.bl?.L.sep?.x])||Array(labels.length).fill(null))])]);
 }
 function studyCSV(){
   const {rows,c,o,best}=study;
-  csv('sectionlab_rigging',[['element','reference','alpha_deg','Re_ref','Mach','angle_deg','gap_pct','overlap_pct','x_LE','y_LE','CL','CD_est','LD_est','Cm','Cp_min','objective','best_eligible','status','messages'],...rows.map((p,i)=>[c.elements[o.k].name,c.elements[o.j].name,c.alpha,c.re,c.mach,p.angle,p.gap,o.overlap,p.element?.x,p.element?.y,p.cl,p.cd,p.ld,p.cm,p.cpmin,o.objective,i===best?'yes':'no',statusText(p),[...p.flags,...(p.notes||[])].join(' ')])]);
+  csv('MultiElementAirfoil_rigging',[['element','reference','alpha_deg','Re_ref','Mach','angle_deg','gap_pct','overlap_pct','x_LE','y_LE','CL','CD_est','LD_est','Cm','Cp_min','objective','best_eligible','status','messages'],...rows.map((p,i)=>[c.elements[o.k].name,c.elements[o.j].name,c.alpha,c.re,c.mach,p.angle,p.gap,o.overlap,p.element?.x,p.element?.y,p.cl,p.cd,p.ld,p.cm,p.cpmin,o.objective,i===best?'yes':'no',statusText(p),[...p.flags,...(p.notes||[])].join(' ')])]);
 }
 function fieldCSV(){
   if(!mesh||!r)return;
@@ -1708,7 +2023,7 @@ function fieldCSV(){
     const x=b.left+b.w*i/(nx-1),y=b.top-b.h*j/(ny-1),v=q[j*nx+i],body=r.gs.some(g=>F.inside([x,y],g.G));
     out.push([x,y,body?null:v,body?null:F.pressure(v,c.mach),+body]);
   }
-  csv('sectionlab_view_field',out);
+  csv('MultiElementAirfoil_view_field',out);
 }
 function picture(){
   const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;
@@ -1716,13 +2031,13 @@ function picture(){
   const s=out.width/canvas.clientWidth;ctx.scale(s,s);
   ctx.fillStyle='#0b213edb';ctx.fillRect(0,0,canvas.clientWidth,30);
   ctx.fillStyle='white';ctx.font='13px Arial';
-  ctx.fillText('SectionLab   ·   '+({cp:'Cp  [−3, 1]',speed:'V/V∞  [0, 2]',geom:'Geometry'})[view]+'   ·   α '+fmt(c.alpha,2)+'°   ·   Re '+fmt(c.re/1e6,2)+' M   ·   M '+fmt(c.mach,2),12,20);
+  ctx.fillText('MultiElementAirfoil   ·   '+({cp:'Cp  [−3, 1]',speed:'V/V∞  [0, 2]',geom:'Geometry'})[view]+'   ·   α '+fmt(c.alpha,2)+'°   ·   Re '+fmt(c.re/1e6,2)+' M   ·   M '+fmt(c.mach,2),12,20);
   if(view!=='geom'){
     const W=Math.min(canvas.clientWidth*.38,240),y=canvas.clientHeight-33;
     for(let i=0;i<W;i++){ctx.fillStyle='rgb('+rgb(ramp(i/W)).join(',')+')';ctx.fillRect(12+i,y,1.2,7)}
     ctx.fillStyle='#fff';ctx.fillText(view==='cp'?'−3':'0',12,y+24);ctx.fillText(view==='cp'?'1':'2',W+5,y+24);
   }
-  out.toBlob(blob=>saveFile('sectionlab_'+view+'.png',blob),'image/png');
+  out.toBlob(blob=>saveFile('MultiElementAirfoil_'+view+'.png',blob),'image/png');
 }
 function chooseFile(types,cb){
   const input=$('file');input.value='';input.accept=types;
@@ -1756,22 +2071,26 @@ function importDialog(k=-1){
 }
 function loadProject(t){
   const p=JSON.parse(t);
-  if(p.format!=='SectionLab/1'||!p.config||typeof p.config.viscous!=='boolean')throw Error('Choose a SectionLab project JSON file.');
+  if(!/^[a-z][a-z0-9_-]{0,63}\/1$/i.test(p?.format)||!p.config||typeof p.config.viscous!=='boolean')throw Error('Choose a MultiElementAirfoil project JSON file.');
   F.check(p.config);
   if(p.config.elements.some(e=>typeof e.code!=='string'))throw Error('Invalid section code.');
   const err=F.inspect(F.geometry(p.config)).errors;if(err.length)throw Error(err[0]);
   importNotes=Array.isArray(p.importNotes)?p.importNotes.slice(0,6).map(String):[];pin=null;reference=null;
+  if(p.viscousPolar)S.viscousPlan(p.config,p.viscousPolar);
   apply(p.config);
+  if(p.viscousPolar){visSaved=p.viscousPolar;activate('viscous');toast('Viscous polar inputs restored. Run the sweep to regenerate results.')}
   if(p.trim&&Number.isFinite(p.goal)&&Math.abs(p.goal)<=6){trim=true;goal=p.goal;conditions();solve()}
 }
 function saveProject(){
   F.check(c);
   const err=F.inspect(F.geometry(c)).errors;if(err.length)throw Error(err[0]);
-  saveFile('sectionlab_project.json',JSON.stringify({format:'SectionLab/1',config:c,trim,goal,importNotes},null,2),'application/json');
+  const viscousPolar=tab==='viscous'&&$('vSetup')?visInputs():visSaved;
+  if(viscousPolar)S.viscousPlan(c,viscousPolar);
+  saveFile('MultiElementAirfoil_project.json',JSON.stringify({format:'MultiElementAirfoil/1',config:c,trim,goal,importNotes,viscousPolar},null,2),'application/json');
 }
 function exportProfile(){
   modal('Export a profile',select('datElt','Element',elementOptions(),active>=0?active:0)+'<p>Exports the panelled section with unit local chord, before translation and rotation. The full assembly is available in blade format.</p><button class="primary" id="getDAT">Save DAT</button>');
-  $('getDAT').onclick=()=>{const k=+$('datElt').value;saveFile('sectionlab_element_'+(k+1)+'.dat','SectionLab '+(k+1)+'\n'+F.coords(F.geometry(c)[k].P)+'\n');$('dialog').close()};
+  $('getDAT').onclick=()=>{const k=+$('datElt').value;saveFile('MultiElementAirfoil_element_'+(k+1)+'.dat','MultiElementAirfoil '+(k+1)+'\n'+F.coords(F.geometry(c)[k].P)+'\n');$('dialog').close()};
 }
 function menu(btn,options){
   const m=$('menu'),rect=btn.getBoundingClientRect();
@@ -1788,29 +2107,204 @@ $('import').onclick=()=>importDialog();
 $('project').onclick=()=>menu($('project'),[['folder','Open project',()=>chooseFile('.json',loadProject)],['save','Save project JSON',saveProject],['upload','Import coordinates',()=>importDialog()],['help','Methods and help',()=>help()]]);
 $('export').onclick=()=>menu($('export'),[
   ['table','Surface and BL · CSV',surfaceCSV,!r],['layers','Element loads · CSV',loadsCSV,!r],['flow','Visible field · CSV',fieldCSV,!mesh||!r],
-  ['chart','Polar · CSV',polarCSV,!polar],['design','Rigging study · CSV',studyCSV,!study],['photo','Flow view · PNG',picture,!r||tab!=='analysis'||(!mesh&&view!=='geom')],
-  ['download','Element profile · DAT',exportProfile],['download','Assembly · blade',()=>saveFile('blade.section',F.blade(c))]]);
+  ['chart','Polar · CSV',polarCSV,!polar],['chart','Viscous polars · CSV',viscousCSV,!visStudy],['design','Rigging study · CSV',studyCSV,!study],['photo','Flow view · PNG',picture,!r||tab!=='analysis'||(!mesh&&view!=='geom')],
+  ['download','Element profile · DAT',exportProfile],['download','Assembly · blade',()=>saveFile('blade.MultiElementAirfoil',F.blade(c))]]);
 function help(){
-  modal('SectionLab · Methods and help',
+  modal('MultiElementAirfoil · Methods and help',
     '<div class="info" style="margin-top:14px">This independent low-speed model supports preliminary comparisons. It has no dependency on MIT MSES. All calculations and files stay in your browser.</div>'+
     '<h3>Set up a case</h3><p>Choose a preset or import coordinates. Click a section name to change its NACA code, chord, leading edge, deflection, trips or shape. You can drag any element. Drag the background to pan, use the wheel to zoom and select the ruler to measure slots. Use the fit button to recentre.</p>'+
     '<p>All coordinates and loads use a fixed reference chord of 1. The example sections are illustrative. Deflection is positive trailing-edge down. Set the moment centre in Solver settings. Re is in millions. A trip at 1 permits natural transition.</p>'+
     '<h3>Compare and design</h3><p>Pin a case for a pressure overlay. In Element loads, select the main element alone and use Solve and pin to quantify the combined change due to the slat and flap. In Polars, select a sweep and click a point to open it in Analysis. Choose Design to vary gap and deflection together or edit target pressures on a surface. Use Project to save and restore inputs. Export results separately as CSV, DAT, blade or PNG.</p>'+
+    '<h3>Viscous polars</h3><p>Enter angles and up to five Reynolds numbers in millions. Compare free transition with trips on each surface. The simplified e<sup>N</sup> model accumulates an amplification envelope until Ncrit. A lower threshold tends to move transition upstream. Michel uses a local Reynolds-number criterion. A trip or laminar separation can trigger earlier transition. Click a curve or row to inspect the corresponding element stations, then open the point in Analysis.</p>'+
+    '<p>Iterative mode feeds the change in boundary-layer mass deficit back through a source sheet. One-way mode keeps pressure fixed. Unconverged points have no drag or L/D estimate. Inspect flags before interpreting a curve. The surface table can still show the last iterate for diagnosis.</p>'+
     '<h3>Flow model</h3><p>Linear-strength vortex panels enforce no penetration and one Kutta condition per element. Pressure integration supplies lift and nose-up moment. Nonzero Mach applies a Kármán-Tsien pressure correction. The velocity view is incompressible. Colours saturate at the displayed limits. Tracers illustrate a steady velocity field.</p>'+
-    '<p>Boundary layers are marched from the stagnation region with Thwaites and Head integral methods. Michel’s correlation, trips or laminar separation trigger transition. Immediate turbulent reattachment after laminar separation is assumed. Estimated profile drag sums Squire-Young extrapolations near the trailing edges. The last 1.5% of each chord is omitted. Turbulent separation at or beyond 95% uses the last attached point. Earlier separation suppresses total drag and L/D.</p>'+
-    '<div class="warn">The boundary layer does not alter lift or pressure. There is no separated wake mixing, stall model, shock capturing, eⁿ stability solver or fully coupled Euler solution. Check panel sensitivity and compare high-lift results with measurements or higher-fidelity CFD.</div>'+
+    '<p>Boundary layers are marched from the stagnation region with Thwaites and Head integral methods. The current transition model, trips or laminar separation trigger transition. Immediate turbulent reattachment after laminar separation is assumed. Estimated profile drag sums Squire-Young extrapolations near the trailing edges. The last 1.5% of each chord is omitted. Turbulent separation at or beyond 95% uses the last attached point. Earlier separation suppresses total drag and L/D.</p>'+
+    '<div class="warn">Displacement feedback is approximate. The model omits wake mixing, resolved bubbles, stall, shocks, full stability analysis and a coupled Euler solution. Check panel sensitivity and compare high-lift results with measurements or higher-fidelity CFD.</div>'+
     '<h3>Numerical checks and limits</h3><p>The incompressible, 220-panel symmetric Joukowski test at 5° gave C<sub>L</sub> = 0.59749 against the analytic 0.59740. The three-element example at Mach 0 gave 1.67788 and 1.67771 with 100 and 160 panels per element.</p>'+
-    '<p>For the <a target="_blank" rel="noopener" href="https://tmbwg.github.io/turbmodels/naca0012_val.html">TMR modified NACA 0012</a> at Mach 0.15, Re = 6 million and trips at 1%, lift was 12.3% higher at 10° and 19.2% higher at 15° than the <a target="_blank" rel="noopener" href="https://tmbwg.github.io/turbmodels/naca0012_val_sa.html">CFL3D Spalart-Allmaras results</a>. This is a single-section comparison. There is no experimental multi-element calibration.</p>'+
-    '<h3>Further reading</h3><p><a target="_blank" rel="noopener" href="https://www.engapplets.vt.edu/fluids/vpm/vpminfo.html">Vortex panels</a> · <a target="_blank" rel="noopener" href="https://elth.ucv.ro/fisiere/anale/2011/14.pdf">Integral boundary layers</a> · <a target="_blank" rel="noopener" href="https://web.mit.edu/drela/Public/web/mses/mses.pdf">MSES file conventions</a>. These optional links require internet access.</p>');
+    '<p>In one-way mode with Michel transition, for the <a target="_blank" rel="noopener" href="https://tmbwg.github.io/turbmodels/naca0012_val.html">TMR modified NACA 0012</a> at Mach 0.15, Re = 6 million and trips at 1%, lift was 12.3% higher at 10° and 19.2% higher at 15° than the <a target="_blank" rel="noopener" href="https://tmbwg.github.io/turbmodels/naca0012_val_sa.html">CFL3D Spalart-Allmaras results</a>. This is a single-section comparison. There is no experimental multi-element calibration.</p>'+
+    '<h3>Further reading</h3><p><a target="_blank" rel="noopener" href="https://www.engapplets.vt.edu/fluids/vpm/vpminfo.html">Vortex panels</a> · <a target="_blank" rel="noopener" href="https://elth.ucv.ro/fisiere/anale/2011/14.pdf">Integral boundary layers</a> · <a target="_blank" rel="noopener" href="https://www.iag.uni-stuttgart.de/dateien/pdf/arbeitsgruppe-laminarwindkanal/stab96.pdf">Amplification envelope</a> · <a target="_blank" rel="noopener" href="https://web.mit.edu/drela/Public/web/mses/mses.pdf">MSES file conventions</a>. These optional links require internet access.</p>');
 }
 $('help').onclick=help;
 
+// Independent multi-Reynolds-number study. A selection always refers to an
+// absolute row in the worker response, even when the visible curve changes.
+let visSaved=null,visStudy=null,visIdx=0,visElement=0,visQuantity='drag',visEvent='transition';
+const visPalette=['#205ad9','#008882','#a350ad','#dc621e','#4a7827'];
+const visTraces={drag:['Drag polar','CL'],cl:['Lift','CL'],cd:['Profile drag','CD est.'],ld:['Lift / drag','L/D'],cm:['Moment','Cm'],cdF:['Friction integral','CD,f'],cpmin:['Minimum pressure','Cp,min']};
+const branchName=s=>s==='U'?'Upper':'Lower';
+const visLabel=g=>raw(g.re/1e6,6)+' M · '+(g.tripped?'Trips':'Free');
+function resetViscous(){
+  visSaved=null;visStudy=null;visIdx=0;visEvent='transition';$('viscous').replaceChildren();
+}
+function viscousCSV(){if(visStudy)csv('MultiElementAirfoil_viscous_polars',S.viscousTable(visStudy))}
+function viscousView(auto=true){
+  if($('vSetup')){
+    if(visStudy)visResults();
+    return;
+  }
+  const re=c.re/1e6,values=[...new Set([re/2,re,re*2].filter(x=>x>=.01&&x<=100).map(v=>raw(v,6)))];
+  const tripped=c.elements.some(e=>e.tripU<1||e.tripL<1);
+  visElement=c.elements.reduce((best,e,k)=>e.chord>c.elements[best].chord?k:best,0);
+  $('viscous').innerHTML='<div class="row viewhead"><h1>Viscous polars</h1><button class="outline" id="vExport" disabled>'+icon('download')+'Export CSV</button></div>'+
+    '<div class="card pad" id="vSetup"><div class="vGrid">'+
+    '<label>Reynolds numbers (M)<input type="text" id="vRe" value="'+values.join(', ')+'" maxlength="90" aria-describedby="vHint"></label>'+
+    '<div class="vAngles">'+num('vFrom','α from (°)',-2,-30,30)+num('vTo','To (°)',10,-30,30)+num('vStep','Step (°)',1,.01,60)+'</div>'+
+    select('vMode','Surface trips',[['natural','Free transition'],['tripped','Prescribed trips'],['both','Compare both']],tripped?'both':'natural')+
+    select('vModel','Transition model',[['en','Simplified e^N'],['michel','Michel']],c.transition||'en')+
+    num('vCrit','Ncrit',c.ncrit??9,1,18)+
+    select('vFeedback','Displacement',[['iter','Iterative'],['one','One-way']],c.coupled===false?'one':'iter')+
+    num('vLimit','Iteration limit',c.maxIter??32,2,100,1)+'</div>'+
+    '<div id="vTrips" hidden><div class="vTripGrid">'+c.elements.map((e,k)=>
+      '<div><b>'+esc(e.name)+'</b><div class="formgrid">'+num('vU'+k,'Upper x/c',tripped?e.tripU:.05,0,1)+num('vL'+k,'Lower x/c',tripped?e.tripL:.05,0,1)+'</div></div>').join('')+
+      '</div><div class="smallprint muted">Use 1 for a free surface. Earlier natural or separation triggers take precedence. The trip uses the first matching panel on each element.</div></div>'+
+    '<div class="row vRunRow"><div id="vHint" class="muted smallprint">Up to five Re values in millions. This sweep uses its own settings with Mach '+fmt(c.mach,3)+' and '+c.n+' panels per element.</div>'+
+    '<button id="vRun" class="primary">'+icon('play',16)+'Run viscous polars</button></div></div><div id="vBody"></div>';
+  if(visSaved){
+    const a=visSaved;
+    $('vFrom').value=a.start;$('vTo').value=a.end;$('vStep').value=a.step;
+    $('vRe').value=a.re.map(v=>v/1e6).join(', ');
+    $('vMode').value=a.mode;$('vModel').value=a.transition;$('vCrit').value=a.ncrit;
+    $('vFeedback').value=a.coupled?'iter':'one';$('vLimit').value=a.maxIter??32;
+    if(a.mode!=='natural')a.trips.forEach((t,k)=>{$('vU'+k).value=t.U;$('vL'+k).value=t.L});
+  }
+  function sync(){
+    $('vTrips').hidden=$('vMode').value==='natural';
+    $('vCrit').disabled=$('vModel').value!=='en';
+    $('vLimit').disabled=$('vFeedback').value==='one';
+  }
+  function empty(){
+    $('vExport').disabled=true;
+    $('vBody').innerHTML='<div class="card pad"><h2>'+icon('chart')+'Compare transition and drag</h2><p class="prose">Run a sweep to plot lift, profile drag and transition across Reynolds numbers. Choose <b>Compare both</b> to overlay free and tripped polars for the same geometry.</p><p class="muted smallprint">Iterative mode feeds back displacement thickness. One-way mode holds the pressure field fixed. Both modes estimate attached flow and flag possible separation.</p></div>';
+  }
+  sync();empty();
+  $('vSetup').oninput=()=>{
+    visSaved=null;sync();
+    if(task==='viscousPolar'){abort();msg('')}
+    if(visStudy){visStudy=null;empty()}
+  };
+  $('vExport').onclick=viscousCSV;
+  $('vRun').onclick=()=>guard(()=>{
+    const o=visInputs();
+    S.viscousPlan(c,o);
+    runStudy(o);
+  });
+  function runStudy(o){
+    compute('viscousPolar',o,d=>{
+      visSaved=d.o;
+      visStudy=d;
+      let score=Infinity;
+      for(const a of d.rows){
+        const v=(a.cd!=null?0:a.solved?100:1000)+Math.abs(a.alpha-d.c.alpha)+Math.abs(Math.log(a.re/d.c.re))+(a.tripped?0.01:0);
+        if(v<score){visIdx=a.idx;score=v}
+      }
+      if(tab==='viscous')visResults();
+    });
+  }
+  if(auto&&!visSaved&&!task&&$('live').checked&&c.elements.length*c.n<=400)$('vRun').click();
+}
+function visInputs(){
+    const mode=$('vMode').value,transition=$('vModel').value,coupled=$('vFeedback').value==='iter';
+    return {start:numVal('vFrom'),end:numVal('vTo'),step:numVal('vStep'),mode,transition,coupled,
+      re:$('vRe').value.trim().split(/[,;\s]+/).map(t=>+t*1e6),
+      trips:mode==='natural'?[]:c.elements.map((e,k)=>({U:numVal('vU'+k),L:numVal('vL'+k)})),
+      ncrit:transition==='en'?numVal('vCrit'):9,maxIter:coupled?numVal('vLimit'):32};
+}
+function visResults(){
+  const {rows,groups,c:base}=visStudy;
+  const good=rows.filter(d=>d.cd!=null).length,failed=rows.filter(d=>!d.solved).length;
+  $('vExport').disabled=false;
+  $('vBody').innerHTML='<div class="row vSummary"><span><b>'+good+' / '+rows.length+'</b> drag estimates'+
+    (failed?' &nbsp; · &nbsp; '+failed+' unsolved':'')+(rows.length-good-failed?' &nbsp; · &nbsp; '+(rows.length-good-failed)+' early separation':'')+
+    '</span><span>Choose a point in either plot or the table to inspect it.</span></div>'+
+    '<div class="vCharts"><div class="card pad"><div class="row"><h2>Performance</h2><select aria-label="Performance curve" id="vTrace">'+
+    opt(Object.entries(visTraces).map(([k,v])=>[k,v[0]]),visQuantity)+'</select></div><div class="legend vKeys">'+
+    groups.map(g=>swatch(visLabel(g),visPalette[g.k],g.tripped)).join('')+'</div>'+chartArea('vPerformance')+'</div>'+
+    '<div class="card pad"><div class="row"><h2>Surface events</h2><select aria-label="Element for surface events" id="vElement">'+opt(base.elements.map((e,k)=>[k,e.name]),visElement)+'</select></div>'+
+    '<div class="row vKeys"><div class="legend">'+swatch('Upper','#1261df')+swatch('Lower','#008981',true)+'</div>'+
+    '<select aria-label="Surface event" id="vEvent">'+opt([['transition','Transition'],['lamSep','Laminar separation'],['sep','Turbulent separation']],visEvent)+'</select></div>'+
+    chartArea('vStations')+'</div></div>'+
+    '<div id="vDetails" class="card pad"><div class="row"><h2>Operating point</h2><div class="row"><select id="vGroup" aria-label="Curve to inspect">'+opt(groups.map((g,i)=>[i,visLabel(g)]),rows[visIdx].group)+'</select>'+
+    '<select id="vAngle" aria-label="Angle to inspect"></select><button class="outline" id="vOpen">'+icon('flow',16)+'Open in Analysis</button></div></div>'+
+    '<div id="vPoint"></div></div><div class="card pad"><div class="row"><h2 id="vListTitle"></h2><span class="muted smallprint">Local chord positions</span></div><div class="studytable tablewrap" id="vTable"></div>'+
+    '<p class="prose">Gaps indicate missing estimates. Unsolved rows retain diagnostic events from the last iterate when available. Laminar separation triggers an immediate switch to turbulent flow. Early turbulent separation suppresses drag. These indicators cannot predict stall or maximum lift.</p></div>';
+  $('vGroup').onchange=()=>visSelect(rows.find(d=>d.group===+$('vGroup').value&&d.alpha===rows[visIdx].alpha).idx);
+  $('vAngle').onchange=()=>visSelect(+$('vAngle').value);
+  $('vElement').onchange=()=>{visElement=+$('vElement').value;visSelect(visIdx)};
+  $('vEvent').onchange=()=>{visEvent=$('vEvent').value;visPlots()};
+  $('vTrace').onchange=()=>{visQuantity=$('vTrace').value;visPlots()};
+  $('vOpen').onclick=()=>{
+    const z=S.viscousConfig(base,visStudy.o,rows[visIdx]);
+    apply(z,false,true);choosePlot('bl');
+    if(window.innerWidth<=810)window.scrollTo(0,0);
+  };
+  visSelect(visIdx);
+}
+function visPlots(){
+  const {groups,rows}=visStudy,group=rows[visIdx].group;
+  const drag=visQuantity==='drag',small=['cd','cdF'].includes(visQuantity);
+  const msgFor=d=>'α '+fmt(d.alpha,2)+'° · '+visLabel(groups[d.group])+' · '+statusText(d);
+  const marker=d=>({idx:d.idx,note:msgFor(d),selected:d.idx===visIdx,mark:d.idx===visIdx?'#102542':d.warn?'#be3528':null});
+  const curves=groups.map((g,k)=>({col:visPalette[g.k],dots:true,dash:g.tripped,label:visLabel(g),width:k===group?2.7:1.7,
+    data:rows.filter(d=>d.group===k).map(d=>({x:drag?d.cd:d.alpha,y:d.solved&&d.cd!=null?d[drag?'cl':visQuantity]:null,...marker(d)}))}));
+  lineChart('vPerformance',curves,{x:drag?'CD (est.)':'α (°)',y:visTraces[visQuantity][1],xdigits:drag?6:2,digits:small?6:4,wideY:small,wideX:drag,onClick:visSelect});
+  const shown=rows.filter(d=>d.group===group),angles=shown.map(d=>d.alpha);
+  const events=['U','L'].map(s=>({col:s==='U'?'#1261df':'#008981',dots:true,dash:s==='L',label:branchName(s)+' · '+visLabel(groups[group]),
+    data:shown.map(d=>{
+      const b=d.parts?.[visElement].bl?.[s];
+      return {x:d.alpha,y:d.solved?b?.[visEvent]?.x:null,...marker(d),note:'α '+fmt(d.alpha,2)+'° · '+(visEvent==='transition'?b?.transition?.why:statusText(d))};
+    })}));
+  lineChart('vStations',events,{x:'α (°)  ·  '+visLabel(groups[group]),y:'Local x/c',ymin:0,ymax:1,xmin:Math.min(...angles),xmax:Math.max(...angles),digits:4,onClick:visSelect,
+    empty:visEvent==='transition'?'No transition found for this selection.':'No separation event in solved points.'});
+}
+function visSelect(i){
+  const {rows,groups,c:base}=visStudy,d=rows[i],p=base.elements[visElement];
+  visIdx=i;
+  $('vGroup').value=d.group;
+  const shown=rows.filter(q=>q.group===d.group);
+  $('vAngle').innerHTML=opt(shown.map(q=>[q.idx,'α '+raw(q.alpha,6)+'°']),i);
+  $('vOpen').disabled=!!d.error;
+  $('vListTitle').textContent=p.name+' · '+visLabel(groups[d.group]);
+  const prev=$('vTable').scrollTop;
+  $('vTable').innerHTML=table(['α (°)','CL','CD est.','L/D','Cm','Tr U','Tr L','Lam. sep U','Lam. sep L','Turb. sep U','Turb. sep L','Status'],shown.map(q=>{
+    const b=q.parts?.[visElement].bl;
+    const events=['transition','lamSep','sep'].flatMap(key=>['U','L'].map(s=>fmt(b?.[s][key]?.x)));
+    return tr([fmt(q.alpha,2),fmt(q.solved?q.cl:null,4),fmt(q.cd,5),fmt(q.ld,1),fmt(q.solved?q.cm:null,4),...events,
+      '<span class="'+(q.warn?'red':q.flags.length?'vAmber':'')+'">'+(!q.solved&&!q.error&&!q.reason?'Outside model':q.solved&&q.cd==null?'No drag':statusText(q))+'</span>'],
+      'tabindex="0" data-vpoint="'+q.idx+'" class="'+(q.idx===i?'chosen':'')+'"');
+  }).join(''));
+  $('vTable').scrollTop=prev;
+  all('[data-vpoint]').forEach(el=>{
+    el.onclick=()=>visSelect(+el.dataset.vpoint);
+    el.onkeydown=e=>{if(e.key==='Enter'){el.click();document.querySelector('tr.chosen[data-vpoint]').focus()}};
+  });
+  const metrics=[['CL',fmt(d.solved?d.cl:null,4)],['CD est.',fmt(d.cd,5)],['L/D',fmt(d.ld,1)],['Cm',fmt(d.solved?d.cm:null,4)],
+    ['CD,f',fmt(d.solved?d.cdF:null,5)],['Iterations',d.iterations??(visStudy.o.coupled?'–':'One-way')],['Residual',d.defect?.toExponential(1)??'–']];
+  $('vPoint').innerHTML='<div class="vMetrics">'+metrics.map(([key,v])=>'<div><span>'+key+'</span><b>'+v+'</b></div>').join('')+'</div>'+
+    (d.flags.length?'<div class="'+(d.warn?'bad':'warn')+'">'+esc(d.flags.join(' '))+'</div>':'')+
+    (d.parts?visBranches(d):'');
+  visPlots();
+}
+function visBranches(d){
+  let rows='';
+  for(const [k,p] of d.parts.entries())for(const s of ['U','L']){
+    const b=p.bl?.[s],t=b?.transition;
+    // The bar represents x/c, not distance travelled along a streamline.
+    const end=100*F.clamp(b?.sep?.x??b?.end??0,0,1),trX=Math.min(100*F.clamp(t?.x??1,0,1),end);
+    const bar=b?'<div class="vTrack" style="--tr:'+trX+'%;--end:'+end+'%;--tail:'+(b.sep?'#d7513c':'#dfe7f0')+'"></div>':'–';
+    rows+=tr([tag(p,k),branchName(s),bar,fmt(t?.x),esc(!b?'Unavailable':t?.why||'None'),fmt(b?.amp,2),fmt(b?.lamSep?.x),fmt(b?.sep?.x),fmt(d.solved?b?.drag:null,6)],'class="'+(visElement===k?'vFocus':'')+'"');
+  }
+  return '<div class="legend vKeys">'+swatch('Laminar','#18a99e')+swatch('Turbulent','#366ce0')+swatch('Separated','#d7513c')+swatch('Unresolved','#dfe7f0')+'</div>'+
+    table(['Element','Surface','Local x/c · 0 to 1','Transition','Trigger','Final N','Lam. sep.','Turb. sep.','Branch CD'],rows)+
+    '<div class="smallprint muted vFoot">Stations use local chord. The bars show approximate chordwise regimes. Final N is the amplification at the last laminar calculation. The residual is the maximum change in source strength before relaxation.</div>';
+}
+
 function activate(next){
   tab=next;all('[data-tab]').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
-  for(let id of ['analysis','polars','design'])$(id).hidden=id!==tab;
+  for(let id of ['analysis','polars','viscous','design'])$(id).hidden=id!==tab;
   document.querySelector('main').scrollTop=0;
   if(tab==='analysis'){renderAnalysis();draw();if(r&&!mesh)requestField()}
   if(tab==='polars')polarView();
+  if(tab==='viscous')viscousView();
   if(tab==='design')designView();
 }
 all('[data-tab]').forEach(t=>t.onclick=()=>activate(t.dataset.tab));

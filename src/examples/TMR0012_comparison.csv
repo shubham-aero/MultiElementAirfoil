@@ -1,0 +1,4 @@
+alpha_deg,MultiElementAirfoil_CL,CFL3D_SA_CL,CL_difference_pct,MultiElementAirfoil_CD_est,CFL3D_SA_CD,CD_difference_pct,flags
+0,4.538155875394301e-14,0,,0.008165758118780488,0.00819,-0.2959936656839024,""
+10,1.2254162412901337,1.0909,12.330758207913984,0.011871232097616856,0.01231,-3.564320896694906,"TMR 0012 upper: turbulent separation indicator at 0.982 local chord. Drag uses the last attached station."
+15,1.842667803616633,1.5461,19.181670242327996,,0.02124,,"TMR 0012 upper: turbulent separation indicator at 0.899 local chord. Large incidence or deflection. Attached flow may be unrealistic."

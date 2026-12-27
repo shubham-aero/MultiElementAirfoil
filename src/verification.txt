@@ -1,0 +1,74 @@
+PASS | NACA 0012 at zero incidence | 0.0000000, 0.0000000, -0.0000000, 0.0067927, -0.4143293, 0.0000000
+PASS | BL symmetry | 0.0067927
+PASS | NACA 0012 at +/- 4 deg | 0.4826867 -0.4826867
+PASS | Moment transport to x/c = 0.5 | 
+PASS | One-way Reynolds dependence | 0.0075778 -> 0.0070090
+PASS | Forced upper trip | 0.0502126
+PASS | Symmetric Joukowski, alpha 5 deg, M 0, 220 panels, analytic vs pressure | 0.5973989 vs 0.5974905 (0.0153%)
+PASS | single preset lift convergence 60/100/160 | 0.6213638 / 0.6213953 / 0.6213995
+PASS | single pressure / circulation / normal residual | 0.6213953 / 0.6211965 / 2.649e-14
+PASS | single finite Cp and additive loads | 
+PASS | two preset lift convergence 60/100/160 | 1.6134648 / 1.6128916 / 1.6126767
+PASS | two pressure / circulation / normal residual | 1.6128916 / 1.6122586 / 1.101e-13
+PASS | two finite Cp and additive loads | 
+PASS | three preset lift convergence 60/100/160 | 1.6783472 / 1.6778803 / 1.6777112
+PASS | three pressure / circulation / normal residual | 1.6778803 / 1.6773059 / 1.425e-13
+PASS | three finite Cp and additive loads | 
+PASS | four preset lift convergence 60/100/160 | 2.2216880 / 2.2209181 / 2.2206426
+PASS | four pressure / circulation / normal residual | 2.2209181 / 2.2200903 / 1.547e-13
+PASS | four finite Cp and additive loads | 
+PASS | Default late-separation flag, drag estimate | 0.0118180
+PASS | Earlier separation withholds drag / L/D | 
+PASS | Mutual interaction from rotating flap | 1.1451573 -> 1.4210144
+PASS | Target CL = 1.4, solved alpha | 0.6835276
+PASS | Minimum-distance rigging with fixed overlap | 0.0165000 / 0.0250000
+PASS | Block intersecting contours | 
+PASS | Block malformed data | 
+PASS | Blade re-import, original and repanelled CL | 1.6947578 / 1.6950336
+PASS | Lednicer import | 
+PASS | Freestream recovery | 
+PASS | Display field vs analytic kernel, max sampled absolute velocity error | 0.0017910
+PASS | Descending incidence sweep | 
+PASS | Rigging map excludes severe warnings | 6
+PASS | Pressure matching RMS improvement | 0.0176777 -> 0.0099407
+PASS | Bundle syntax and offline dependency check | 
+PASS | Two mirrored elements have equal and opposite lift | -0.2335006 / 0.2335006
+PASS | Element order independence | 
+PASS | Rigid rotation of geometry, wind and reference point | 
+PASS | Isolated main element differs from installed main | 0.4722549 / 1.1338959
+PASS | Six-element system, 360 panels | 0.3083876
+PASS | Finite trailing edge closure is recorded | 
+PASS | gap sweep | 
+PASS | overlap sweep | 
+PASS | angle sweep | 
+PASS | mach sweep | 
+PASS | re sweep | 
+PASS | n sweep | 
+PASS | cl sweep | 
+PASS | Velocity grid and integrated streamlines | 23
+PASS | Bundled Web Worker matches module outputs | 
+PASS | Bundled worker trim with reused geometry | 
+PASS | Converged displacement iteration and panel residual | 3.416e-4
+PASS | Symmetric coupled BL and loads at zero incidence | 0.0055154
+PASS | Coupled symmetry at opposite angles | 
+PASS | Source perturbations affect pressure and moment | 0.4827252 -> 0.4598071
+PASS | Lower Ncrit moves upper transition upstream | 0.2848182 / 0.5392161
+PASS | Iterative loads and drag respond to Reynolds number | 
+PASS | One-way model preserves initial circulation solution | 
+PASS | Laminar and turbulent separation are distinct and early separation withholds drag | 0.0085410 / 0.8800727
+PASS | Failure to converge withholds drag and L/D | 
+PASS | Reject unconverged lift target | 
+PASS | Validate boundary-layer settings | 
+PASS | Coupled slat, main and flap are order independent | 1.6521552 / 0.0109625
+PASS | Interior velocity near zero with vortex and source sheets | 
+PASS | Displacement field expansion agrees with analytic panel kernels | 0.0001295
+PASS | Descending multi-Re free and tripped sweep with progress | 
+PASS | Polar leaves original geometry and settings unchanged | 
+PASS | Reopening a tripped point reproduces the analysis | 
+PASS | Upper and lower trips are independent | 
+PASS | CSV schema, both surfaces and all operating points | 
+PASS | Failed points retain messages and omit polar coefficients | 
+PASS | Sweep rejects invalid Re, run size and trips | 
+PASS | Multi-element sweep exports six branch rows per point | 
+PASS | Standalone Web Worker reproduces the viscous study | 
+73 tests, 0 failures. These are numerical checks, not wind-tunnel validation.

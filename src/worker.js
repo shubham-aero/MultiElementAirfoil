@@ -1,0 +1,16 @@
+let cacheKey='',cache=null;
+onmessage=({data})=>{
+  const {id,task,c,o}=data;
+  const progress=(n,total)=>postMessage({id,progress:n/total});
+  try{
+    let result;
+    if(task==='solve'){
+      const k=JSON.stringify([c.elements,c.n]);
+      if(!cache||cacheKey!==k){cache=Aero.prepare(c);cacheKey=k}
+      result=o.trim?Aero.target(c,o.goal,cache):Aero.solve(c,cache);
+    }else if(task==='field')result=Aero.field(o.r,o.bounds,o.res);
+    else if(['viscousPolar','sweep','rigStudy','inverse'].includes(task))result=Studies[task](c,o,progress);
+    else throw Error('Unknown task.');
+    postMessage({id,result});
+  }catch(error){postMessage({id,error:error.message})}
+};

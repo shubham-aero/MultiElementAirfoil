@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102442">
+<title>MultiElementAirfoil | Airfoil analysis</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header>
+  <button id="mobile" class="plain" title="Show or hide setup"><i data-i="sliders"></i></button>
+  <div class="brand"><svg width="40" height="36" viewBox="0 0 44 36" aria-hidden="true"><path fill="#215cf5" d="M1 20Q3 -2 43 6Q25 7 11 17Q5 22 1 20Z"/><path d="M2 24Q7 26 16 19Q28 10 43 10Q29 14 20 23Q8 33 2 24" fill="#168af8"/><path fill="#19b8ca" d="M7 31Q14 33 24 24Q32 17 42 15Q32 20 25 28Q14 37 7 31"/></svg>MultiElementAirfoil</div>
+  <nav id="nav"><button data-tab="analysis" class="active"><i data-i="flow"></i>Analysis</button><button data-tab="polars"><i data-i="chart"></i>Polars</button><button data-tab="viscous"><i data-i="layers"></i>Viscous polars</button><button data-tab="design"><i data-i="design"></i>Design</button></nav>
+  <div class="tools">
+    <button class="plain" id="help" title="Methods and help"><i data-i="help"></i></button>
+    <button id="project" class="plain"><i data-i="folder"></i><span>Project</span><i data-i="down"></i></button>
+    <button id="export" class="outline"><i data-i="download"></i><span>Export</span><i data-i="down"></i></button>
+  </div>
+</header>
+<div class="app">
+<aside id="aside">
+  <div class="scroll">
+    <section><div class="row"><h2><i data-i="layers"></i>Geometry</h2><button class="text" id="import"><i data-i="upload"></i>Import</button></div>
+    <select id="config" aria-label="Airfoil configuration"><option value="single">Single element</option><option value="symmetric">Single · NACA 0012</option><option value="two">Two elements</option><option value="three" selected>Three elements</option><option value="four">Four elements</option><option value="custom" disabled>Custom geometry</option></select>
+    <div id="elements"></div><button class="text" id="add"><i data-i="plus"></i>Add element</button>
+    </section>
+    <section><h2><i data-i="sliders"></i>Flow conditions</h2>
+    <div class="seg small" id="mode"><button class="active" data-trim="false">Fixed α</button><button data-trim="true">Target C<sub>L</sub></button></div>
+    <div id="conditions"></div>
+    </section>
+    <section id="settings"><button class="plain row wide" id="settingsToggle" aria-expanded="false"><h2><i data-i="settings"></i>Solver settings</h2><i data-i="down"></i></button>
+    <div id="advanced" hidden></div><p class="muted smallprint" id="summary"></p></section>
+  </div>
+  <div class="runbox"><div class="row"><label class="switch"><input type="checkbox" id="live" checked><span></span>Auto-run</label><button class="plain" id="reset"><i data-i="reset"></i>Reset</button></div>
+    <button id="run" class="primary wide"><i data-i="play"></i>Run analysis</button>
+  </div>
+</aside>
+<main>
+  <div id="notice" role="status" hidden></div>
+  <div id="analysis">
+    <div class="card metrics" id="metrics"></div>
+    <div id="scene">
+      <canvas id="field" aria-label="Interactive velocity and pressure field. Drag an element to move it. Drag the background to pan. Scroll to zoom."></canvas>
+      <canvas id="motion"></canvas>
+      <div class="sceneTools">
+        <div class="seg dark" id="views"><button data-view="speed" class="active">Velocity</button><button data-view="cp">Pressure</button><button data-view="geom">Geometry</button></div>
+        <div class="seg dark" id="overlays">
+          <button title="Pause flow tracers" id="animate"><i data-i="pause"></i></button>
+          <button title="Show streamlines" aria-pressed="true" id="lines" class="active"><i data-i="flow"></i></button>
+          <button title="Measure gaps and overlap" aria-pressed="false" id="measure"><i data-i="ruler"></i></button>
+          <button title="Show panel nodes" aria-pressed="false" id="nodes"><i data-i="nodes"></i></button>
+          <button title="Expand view" id="expand"><i data-i="expand"></i></button>
+        </div>
+      </div>
+      <div id="zoom" class="seg dark"><button id="zin" title="Zoom in"><i data-i="plus"></i></button><button id="zout" title="Zoom out"><i data-i="minus"></i></button><button id="fit" title="Fit geometry"><i data-i="fit"></i></button></div>
+      <div class="scale" id="scale"></div><div id="readout"></div><div id="fieldStatus" hidden>Computing field</div>
+    </div>
+    <div class="card plotcard">
+      <div class="plothead">
+        <div class="tabs" id="plots"><button class="active" data-plot="cp">Pressure distribution</button><button data-plot="bl">Boundary layer</button><button data-plot="loads">Element loads</button><button data-plot="checks">Checks <span id="count"></span></button></div>
+        <div class="row compact"><button class="plain" id="pin" title="Keep the current result for comparison"><i data-i="pin"></i>Pin case</button><button class="plain" id="chartExport" title="Save surface data"><i data-i="download"></i></button></div>
+      </div>
+      <div id="plotBody"></div>
+    </div>
+    <div id="statusbar"></div>
+  </div>
+  <div id="polars" hidden></div><div id="viscous" hidden></div><div id="design" hidden></div>
+</main>
+</div>
+<div id="menu" hidden></div>
+<dialog id="dialog"><div class="row"><h2 id="dialogTitle"></h2><button class="plain" id="close" title="Close"><i data-i="x"></i></button></div><div id="dialogBody"></div></dialog>
+<input type="file" id="file" hidden>
+<div id="toast" hidden role="status"></div>
+<script id="core">/* SOLVER */</script>
+<script id="algorithms">/* STUDIES */</script>
+<script id="worker" type="text/plain">/* WORKER */</script>
+<script>/* UI */</script>
+</body>
+</html>

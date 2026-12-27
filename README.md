@@ -1,25 +1,29 @@
 # MultiElementAirfoil
 
-[**Open the airfoil tool online**](https://shubham-aero.github.io/MultiElementAirfoil/)
+[**Open the interactive airfoil tool**](https://shubham-aero.github.io/MultiElementAirfoil/) · [Offline HTML](https://github.com/shubham-aero/MultiElementAirfoil/raw/refs/heads/main/MultiElementAirfoil.html) · [Source ZIP](https://github.com/shubham-aero/MultiElementAirfoil/raw/refs/heads/main/MultiElementAirfoil_Source.zip)
 
-SectionLab is an interactive low-speed airfoil workbench for single sections and assemblies with slats and flaps. It runs in your browser.
+MultiElementAirfoil runs single-section and multi-element airfoil studies in your browser. Start with a NACA section or a slat, main and flap assembly, or import your own coordinates. The independent solver runs locally. Save the HTML and open it directly for offline use.
 
-## Run offline
+## Viscous polars, transition and separation
 
-Download [SectionLab.html](./SectionLab.html) and open the saved file in a current desktop browser. No installation or server is needed.
+1. Open **Viscous polars** and enter angles and up to five Reynolds numbers in millions.
+2. Choose **Iterative** displacement feedback or **One-way**, then select **Simplified e^N** with an adjustable Ncrit or **Michel** transition.
+3. Select **Compare both** to overlay free and prescribed transition. Set separate upper and lower trip positions for each element and run the sweep.
+4. Inspect the drag polar and the transition, laminar separation and turbulent separation plots. Click a point and use **Open in Analysis** to see the full boundary-layer and pressure distributions.
+5. Save inputs with **Project** and download the detailed results with **Export CSV**.
 
-## Try a high-lift comparison
+[Example project](src/examples/Viscous_high_lift.json) · [Example results](src/examples/Viscous_high_lift.csv) · [Methods and usage](src/README.md) · [Numerical checks](src/verification.txt)
 
-1. Start with the three-element example and open **Element loads**.
-2. Select **Main** alone and choose **Solve and pin**. The pressure chart now compares the isolated main element with the full assembly.
-3. Open **Design** and select **Rigging study** to compare flap gaps and deflections. Check flagged operating points before interpreting the results.
+## Other studies
 
-## Source and verification
+- **Analysis** shows the flow field, pressure distribution, boundary layers, element loads and numerical checks. In **Element loads**, select Main alone and choose **Solve and pin** for a pressure comparison with the full assembly.
+- **Polars** sweeps one variable, including incidence, lift target, Mach, Reynolds number, flap geometry and panel resolution.
+- **Design** compares slot gaps and deflections, and supports bounded pressure matching.
 
-[SectionLab_Source.zip](./SectionLab_Source.zip) contains the source modules, build script, numerical tests, documentation and sample cases. Extract it and open the included README for the methods and verification results.
+## Model limits
 
-The model uses linear vortex panels and a one-way integral boundary layer. Use it for preliminary comparisons. It does not predict stall, maximum lift, separated wakes or transonic shocks. Drag and separation indicators are approximate.
+The model combines linear vortex panels, integral boundary layers and optional source-sheet displacement feedback. Drag and separation are estimates. Laminar separation assumes immediate transition and reattachment. Unconverged points and early turbulent separation leave gaps in the performance curves. Treat the results as preliminary, particularly at high incidence. The solver cannot predict stall, maximum lift, separated wake mixing or transonic shocks.
 
-## GitHub Pages
+## Build and verify
 
-GitHub Pages serves `docs/index.html` from the `main` branch. It is the same HTML as the offline download. Keep the two files in sync when updating the tool.
+The editable modules are in [src](src/). Run `python3 release.py` at the repository root with Python 3 and Node.js 18 or later. This rebuilds the standalone app, runs the numerical checks, regenerates the examples and packages the source ZIP. GitHub Pages serves `docs/index.html` from `main`, identical to the offline file. The source ZIP also contains the built page in `dist/index.html`.

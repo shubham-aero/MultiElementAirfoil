@@ -1,0 +1,4 @@
+"alpha_deg","converged","CL_one_way","CL_iterative","CL_CFL3D","CL_difference_pct","CD_one_way","CD_iterative","CD_CFL3D","CD_difference_pct","iterations","defect","notes"
+0,"true",4.538155875394301e-14,6.133574279986592e-14,0,,0.008165758118780488,0.00812347327321749,0.00819,-0.8122921463065924,7,0.0004984487367958122,""
+10,"true",1.2254162412901337,1.1647002441028944,1.0909,6.765078751754916,0.011871232097616856,0.011474997901179207,0.01231,-6.783120217878091,9,0.0003181493845226084,""
+15,"true",1.842667803616633,1.7432814362349616,1.5461,12.753472364980368,,0.018717535879958027,0.02124,-11.876008098126045,25,0.0004864647365923555,"TMR 0012 upper: turbulent separation indicator at 0.967 local chord. Drag uses the last attached station. Large incidence or deflection. Attached flow may be unrealistic. TMR 0012 upper: assumed immediate transition at laminar separation (0.006)."
