@@ -1,0 +1,45 @@
+{
+  "format": "MultiElementAirfoil/1",
+  "config": {
+    "elements": [
+      {
+        "name": "Main",
+        "code": "2412",
+        "chord": 1,
+        "x": 0,
+        "y": 0,
+        "angle": 0,
+        "tripU": 1,
+        "tripL": 1,
+        "shape": [
+          {
+            "side": "U",
+            "a": 0.0025000019418800284,
+            "x": 0.26
+          },
+          {
+            "side": "L",
+            "a": -0.001699932135131561,
+            "x": 0.49
+          },
+          {
+            "side": "B",
+            "a": 0.0009999909850817205,
+            "x": 0.73
+          }
+        ],
+        "custom": null
+      }
+    ],
+    "alpha": 3,
+    "re": 2000000,
+    "mach": 0.12,
+    "n": 100,
+    "viscous": true,
+    "refX": 0.25,
+    "refY": 0
+  },
+  "trim": false,
+  "goal": 1,
+  "activeStudy": "analysis"
+}

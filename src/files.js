@@ -90,12 +90,20 @@ function loadProject(t){
   importNotes=Array.isArray(p.importNotes)?p.importNotes.slice(0,6).map(String):[];pin=null;reference=null;
   if(p.viscousPolar)S.viscousPlan(p.config,p.viscousPolar);
   if(p.transonic)txValidate(p.transonic,p.config);
+  if(p.designStudy)Designer.validate(p.config,p.designStudy);
   apply(p.config);
-  if(p.viscousPolar){visSaved=p.viscousPolar;activate('viscous');toast('Viscous polar inputs restored. Run the sweep to regenerate results.')}
+  if(p.viscousPolar){
+    visSaved=p.viscousPolar;
+    if(!p.activeStudy||p.activeStudy==='viscous'){activate('viscous');toast('Viscous polar inputs restored. Run the sweep to regenerate results.')}
+  }
   if(p.trim&&Number.isFinite(p.goal)&&Math.abs(p.goal)<=6){trim=true;goal=p.goal;conditions();solve()}
   if(p.transonic){
     txSaved=p.transonic;
     if(p.activeStudy==='transonic'){activate('transonic');toast('Transonic inputs restored. Run the solver to regenerate results.')}
+  }
+  if(p.designStudy){
+    dsDraft[p.designStudy.mode]=p.designStudy;
+    if(p.activeStudy==='design'){design=p.designStudy.mode;activate('design');toast('Design inputs restored. Run the study to regenerate the results.')}
   }
 }
 function saveProject(){
@@ -105,7 +113,8 @@ function saveProject(){
   if(viscousPolar)S.viscousPlan(c,viscousPolar);
   const transonic=tab==='transonic'?txInputs():txSaved;
   if(transonic)txValidate(transonic,c);
-  saveFile('MultiElementAirfoil_project.json',JSON.stringify({format:'MultiElementAirfoil/1',config:c,trim,goal,importNotes,viscousPolar,transonic,activeStudy:tab},null,2),'application/json');
+  const designStudy=tab==='design'&&design!=='rig'?dsInputs():null;
+  saveFile('MultiElementAirfoil_project.json',JSON.stringify({format:'MultiElementAirfoil/1',config:c,trim,goal,importNotes,viscousPolar,transonic,designStudy,activeStudy:tab},null,2),'application/json');
 }
 function exportProfile(){
   modal('Export a profile',select('datElt','Element',elementOptions(),active>=0?active:0)+'<p>Exports the panelled section with unit local chord, before translation and rotation. The full assembly is available in blade format.</p><button class="primary" id="getDAT">Save DAT</button>');
@@ -116,15 +125,16 @@ function menu(btn,options){
   if(!m.hidden&&m.dataset.which===btn.id){m.hidden=true;return}
   m.dataset.which=btn.id;
   m.innerHTML=options.map(([i,t,fn,off],k)=>'<button data-option="'+k+'" '+(off?'disabled':'')+'>'+icon(i,16)+esc(t)+'</button>').join('');
-  m.style.top=(rect.bottom+7)+'px';m.style.right=Math.max(8,window.innerWidth-rect.right)+'px';m.hidden=false;
+  m.hidden=false;m.style.top=Math.max(5,Math.min(rect.bottom+7,window.innerHeight-m.offsetHeight-8))+'px';
+  m.style.right=Math.max(8,Math.min(window.innerWidth-m.offsetWidth-8,window.innerWidth-rect.right))+'px';
   all('[data-option]').forEach(b=>b.onclick=()=>{m.hidden=true;guard(options[+b.dataset.option][2])});
 }
-document.addEventListener('click',e=>{if(!e.target.closest('#menu,#export,#project'))$('menu').hidden=true});
+document.addEventListener('click',e=>{if(!e.target.closest('#menu,#export,#project,#dsSave'))$('menu').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('menu').hidden=true});
 $('chartExport').onclick=surfaceCSV;
 $('import').onclick=()=>importDialog();
 $('project').onclick=()=>menu($('project'),[['folder','Open project',()=>chooseFile('.json',loadProject)],['save','Save project JSON',saveProject],['upload','Import coordinates',()=>importDialog()],['help','Methods and help',()=>help()]]);
-$('export').onclick=()=>menu($('export'),tab==='transonic'?txExports():[
+$('export').onclick=()=>menu($('export'),tab==='transonic'?txExports():tab==='design'&&design!=='rig'?dsExports():[
   ['table','Surface and BL · CSV',surfaceCSV,!r],['layers','Element loads · CSV',loadsCSV,!r],['flow','Visible field · CSV',fieldCSV,!mesh||!r],
   ['chart','Polar · CSV',polarCSV,!polar],['chart','Viscous polars · CSV',viscousCSV,!visStudy],['design','Rigging study · CSV',studyCSV,!study],['photo','Flow view · PNG',picture,!r||tab!=='analysis'||(!mesh&&view!=='geom')],
   ['download','Element profile · DAT',exportProfile],['download','Assembly · blade',()=>saveFile('blade.MultiElementAirfoil',F.blade(c))]]);
@@ -134,6 +144,8 @@ function help(){
     '<h3>Set up a case</h3><p>Choose a preset or import coordinates. Click a section name to change its NACA code, chord, leading edge, deflection, trips or shape. You can drag any element. Drag the background to pan, use the wheel to zoom and select the ruler to measure slots. Use the fit button to recentre.</p>'+
     '<p>All coordinates and loads use a fixed reference chord of 1. The example sections are illustrative. Deflection is positive trailing-edge down. Set the moment centre in Solver settings. Re is in millions. A trip at 1 permits natural transition.</p>'+
     '<h3>Compare and design</h3><p>Pin a case for a pressure overlay. In Element loads, select the main element alone and use Solve and pin to quantify the combined change due to the slat and flap. In Polars, select a sweep and click a point to open it in Analysis. Choose Design to vary gap and deflection together or edit target pressures on a surface. Use Project to save and restore inputs. Export results separately as CSV, DAT, blade or PNG.</p>'+
+    '<h3>Inverse design</h3><p>In Design, adjust the target Cp stations by dragging orange points or editing their values. Use separate curves for each surface, element and flow point. Choose shape variables and bounds, then fit the geometry. The solver minimises weighted RMS pressure error.</p>'+
+    '<h3>Geometry optimisation</h3><p>Choose the objective, operating points, variable bounds and constraints. The direct search compares complete assemblies. Bounds are changes from the starting shape. Panel estimates can use fixed lift or incidence. Euler design uses fixed incidence and inviscid pressure drag. Inspect the geometry overlay, trial log and loads for each point before applying a result. Export the trial history or candidate geometry. Project saves the current study inputs.</p>'+
     '<h3>Viscous polars</h3><p>Enter angles and up to five Reynolds numbers in millions. Compare free transition with trips on each surface. The simplified e<sup>N</sup> model accumulates an amplification envelope until Ncrit. A lower threshold tends to move transition upstream. Michel uses a local Reynolds-number criterion. A trip or laminar separation can trigger earlier transition. Click a curve or row to inspect the corresponding element stations, then open the point in Analysis.</p>'+
     '<p>Iterative mode feeds the change in boundary-layer mass deficit back through a source sheet. One-way mode keeps pressure fixed. Unconverged points have no drag or L/D estimate. Inspect flags before interpreting a curve. The surface table can still show the last iterate for diagnosis.</p>'+
     '<h3>Transonic flow and shock prediction</h3><p>Choose your assembly or the NACA 0012 benchmark. The Euler solver uses independent Mach, incidence and mesh settings. Select a Mach sweep to compare points on one mesh. The white sonic line bounds locally supersonic regions. Shock markers indicate sharp surface compressions near Mach 1 crossings. Review pressure jumps, convergence and grid sensitivity. Wheel to zoom, drag to pan, and use Export for the full field or surface data.</p>'+

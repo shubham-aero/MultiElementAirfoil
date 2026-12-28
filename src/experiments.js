@@ -78,12 +78,6 @@ function paintPolar(){
   lineChart('polarChart',arr,{x:drag?'CD (est.)':variables[key],y:drag?'CL':traces[polarY].split(' · ').at(-1),onClick:polarSelect,digits:6});
 }
 const objectives={cl:'Highest CL',ld:'Highest L/D',cd:'Lowest estimated CD',moment:'Smallest |Cm|',cpmin:'Least suction peak'};
-function designView(){
-  if(c.elements.length===1)design='inv';
-  $('design').innerHTML='<div class="row viewhead"><h1>Design</h1><div class="seg"><button id="desRig" class="'+(design==='rig'?'active':'')+'" '+(c.elements.length<2?'disabled':'')+'>Rigging study</button><button id="desInv" class="'+(design==='inv'?'active':'')+'">Pressure matching</button></div></div><div id="desBody" style="display:contents"></div>';
-  $('desRig').onclick=()=>{design='rig';designView()};$('desInv').onclick=()=>{design='inv';designView()};
-  if(design==='rig')rigView();else inverseView();
-}
 function rigView(){
   const o=study?.o,k=o?.k??(active>=0?active:c.elements.length-1),a=c.elements[k].angle,d=S.getPair(c,k);
   const g0=raw(Math.max(.1,d.gap*100-1.5),2);
@@ -124,32 +118,4 @@ function showCandidate(i){
     '<div class="row"><p class="smallprint muted">'+(study.best<0?'No eligible sample for this objective.':'Attached-flow ranking on this grid only.')+'</p>'+(study.best>=0&&study.best!==i?'<button class="text" id="best">Select best sample</button>':'')+'</div>';
   if($('best'))$('best').onclick=()=>showCandidate(study.best);
   $('accept').onclick=()=>{let z=copy(study.c);z.elements[o.k]=p.element;pin=r;apply(z)};
-}
-function inverseView(){
-  const o=inv?.o,k=o?.k??(active>=0?active:Math.max(0,c.elements.findIndex(e=>e.name==='Main')));
-  $('desBody').innerHTML='<div class="card pad"><h2>Pressure matching</h2><p class="prose">Set target pressure coefficients for a surface at the current angle of attack. The solver fits five bounded Hicks-Henne shape modes while keeping all elements in the flow solution.</p>'+
-    '<div class="forms">'+select('invK','Element',elementOptions(),k)+select('invSide','Surface',[['U','Upper'],['L','Lower']],o?.side??'U')+num('invLimit','Mode limit (% local c)',o?o.limit*100:1,.05,3)+'</div>'+
-    '<div class="row"><label for="targets">Local x/c and target Cp, one pair per line</label><button id="currentTargets" class="text">Read current Cp</button></div><textarea rows="7" id="targets" spellcheck="false"></textarea>'+
-    '<div class="row"><p class="smallprint muted">Use 2 to 60 stations between 0.02 and 0.98. Edit the second column to set a target.</p><button class="primary" id="match">'+icon('play',16)+'Fit shape</button></div></div><div id="invResult" class="card pad"></div>';
-  function load(){
-    if(!r){$('targets').value='';$('invResult').textContent='Run the current geometry in Analysis first.';return}
-    $('targets').value=[.08,.15,.25,.4,.55,.7,.85,.93].map(x=>x.toFixed(3)+'   '+S.valueAt(r,+$('invK').value,$('invSide').value,x).toFixed(5)).join('\n');
-  }
-  $('currentTargets').onclick=load;$('invK').onchange=load;$('invSide').onchange=load;
-  if(o)$('targets').value=o.targets.map(t=>t.join('   ')).join('\n');else load();
-  $('match').onclick=()=>guard(()=>{
-    const targets=$('targets').value.trim().split(/\n+/).map(l=>l.trim().split(/[\s,;]+/).map(Number)).sort((a,b)=>a[0]-b[0]);
-    const params={targets,k:+$('invK').value,side:$('invSide').value,limit:numVal('invLimit')/100};
-    compute('inverse',params,d=>{inv=d;if(tab==='design'&&design==='inv')inverseView()});
-  });
-  if(inv){
-    const b=inv.best;
-    $('invResult').innerHTML='<div class="row"><h2>RMS pressure error &nbsp; '+fmt(inv.zero.rms,6)+' to '+fmt(b.rms,6)+'</h2><button id="acceptShape" class="primary" '+(inv.zero.rms-b.rms<1e-7?'disabled':'')+'>Apply shape</button></div>'+
-      '<div class="legend">'+swatch('Initial','#96a7be')+swatch('Target','#dc7327')+swatch('Fit','#1a64ed')+'</div>'+chartArea('matchChart')+
-      '<p class="prose">Fitted CL '+fmt(b.r.cl,4)+' · Cm '+fmt(b.r.cm,4)+' · '+(inv.history.length-1)+' iterations. Applying the shape pins the original analysis.</p>'+(b.r.flags.length?'<p class="warn">'+esc(b.r.flags.join(' '))+'</p>':'')+
-      (inv.zero.rms-b.rms<1e-7?'<p class="info">No measurable improvement. Change the target pressures or limits.</p>':'');
-    const set=(ys,col,label,dash)=>({col,label,dots:true,dash,data:ys.map((y,i)=>({x:o.targets[i][0],y}))});
-    lineChart('matchChart',[set(inv.zero.samples,'#96a7be','Initial'),set(b.samples,'#1a64ed','Fit'),set(o.targets.map(t=>t[1]),'#dc7327','Target',true)],{x:'Local x/c',flip:true});
-    $('acceptShape').onclick=()=>{pin=r;apply(b.z)};
-  }else if(r)$('invResult').innerHTML='<h2>Starting pressures</h2><p class="prose">The initial table comes from the selected surface. For a first trial, change Cp at x/c = 0.40 by −0.05 and choose Fit shape. The fit stays separate until you apply it.</p>';
 }

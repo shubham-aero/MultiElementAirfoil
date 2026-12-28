@@ -4,6 +4,18 @@
 
 MultiElementAirfoil runs single-section and multi-element airfoil studies in your browser. Start with a NACA section or a slat, main and flap assembly, or import your own coordinates. The independent solver runs locally. Save the HTML and open it directly for offline use.
 
+## Inverse design and geometry optimisation
+
+Open **Design** and choose a workflow.
+
+- **Inverse design** fits upper and lower pressure targets across multiple elements. Drag Cp markers or import CSV stations. Set weights, shape modes and bounds, then select **Fit geometry**.
+- **Geometry optimisation** searches shape, chord, leading-edge positions, deflection, gap and overlap together. Optimise lift, estimated L/D, drag, moment, suction peak or target lift across up to four operating points. Set constraints for retained thickness, section area, clearance and aerodynamic loads.
+- **Rigging study** compares a grid of gap and deflection settings at fixed overlap.
+
+Both new workflows support panel analysis and fixed-incidence transonic Euler calculations. Inspect feasible trials, the sampled lift-drag frontier and geometry overlays. Use **Check resolution** before applying a design. Save study inputs and export the trial log or selected geometry. The searches are local and depend on the underlying flow model. Euler drag is pressure-only.
+
+[Two-point inverse project](src/examples/Inverse_two_points.json) · [Pressure targets](src/examples/Inverse_target.csv) · [Three-element optimisation](src/examples/Optimise_slat_main_flap.json) · [Resolution check](src/examples/Optimise_slat_main_flap_check.csv) · [Design guide](src/README.md#inverse-design-and-geometry-optimisation)
+
 ## Transonic flow and shock prediction
 
 1. Open **Transonic**. Select **Current assembly** for a single or multi-element geometry, or **NACA 0012 test** for a benchmark at Mach 0.80 and 1.25°.
@@ -30,7 +42,6 @@ The independent finite-volume Euler solver accepts subsonic free streams from Ma
 
 - **Analysis** shows the flow field, pressure distribution, boundary layers, element loads and numerical checks. In **Element loads**, select Main alone and choose **Solve and pin** for a pressure comparison with the full assembly.
 - **Polars** sweeps one variable, including incidence, lift target, Mach, Reynolds number, flap geometry and panel resolution.
-- **Design** compares slot gaps and deflections, and supports bounded pressure matching.
 
 ## Model limits
 

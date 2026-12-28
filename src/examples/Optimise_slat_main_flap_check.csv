@@ -1,0 +1,5 @@
+"panels","trial","feasible","objective","CL","CD","Cm","LD","notes"
+100,0,"true",143.40525936223003,1.6947578259100644,0.011817961443305533,-0.15234832832823347,143.40525936223003,"Point 1 · Flap upper: turbulent separation indicator at 0.970 local chord. Drag uses the last attached station."
+100,16,"true",155.2562977100665,1.7431228363991351,0.01122738891825394,-0.1538627979585402,155.2562977100665,"Point 1 · Flap upper: turbulent separation indicator at 0.980 local chord. Drag uses the last attached station."
+150,0,"true",143.84307626936996,1.6945973611584542,0.011780875417215356,-0.15227998663947034,143.84307626936996,"Point 1 · Flap upper: turbulent separation indicator at 0.969 local chord. Drag uses the last attached station."
+150,16,"true",154.4626173723747,1.7430031287671024,0.011284303985119669,-0.15379508881763979,154.4626173723747,"Point 1 · Flap upper: turbulent separation indicator at 0.976 local chord. Drag uses the last attached station."

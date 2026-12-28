@@ -199,4 +199,66 @@ check(mock.output.result?.rows.length===vs.rows.length&&near(mock.output.result.
   const last=mock.output.result?.cases[0];
   check(!last?.converged&&near(last?.norm,incomplete.cases[0].norm)&&!!last?.history,'Bundled Euler worker agrees with direct module at step limit');
 }
+// The design regressions use reproducible synthetic targets, not measured data.
+{
+  const D=require('./design.js'),foil=F.preset('single'),three=F.preset('three');
+  foil.n=72;three.n=60;
+  const original=JSON.stringify(foil),opts=D.defaults(foil,'inverse');
+  opts.variables=[D.variable(foil,0,'U',.26),D.variable(foil,0,'L',.49),D.variable(foil,0,'B',.73)];
+  opts.points.push({...opts.points[0],value:1,weight:2,re:1.5e6});
+  const target=D.build(foil,opts,[.25,-.17,.1]);
+  opts.targets=opts.points.flatMap((p,point)=>['U','L'].map(side=>({k:0,point,side,rows:[.06,.12,.23,.33,.51,.67,.8,.94].map(x=>[x,0,x===.33?3:1])})));
+  opts.targets=D.read(target,opts);
+  const inverseStudy=D.run(foil,opts),fit=inverseStudy.rows[inverseStudy.best];
+  check(fit.value<.001&&fit.value<.1*inverseStudy.rows[0].value&&fit.samples.length===4,'Two-point upper and lower pressure recovery',nice(inverseStudy.rows[0].value)+' -> '+nice(fit.value));
+  check(fit.b.every((x,j)=>Math.abs(x-[.25,-.17,.1][j])<.03),'Synthetic shape coefficients recovered',fit.b.map(nice).join(', '));
+  const pressure=D.pressures(inverseStudy,fit.index);
+  check(pressure.length===33&&pressure.every(t=>t.length===9)&&pressure.slice(1).every(t=>near(t[7]-t[4],t[8])),'Pressure export contains weighted station targets and residuals');
+  const text=D.parseTargets('x_local,Cp,weight\n0.4, -1.2, 2\n0.1 -0.6');
+  check(text[0][0]===.1&&text[0][2]===1&&text[1][2]===2&&rejects(()=>D.parseTargets('.1 0\n.1 .2'))&&rejects(()=>D.parseTargets('.1,2\n.2,,1')),'Target import sorts stations and rejects duplicates and missing values');
+  const q=D.defaults(three,'optimise');q.budget=24;q.objective='cl';q.limits.cl=1.5;q.limits.cm=.24;
+  const before=JSON.stringify(three),m=[],s=D.run(three,q,(i,n)=>m.push(i/n)),a=s.rows[s.best];
+  check(s.rows.length<=q.budget&&a?.feasible&&a.value>s.rows[0].value+.001&&a.gap>=q.limits.gap,'Three-element lift search with shape and slot constraints',nice(s.rows[0].cl)+' -> '+nice(a?.cl));
+  check(m.at(-1)===1&&m.every((v,i)=>v>=0&&v<=1&&(!i||v>=m[i-1]))&&JSON.stringify(three)===before&&JSON.stringify(foil)===original,'Design progress, budget and immutable baselines');
+  check(s.rows.every(a=>a.b.every((x,i)=>x>=q.variables[i].min&&x<=q.variables[i].max))&&s.rows.every(a=>a.best<0||s.rows[a.best].feasible),'Search respects all variable bounds and only ranks feasible points');
+  const applied=F.solve(D.candidate(s,s.best));
+  check(near(applied.cl,a.cl)&&near(applied.cm,a.cm)&&near(applied.cd,a.cd),'Reopening a selected geometry reproduces its loads');
+  const refined=D.checkResolution(three,q,a.b),rerun=F.solve({...D.candidate(s,s.best),n:90});
+  check(refined.n===90&&near(refined.rows[1].cl,rerun.cl)&&near(refined.rows[0].cl,F.solve({...three,n:90}).cl),'Refinement preserves the exact selected assembly and checks both cases');
+  check(rejects(()=>D.checkResolution({...foil,n:260},opts,fit.b)),'Maximum resolution prevents a redundant refinement');
+  const front=s.rows.filter(a=>a.feasible&&a.cd!=null);
+  check(s.front.length>0&&s.front.every(i=>!front.some(b=>b.cd<=s.rows[i].cd&&b.cl>=s.rows[i].cl&&(b.cd<s.rows[i].cd||b.cl>s.rows[i].cl))),'Sampled lift and drag frontier is non-dominated');
+  const blank=D.run(foil,{...D.defaults(foil,'optimise'),budget:5,limits:{...opts.limits,cl:5}});
+  check(blank.best===-1&&!blank.front.length&&blank.rows.every(a=>!a.feasible)&&rejects(()=>D.candidate(blank,0)),'Infeasible study leaves no winner or applicable geometry');
+  const multi=D.defaults(foil,'optimise');
+  multi.points=[{mode:'cl',value:.55,re:2e6,mach:.12,weight:2},{mode:'cl',value:.8,re:3e6,mach:.16,weight:1}];
+  multi.objective='cd';multi.budget=14;
+  const pol=D.run(foil,multi),win=pol.rows[pol.best],tbl=D.table(pol);
+  check(win.feasible&&win.cases.every((a,i)=>near(a.cl,multi.points[i].value,1e-5))&&near(win.value,(2*win.cases[0].cd+win.cases[1].cd)/3),'Constrained multi-point drag objective at fixed lift',nice(win.cd));
+  check(near(F.solve(D.candidate(pol,pol.best,1)).cl,.8,1e-5)&&tbl.length===1+pol.rows.length*2&&tbl.every(row=>row.length===tbl[0].length),'Selected point, solved incidence and trial export agree');
+  const shape=D.build(foil,{variables:[D.variable(foil,0,'T',.4,2)]},[-2]);
+  check(D.metrics(shape.elements[0]).widths[39]<D.metrics(foil.elements[0]).widths[39]-.019,'Symmetric thickness delta changes full local thickness');
+  const narrow=D.run(foil,{...D.defaults(foil,'optimise'),budget:6,limits:{...opts.limits,thickness:100,area:100},variables:[D.variable(foil,0,'T',.4,2)]});
+  check(narrow.rows.some(a=>a.valid&&!a.feasible&&a.thickness<99&&a.area<100)&&narrow.rows[narrow.best].feasible,'Section area and station thickness guards reject thinning');
+  const variable=(k,type,j)=>({...D.variable(three,k,type),j});
+  check(rejects(()=>D.validate(three,{...q,variables:[variable(1,'gap',2),variable(2,'gap',1)]}))&&
+    rejects(()=>D.validate(three,{...q,variables:[variable(2,'gap',1),variable(2,'y')]}))&&
+    rejects(()=>D.validate(foil,{...multi,objective:'cl'}))&&rejects(()=>D.validate(foil,{...opts,budget:4000}))&&
+    rejects(()=>D.validate(foil,{...opts,targets:opts.targets.concat(opts.targets)})),'Reject cyclic and conflicting controls, fixed lift objectives, excess budgets and duplicate curves');
+  const baseline=F.preset('three'),choose=[D.variable(baseline,2,'angle'),D.variable(baseline,2,'gap'),D.variable(baseline,2,'overlap')];
+  const shifted=D.build(baseline,{variables:choose},[2,.5,-.3]);
+  const old=S.getPair(baseline,2),now=S.getPair(shifted,2);
+  check(near(now.gap-old.gap,.005,1e-6)&&near(now.overlap-old.overlap,-.003)&&shifted.elements[2].angle===17,'Simultaneous gap, overlap and deflection adjustments');
+  const trialOpts={...D.defaults(foil,'optimise'),budget:6,objective:'cl'};
+  mock.onmessage({data:{id:5,task:'designRun',c:foil,o:trialOpts}});
+  const wk=mock.output.result,nd=D.run(foil,trialOpts);
+  check(wk?.best===nd.best&&near(wk.rows[wk.best].cl,nd.rows[nd.best].cl),'Standalone design worker agrees with direct search');
+  mock.onmessage({data:{id:6,task:'readTargets',c:target,o:opts}});
+  check(near(mock.output.result?.[1].rows[2][1],opts.targets[1].rows[2][1]),'Worker samples the requested pressure stations');
+  mock.onmessage({data:{id:7,task:'designCheck',c:foil,o:{settings:trialOpts,b:nd.rows[nd.best].b}}});
+  check(mock.output.result?.n===108&&mock.output.result.rows.length===2,'Standalone refinement worker returns both designs');
+  const transOpts={...D.defaults(foil,'optimise'),flow:'euler',level:0,steps:100,objective:'cd',budget:4,points:[{mode:'alpha',value:1.25,mach:.8,re:2e6,weight:1}]};
+  const unconverged=D.run(foil,transOpts);
+  check(unconverged.best<0&&unconverged.rows.every(t=>!t.valid&&t.reasons[0].includes('converge')),'Non-converged Euler trials cannot enter rankings');
+}
 console.log(n+' tests, '+bad+' failures. These are numerical checks, not wind-tunnel validation.');process.exitCode=bad?1:0;

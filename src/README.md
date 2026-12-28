@@ -8,6 +8,76 @@ Open `dist/index.html` from the unzipped source directly in a current desktop br
 
 All cases run locally. The only external links are optional references in Help. Save an input case with **Project > Save project JSON** before closing the tab. The app does not autosave. Pinned comparisons and study results live in memory. Export tables separately.
 
+## Inverse design and geometry optimisation
+
+Open **Design** for the two search modes. **Rigging study** is still available as a separate grid of gap and deflection values for multi-element assemblies. Design variables can affect any element, including an imported DAT profile. Each evaluation solves the full assembly. Trial 0 always denotes the starting geometry.
+
+### Fit a pressure distribution
+
+1. Choose **Inverse design**. A new study starts with a small illustrative suction change on the longest element. **Read current Cp** replaces the active target with pressures from the selected operating point. **Example target** subtracts a smooth pressure increment, with a peak change of −0.08 at x/c = 0.40. Both actions replace values on the current set of stations.
+2. Pick the element, surface and operating point. Drag an orange station vertically, paste values in the table or import a [target CSV](examples/Inverse_target.csv). Each row contains local x/c, target Cp and an optional positive weight. Use 2 to 80 distinct stations per curve from 0.02 to 0.98. An optional header may start with x or x_local. Pressure plots place negative Cp at the top.
+3. Use **Add curve** for another surface, element or operating point. Up to 12 unique combinations can be fitted together. The active curve selector switches between them. Changes to operating conditions keep existing targets. Reread baseline Cp if required. A second curve with unmodified baseline pressures can help preserve a surface during the fit.
+4. Check **Design variables**. The initial five upper-surface bumps are editable. Specify the peak x/c and allowable change for each. A thickness variable moves upper and lower surfaces in opposite directions. Camber translates both in the same direction. Change or remove redundant variables when editing several curves.
+5. Select **Fit geometry**. Compare the starting and fitted curves with the requested Cp. The headline error is the square root of the weighted mean of squared station errors across all curves. Each station weight is multiplied by its operating-point weight. A denser target curve has more influence at equal station weights.
+
+Try the [two-point inverse project](examples/Inverse_two_points.json). A known small shape change on a NACA 2412 generates the pressure data on both surfaces at 3° and 1°. It is a numerical recovery exercise. The reference data come from the same solver. Inspect the [station errors](examples/Inverse_two_points_pressures.csv) and [resolution comparison](examples/Inverse_two_points_check.csv).
+
+### Search for a better assembly
+
+1. Choose **Geometry optimisation**. Select maximum lift, maximum estimated L/D, minimum drag, minimum absolute moment, reduced suction peak or a lift target. Reducing peak suction maximises the minimum Cp. Lift matching minimises the weighted mean absolute difference from the requested CL.
+2. Set up to four operating points. Panel studies support fixed α or fixed CL with independent Reynolds and Mach numbers. Fixed lift solves for the angle of each trial. For a fair drag comparison, specify the required CL at each point and minimise drag. Fully fixed-lift studies exclude lift objectives. The panel L/D and drag objectives require boundary layers.
+3. Set bounds and constraints. On the default three-element assembly, the initial search changes main-element camber, flap deflection, gap and overlap. Add slat or other shape and rigging variables as needed. Use a fixed objective and weighted operating points to explore an operating envelope. The objective averages each point's value with the specified weights. For L/D this averages individual ratios.
+4. Select **Optimise geometry**. Search history tracks the best feasible score and the individual trials. **Lift vs drag** marks points that no other feasible sample beats or equals in both lift and drag while strictly improving at least one. This is a sampled frontier. A search focused on a single objective may cover only part of the trade-off.
+5. Select a chart point, the trial dropdown or a row number in **Trial log**. Compare the original dashed outline with the candidate, inspect the design-variable changes and review loads at each flow point. **Check resolution** repeats the original and selected solves with more panels or the next finer Euler mesh, keeping physical placement fixed. The comparison is diagnostic and leaves the original ranking intact.
+6. Use **Apply in Analysis** or **Apply in Transonic** only after reviewing the result. In a multi-point study, choose which point to open. Fixed-CL points reopen at the solved angle. The application pins a matching initial panel solution when available. Use **Restore baseline** before the next assembly edit to recover the study. Applying a transonic design loads the selected flow and mesh settings for a fresh **Run Euler**.
+7. **Export** saves all trial inputs, objectives, loads and exclusion messages in CSV. The selected geometry can be saved as JSON, a local DAT section or a blade assembly without applying it. For an inverse study, the active target and station-by-station comparison are also available. **Project > Save project JSON** saves the active design inputs. Reopen the project and run the calculation to regenerate the trial history.
+
+The [slat, main and flap project](examples/Optimise_slat_main_flap.json) includes [all trials](examples/Optimise_slat_main_flap_trials.csv), a [candidate project](examples/Optimise_slat_main_flap_candidate.json) and a [resolution comparison](examples/Optimise_slat_main_flap_check.csv).
+
+### Variables, constraints and solver limits
+
+| Control | Interpretation |
+| --- | --- |
+| Min Δ and Max Δ | Changes from the starting design. Include zero. A one-sided interval may put zero at one bound. |
+| Upper, lower and camber | Positive amplitudes move the selected surface or both surfaces upwards. Bounds are in percent of each local chord. |
+| Thickness | Total local thickness change in percent of local chord. Upper and lower amplitudes each receive half the change with opposite signs. |
+| Deflection | Degrees about the leading edge, positive trailing-edge down. |
+| Chord, LE x and LE y | Additive changes in percent of the common reference chord. Chord changes preserve the leading edge before slot positioning. |
+| Gap and overlap | Changes in percent of the common reference chord. The unspecified member of a pair stays at its starting value. The moving section follows its reference element. A chain of references is allowed, a loop is rejected. Choose either slot variables or LE offsets on a given moving element. |
+| Retained thickness and area | Percent of each initial normalised section. Thickness uses interpolation on upper and lower surfaces at 99 stations, x/c = 0.01 to 0.99. Area is measured on the unit-chord profile. These are geometric checks, with no structural model. |
+| Minimum clearance | Minimum over all pairs of panelled contours in percent of reference chord. Touching, intersecting and collapsed contours are invalid. |
+| Aerodynamic constraints | Optional minimum CL, upper bounds on CD and absolute Cm, and a lower bound on minimum Cp. Every point must satisfy every enabled constraint. |
+
+Choose 1 to 18 variables and a budget of 4 to 250 distinct trials, including the initial design. A profile may have up to 24 shape modes, counting existing modes. Each thickness variable uses two. More variables require more trials. The worker can be cancelled from the progress banner. Increasing the budget, mesh density and number of points increases the cost.
+
+Panel settings come from the sidebar. At each trial the solver reuses the panel system across operating points. Strong flow warnings, missing required loads, the sonic limit and unconverged displacement iterations exclude a trial. Lesser cautions remain visible. A late separation flag or a change in transition prediction may materially affect rankings. Large lift at high incidence is not evidence of improved stall behaviour.
+
+**Transonic Euler** is available in both design modes at fixed incidence. Every trial uses the compressible flow solver on the modified geometry. Start with Quick and a small budget, then check resolution. The Euler CD objective is inviscid pressure drag, including numerical losses. Euler L/D optimisation is disabled. The operating-point table reports the strongest detected surface shock when available. Movement across a discrete shock can make pressure targets difficult to fit. Use sufficiently resolved and physically consistent targets. Non-converged trials are excluded.
+
+### Numerical method and reproducibility
+
+The geometry builder applies bounded Hicks-Henne functions on the unit-chord profile, then scales, rotates and positions the elements. The shape basis at peak position p is sin³(π x^(log(0.5)/log(p))). It preserves both endpoints. The original geometry is rebuilt for every trial to avoid accumulating offsets.
+
+Inverse design uses a finite-difference Jacobian of the weighted pressure residuals with respect to variables scaled by their allowed ranges. A damped Gauss-Newton step is projected onto the bounds and backtracked. One-sided probes are also eligible trials. The direct search polls positive and negative coordinate steps, tries combined improvements and extrapolates promising directions. On unsuccessful polls it tests diagonal movements and reduces step size. Trial evaluations are cached within each run. Geometry and flow feasibility take priority over objective value. Infeasible iterates can guide the search toward feasibility but cannot be applied or ranked as winners. Both searches are local. They offer no guarantee of uniqueness, global optimality or experimental accuracy.
+
+From Node.js in the source directory, run a study directly.
+
+```js
+const F = require('./solver.js')
+const D = require('./design.js')
+const config = F.preset('three')
+const options = D.defaults(config, 'optimise')
+options.limits.gap = 1.0
+options.limits.cm = 0.22
+const study = D.run(config, options)
+if (study.best >= 0) {
+  const chosen = D.candidate(study, study.best)
+  console.log(chosen.elements, study.rows[study.best].value)
+  const refined = D.checkResolution(config, options, study.rows[study.best].b)
+  console.table(refined.rows.map(({cl, cd, ld, feasible}) => ({cl, cd, ld, feasible})))
+}
+```
+
 ## Transonic flow and shock prediction
 
 Select **Transonic** to solve the steady, two-dimensional compressible Euler equations on the current assembly. **NACA 0012 test** temporarily substitutes a unit symmetric section with a quarter-chord reference. **Current assembly** brings back the editor geometry. Set incidence, Mach and mesh density here. The low-speed Mach setting, panel count, Reynolds number and boundary-layer controls do not set Euler flow conditions. The moment centre for the current assembly comes from **Analysis > Solver settings**.
@@ -96,7 +166,7 @@ Single-point analysis retains the economical one-way Michel calculation by defau
 | Transition | Trip x/c is local to the element. Setting it to 1 leaves transition free. An earlier natural trigger takes precedence. The boundary-layer chart uses assembly x/c, while the event table reports local positions. |
 | Flow view | Drag a foil to translate it. Drag the background or hold Shift to pan. Zoom with the wheel. Select pressure, velocity or geometry. The ruler measures adjacent elements. Tracers illustrate steady streamlines and their display speed is arbitrary. |
 | Pressure plot | More negative Cp appears higher. Solid lines represent upper surfaces and dashed lines represent lower surfaces. Hover to probe. The field colour scale saturates at its endpoints. |
-| Shape design | Add Hicks-Henne modes in an element editor or use **Design > Pressure matching**. Supply local x/c and target Cp pairs. The fit is an approximate bounded least-squares change at one incidence. Inspect the RMS error, shape and flags before applying. |
+| Shape design | Add Hicks-Henne modes in an element editor or use **Design > Inverse design**. Supply local x/c, target Cp and optional weights for one or more surfaces and operating points. Inspect the RMS error, shape and flags before applying. |
 
 ## Inputs and outputs
 

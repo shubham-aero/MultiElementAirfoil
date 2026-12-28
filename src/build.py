@@ -5,9 +5,9 @@ contents = (base/'template.html').read_text(encoding='utf-8')
 for token, files in {
     'STYLE': ['style.css'],
     'SOLVER': ['solver.js'],
-    'STUDIES': ['studies.js','euler.js'],
+    'STUDIES': ['studies.js','euler.js','design.js'],
     'WORKER': ['worker.js'],
-    'UI': ['app.js','scene.js','charts.js','experiments.js','files.js','viscous.js','transonic.js','start.js']
+    'UI': ['app.js','scene.js','charts.js','experiments.js','files.js','viscous.js','transonic.js','design-ui.js','start.js']
 }.items():
     src = '\n'.join((base/f).read_text(encoding='utf-8') for f in files)
     assert '</script>' not in src.lower()

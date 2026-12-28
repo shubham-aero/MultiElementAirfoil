@@ -371,6 +371,105 @@ tr[data-vpoint]{cursor:pointer}
   nav button{font-size:clamp(.68rem,2.72vw,.83rem);padding-inline:2px;flex:auto}
   #transonic .tabs button{font-size:.76rem;padding-inline:7px}
 }
+
+/* Inverse design and constrained geometry search */
+.dsActive #lowFlow,.dsActive .runbox{display:none}
+.dsActive #settings{padding-bottom:16px}
+#dsRestore{margin:0 auto 12px;flex-wrap:wrap;max-width:1900px}
+#dsRestore button{background:white}
+.dsActive #notice{position:sticky;top:0;z-index:5;box-shadow:0 4px 10px #10244212}
+#design{grid-template-columns:minmax(0,1fr)}
+.dsHead,.dsRow,.dsAction{flex-wrap:wrap}
+.dsHead .seg{max-width:100%;overflow:auto}
+.dsPad{padding:17px 20px;min-width:0}
+.dsPad h2{font-size:1.03rem}
+.dsPad .row>select{width:auto;max-width:100%}
+.dsPad label,.dsPad select,.dsPad input,.dsPad textarea{max-width:100%;min-width:0}
+.dsPad select,.dsPad textarea{width:100%}
+.dsPad .smallprint{line-height:1.5}
+.dsPad p{margin-top:9px}
+.dsSetup,.dsTools,.dsCondition,.dsVar{display:grid;align-items:end;gap:10px}
+.dsSetup{grid-template-columns:repeat(auto-fit,minmax(138px,1fr));padding-bottom:13px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.dsSetup .primary{min-height:36px}
+.dsCondition{grid-template-columns:26px repeat(5,minmax(75px,1fr)) 30px;margin-bottom:5px}
+.dsCondition:has(> :nth-child(5):last-child){grid-template-columns:26px repeat(3,minmax(75px,1fr)) 30px}
+.dsCondition b{color:var(--blue);font-size:.84rem;padding-bottom:9px}
+.dsCondition .plain,.dsVar .plain{padding:9px 7px}
+#dsBar{width:100%;height:6px;accent-color:var(--blue)}
+.dsRow>.text{padding:6px 0}
+.dsTargetGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(216px,29%);gap:20px;margin:9px 0 12px}
+.dsTools{grid-template-columns:1fr .9fr 1.6fr;margin-bottom:14px}
+#dsText{resize:vertical;min-height:210px;font-size:.82rem;line-height:1.67;background:#f8fafc;white-space:pre;display:block}
+#dsText[aria-invalid=true]{border-color:#cb5137}
+#dsEditor,#dsChart{height:clamp(205px,27vh,360px)}
+.dsVarList{margin-top:12px}
+.dsVar{grid-template-columns:1fr 1.18fr .86fr .62fr .62fr 30px;margin-bottom:9px}
+.dsVar:not(:first-child) label{font-size:0}
+.dsVar:not(:first-child) input,.dsVar:not(:first-child) select{margin-top:0}
+.dsUnit{display:block;font-size:.855rem;padding-bottom:9px;color:var(--muted)}
+#dsLimits summary{font-size:1rem;cursor:pointer;font-weight:600}
+#dsBounds .forms{grid-template-columns:repeat(auto-fit,minmax(156px,1fr))}
+#dsResult{scroll-margin-top:6px}
+#dsResult:empty{display:none}
+#dsResult .warn,#dsResult .bad{margin-top:11px}
+.dsGeom{display:block;width:100%;max-height:245px;margin:13px 0 9px;background:#f7faff;border-radius:9px;border:1px solid var(--line)}
+.dsMetrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:14px 0 5px;border-block:1px solid var(--line);padding:11px 0}
+.dsMetrics div{padding-inline:13px;border-left:1px solid var(--line)}
+.dsMetrics div:first-child{padding-left:0;border:0}
+.dsMetrics div:first-child strong{color:var(--blue)}
+.dsMetrics span,.dsMetrics small{display:block;color:var(--muted);font-size:.8rem}
+.dsMetrics strong{display:block;font-size:clamp(1.08rem,1.6vw,1.55rem);letter-spacing:-.4px;font-weight:620;font-variant-numeric:tabular-nums}
+.dsAction{margin:14px 0 6px}
+.dsTabs{height:48px;border-bottom:1px solid var(--line);margin:9px 0 15px}
+.dsLog{max-height:385px;overflow:auto}
+.dsLog .tablewrap{overflow:visible}
+.dsLog td{padding:4px 9px}
+.dsLog td:last-child{white-space:normal;min-width:230px;text-align:left;font-size:.8rem}
+@media(max-width:1120px){
+ .dsPad{padding:15px}
+ .dsSetup{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+ .dsTargetGrid{gap:12px;grid-template-columns:minmax(0,1fr) 190px}
+ .dsTools{grid-template-columns:1fr 1fr}
+ .dsTools label:last-child{grid-column:span 2}
+ .dsVar{grid-template-columns:1fr 1.1fr .9fr .65fr .65fr 26px;gap:7px}
+ .dsMetrics{grid-template-columns:repeat(auto-fit,minmax(116px,1fr));row-gap:12px}
+ .dsCondition{gap:6px}
+}
+@media(max-width:940px){
+ .dsTargetGrid{grid-template-columns:1fr}
+ .dsTools{grid-template-columns:1fr .95fr 1.5fr}
+ .dsTools label:last-child{grid-column:auto}
+ #dsText{min-height:120px;height:152px}
+ .dsVar{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding:8px 0 4px}
+ .dsVar:not(:first-child) label{font-size:.875rem}
+ .dsVar:not(:first-child) input,.dsVar:not(:first-child) select{margin-top:5px}
+ .dsCondition{grid-template-columns:26px repeat(3,minmax(0,1fr))}
+ .dsCondition label:nth-child(5){grid-column:2}
+ .dsHead .seg button{padding:7px;font-size:.82rem}
+}
+@media(max-width:810px){
+ #dsResult{scroll-margin-top:105px}
+ .dsActive #notice{top:100px}
+ .dsPad{padding:12px}
+}
+@media(max-width:560px){
+ .dsHead .seg{display:grid;grid-template-columns:1fr 1.3fr .9fr;gap:2px;width:100%}
+ .dsHead .seg button{font-size:.78rem;white-space:normal;line-height:1.28;padding:5px}
+ .dsCondition,.dsCondition:has(> :nth-child(5):last-child){grid-template-columns:22px repeat(2,minmax(0,1fr));gap:7px}
+ .dsCondition label:nth-child(4),.dsCondition label:nth-child(6){grid-column:2}
+ .dsCondition label:nth-child(5){grid-column:3}
+ .dsMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dsMetrics div:nth-child(odd){padding-left:0;border:none}
+ .dsTools{grid-template-columns:1fr 1fr}
+ .dsTools label:last-child{grid-column:span 2}
+ .dsVar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dsAction>div{width:100%}
+ .dsPad .dsAction button{font-size:.82rem;padding-inline:9px}
+ .dsSetup{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.dsHead .seg button{flex:0 1 auto;min-width:max-content}
+#dsFine:not(:empty){margin-top:12px;line-height:1.65}
+@media(max-width:560px){.dsHead .seg button{min-width:0}}
 </style>
 </head>
 <body>
@@ -403,6 +502,7 @@ tr[data-vpoint]{cursor:pointer}
   </div>
 </aside>
 <main>
+  <div id="dsRestore" class="info row" hidden><span>Design applied. The previous assembly is available until the next edit.</span><button id="dsUndo" class="outline">Restore baseline</button></div>
   <div id="notice" role="status" hidden></div>
   <div id="analysis">
     <div class="card metrics" id="metrics"></div>
@@ -1748,6 +1848,406 @@ function table(study,kind='summary'){
 return {run,plan,mesh,detect,vtk,table};
 })();
 if(typeof module!=='undefined')module.exports=Euler;
+
+// Constrained section design. Each trial is built from the immutable starting geometry.
+// The same implementation runs in Node.js, the UI and the local calculation worker.
+'use strict';
+const Designer=(()=>{
+const F=typeof Aero==='undefined'?require('./solver.js'):Aero;
+const S=typeof Studies==='undefined'?require('./studies.js'):Studies;
+const E=typeof Euler==='undefined'?require('./euler.js'):Euler;
+const copy=a=>JSON.parse(JSON.stringify(a)),clamp=F.clamp;
+const shapeTypes=['U','L','B','T'],slotTypes=['gap','overlap'];
+const types={U:'Upper bump',L:'Lower bump',B:'Camber',T:'Thickness',angle:'Deflection',chord:'Chord',x:'LE x',y:'LE y',gap:'Gap',overlap:'Overlap'};
+const objectives={ld:'Maximise L/D',cd:'Minimise drag',cl:'Maximise lift',moment:'Minimise |Cm|',cpmin:'Reduce peak suction',target:'Match CL'};
+const isShape=v=>shapeTypes.includes(v.type),isSlot=v=>slotTypes.includes(v.type);
+const number=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;
+const mean=(rows,w)=>rows.reduce((s,v,i)=>s+v*w[i],0)/w.reduce((s,v)=>s+v,0);
+const validIndex=(i,a)=>Number.isInteger(i)&&i>=0&&i<a.length;
+const panelPoint=c=>({mode:'alpha',value:c.alpha,re:c.re,mach:c.mach,weight:1});
+const main=c=>c.elements.reduce((i,e,k)=>e.chord>c.elements[i].chord?k:i,0);
+function variable(c,k,type,x=.4,limit=null){
+  const span=limit??({angle:4,chord:2,x:1,y:1,gap:1,overlap:1}[type]??.65);
+  const v={type,k,min:-span,max:span};
+  if(isShape(v))v.x=x;
+  if(isSlot(v))v.j=F.adjacent(c,k);
+  return v;
+}
+function defaults(c,mode){
+  const k=main(c),inverse=mode==='inverse',m=c.elements.length>1;
+  const variables=inverse?[.08,.23,.45,.67,.86].map(x=>variable(c,k,'U',x,1)):
+    [.18,.42,.72].map(x=>variable(c,k,'B',x));
+  if(m&&!inverse){
+    const j=c.elements.reduce((i,e,k)=>e.x>c.elements[i].x?k:i,0);
+    for(const t of ['angle','gap','overlap'])variables.push(variable(c,j,t));
+  }
+  return {mode,flow:'panel',level:0,steps:2400,points:[panelPoint(c)],variables,targets:[],
+    budget:inverse?44:48,objective:c.viscous?'ld':'cl',targetCL:1,
+    limits:{thickness:85,area:90,gap:m?.5:0,cl:null,cd:null,cm:null,cpmin:null}};
+}
+function validatePoints(c,o){
+  F.check(c);
+  const euler=o.flow==='euler';
+  if(!['panel','euler'].includes(o.flow)||!Array.isArray(o.points)||!number(o.points.length,1,4))
+    throw Error('Choose a solver and one to four operating points.');
+  for(const p of o.points){
+    if(!p||!['alpha','cl'].includes(p.mode)||!number(p.weight,.001,1000)||!number(p.re,1e4,1e8))throw Error('Check the operating conditions and positive weights.');
+    if(euler){
+      if(p.mode!=='alpha')throw Error('Use fixed incidence for Euler design.');
+      E.plan(c,{alpha:p.value,mach:p.mach,level:o.level,steps:o.steps});
+    }else if(!number(p.mach,0,.6)||!(p.mode==='cl'?number(p.value,-6,6):number(p.value,-30,30)))
+      throw Error('Use Mach 0 to 0.6 and α within ±30° or CL within ±6 for the panel solver.');
+  }
+}
+function validateTargets(c,o){
+  if(!Array.isArray(o.targets)||!number(o.targets.length,1,12))throw Error('Add 1 to 12 pressure curves.');
+  const seen=new Set();
+  for(const t of o.targets){
+    if(!t||!validIndex(t.k,c.elements)||!validIndex(t.point,o.points)||!['U','L'].includes(t.side))throw Error('Check the target element, surface and operating point.');
+    const key=[t.point,t.k,t.side].join('/');
+    if(seen.has(key))throw Error('Each operating point, element and surface needs a unique curve.');
+    seen.add(key);
+    if(!Array.isArray(t.rows)||!number(t.rows.length,2,80)||!t.rows.every((a,i)=>Array.isArray(a)&&a.length===3&&number(a[0],.02,.98)&&number(a[1],-50,2)&&number(a[2],.001,1000)&&(!i||a[0]>t.rows[i-1][0])))
+      throw Error('Give each curve 2 to 80 increasing, distinct x/c values from 0.02 to 0.98, Cp from −50 to 2 and positive weights.');
+  }
+}
+function parseTargets(text){
+  const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).map(s=>s.split('#')[0].trim()).filter(Boolean);
+  if(/^["']?x(\s|\/|_|,|;)/i.test(lines[0]))lines.shift();
+  const rows=lines.map(s=>{
+    const cols=s.replace(/"/g,'').split(/\s*[,;]\s*|\s+/);
+    if(cols.length<2||cols.length>3||cols.some(x=>x===''))throw Error('Use two or three columns per row for x/c, Cp and optional weight.');
+    return [+cols[0],+cols[1],cols.length===3?+cols[2]:1];
+  }).sort((a,b)=>a[0]-b[0]);
+  validateTargets({elements:[{}]},{points:[{}],targets:[{point:0,k:0,side:'U',rows}]});
+  return rows;
+}
+function validate(c,o){
+  validatePoints(c,o);
+  if(!['inverse','optimise'].includes(o.mode)||typeof o.objective!=='string'||!Object.hasOwn(objectives,o.objective)||!number(o.targetCL,-6,6))throw Error('Choose a design method and objective.');
+  if(!Number.isInteger(o.budget)||!number(o.budget,4,250))throw Error('Use a budget from 4 to 250 trial geometries.');
+  if(!Array.isArray(o.variables)||!number(o.variables.length,1,18))throw Error('Choose 1 to 18 design variables.');
+  const counts=c.elements.map(e=>e.shape.length),keys=new Set(),anchors=new Map(),moves=new Set();
+  for(const v of o.variables){
+    if(!v||!validIndex(v.k,c.elements)||typeof v.type!=='string'||!Object.hasOwn(types,v.type))throw Error('Check the element and variable type.');
+    const max=isShape(v)?4:v.type==='angle'?45:60;
+    if(!number(v.min,-max,0)||!number(v.max,0,max)||v.max-v.min<.0001)throw Error('Bounds are changes from the baseline. Include zero and allow some movement within ±'+max+'.');
+    const id=[v.k,v.type,isShape(v)?v.x:''].join('/');
+    if(keys.has(id))throw Error('Remove duplicate variables or change a bump position.');
+    keys.add(id);
+    if(isShape(v)){
+      if(!number(v.x,.02,.98))throw Error('Bump centres must be between 0.02 and 0.98 local chord.');
+      counts[v.k]+=v.type==='T'?2:1;
+    }else if(isSlot(v)){
+      if(!validIndex(v.j,c.elements)||v.j===v.k||anchors.has(v.k)&&anchors.get(v.k)!==v.j)throw Error('Choose one distinct reference element per moving slot.');
+      anchors.set(v.k,v.j);
+    }else if(['x','y'].includes(v.type))moves.add(v.k);
+  }
+  if(counts.some(n=>n>24))throw Error('The trial would exceed 24 shape modes per element. Remove variables or clear existing modes.');
+  for(const k of anchors.keys()){
+    if(moves.has(k))throw Error('Use either gap and overlap or LE offsets on each element.');
+    const path=new Set();let j=k;
+    while(anchors.has(j)){
+      if(path.has(j))throw Error('Slot references form a loop. Use a fixed reference or a chain of elements.');
+      path.add(j);j=anchors.get(j);
+    }
+  }
+  const l=o.limits;
+  if(!l||!number(l.thickness,0,100)||!number(l.area,0,100)||!number(l.gap,0,50)||
+    !['cl','cd','cm','cpmin'].every(k=>l[k]===null||number(l[k],{cl:-6,cd:0,cm:0,cpmin:-100}[k],{cl:6,cd:4,cm:10,cpmin:0}[k])))
+    throw Error('Check thickness, area, clearance and aerodynamic limits.');
+  if(o.mode==='inverse')validateTargets(c,o);
+  if(o.mode==='optimise'&&o.points.every(p=>p.mode==='cl')&&['cl','target'].includes(o.objective))throw Error('Lift is fixed at every point. Select a different objective or release an incidence.');
+  if(o.flow==='panel'&&!c.viscous&&(o.mode==='optimise'&&['cd','ld'].includes(o.objective)||l.cd!==null))
+    throw Error('Enable boundary layers for drag and L/D in panel design, or choose a pressure-based objective.');
+  if(o.flow==='euler'&&o.mode==='optimise'&&o.objective==='ld')throw Error('Euler pressure drag alone cannot support L/D optimisation.');
+}
+// Measure thickness on common x stations. Cambered NACA surfaces need
+// independent x interpolation because their nodes are offset along the normal.
+function metrics(e){
+  const pts=F.local(e,240);
+  function ordinate(P,u){
+    for(let i=1;i<P.length;i++)if(P[i][0]>=u){
+      const [x,y]=P[i-1],b=P[i];
+      return y+(b[1]-y)*clamp((u-x)/(b[0]-x||1),0,1);
+    }
+    throw Error('Incomplete chordwise coverage on '+e.name+'.');
+  }
+  const top=pts.slice(0,121).reverse(),bottom=pts.slice(120);
+  const widths=Array.from({length:99},(_,i)=>ordinate(top,(i+1)/100)-ordinate(bottom,(i+1)/100));
+  if(widths.some(t=>!(t>0)))throw Error('Non-positive thickness on '+e.name+'.');
+  return {widths,area:F.area(pts)};
+}
+function build(c,o,b,basePairs){
+  if(!Array.isArray(b)||b.length!==o.variables.length)throw Error('Missing variable values.');
+  const z=copy(c),slots=new Map();
+  for(let i=0;i<b.length;i++){
+    const v=o.variables[i],t=v.type,e=z.elements[v.k],d=b[i];
+    if(!number(d,v.min-1e-10,v.max+1e-10))throw Error('Design value outside its bounds.');
+    if(isSlot(v)){
+      if(!slots.has(v.k)){
+        const p=(basePairs||F.inspect(F.geometry(c)).pairs).find(p=>p.i===Math.min(v.j,v.k)&&p.j===Math.max(v.j,v.k));
+        slots.set(v.k,{j:v.j,gap:p.gap,overlap:p.overlap});
+      }
+      slots.get(v.k)[t]+=d/100;
+    }else if(d!==0){
+      if(t==='T')e.shape.push({side:'U',a:d/200,x:v.x},{side:'L',a:-d/200,x:v.x});
+      else if(isShape(v))e.shape.push({side:t,a:d/100,x:v.x});
+      else e[t]+=t==='angle'?d:d/100;
+    }
+  }
+  if(b.some(d=>d!==0)){
+    while(slots.size){
+      const entry=[...slots].find(([k,v])=>!slots.has(v.j));
+      if(!entry)throw Error('Cyclic slot references.');
+      const [k,v]=entry;
+      F.rig(z,k,v.j,v.overlap,v.gap);
+      slots.delete(k);
+    }
+  }
+  F.check(z);return z;
+}
+function compact(r,point,euler){
+  if(euler){
+    if(!r?.converged)throw Error(r?.error||'Euler point did not converge.');
+    return {alpha:point.value,cl:r.cl,cd:r.cdp,ld:null,cm:r.cm,cpmin:Math.min(...r.surfaces.flatMap(s=>s.row.map(a=>a.cp))),flags:[],
+      shock:r.strongest?.u??null,shockElement:r.strongest?.k??null,shockSide:r.strongest?.side??null};
+  }
+  if(r.warnings.length||r.interaction?.converged===false||r.cpmin<=r.critical)throw Error(r.warnings.join(' ')||'Outside panel model limits.');
+  return {alpha:r.alpha,cl:r.cl,cd:r.cd,ld:r.ld,cm:r.cm,cpmin:r.cpmin,flags:r.cautions};
+}
+function pointRun(z,o,p,pre,report){
+  if(o.flow==='euler')return E.run(z,{mach:p.mach,alpha:p.value,level:o.level,steps:o.steps},report).cases[0];
+  const config={...z,mach:p.mach,re:p.re};
+  return p.mode==='cl'?F.target(config,p.value,pre):F.solve({...config,alpha:p.value},pre);
+}
+function sample(r,t,x,euler){
+  if(!euler)return S.valueAt(r,t.k,t.side,x);
+  const row=r.surfaces.find(s=>s.k===t.k&&s.side[0]===t.side).row;
+  let j=1;while(j<row.length-1&&row[j].u<x)j++;
+  const a=row[j-1],b=row[j];
+  return a.cp+(b.cp-a.cp)*clamp((x-a.u)/(b.u-a.u||1),0,1);
+}
+function read(c,o,progress=()=>{}){
+  validatePoints(c,o);validateTargets(c,o);
+  const targets=copy(o.targets),euler=o.flow==='euler',pre=euler?null:F.prepare(c);
+  for(const [i,p] of o.points.entries()){
+    if(!targets.some(t=>t.point===i))continue;
+    const r=pointRun(c,o,p,pre,(v,n,h)=>progress(i+v/n,o.points.length,h));
+    compact(r,p,euler);
+    for(const t of targets)if(t.point===i)for(const a of t.rows)a[1]=sample(r,t,a[0],euler);
+    progress(i+1,o.points.length);
+  }
+  return targets;
+}
+function run(c,o,progress=()=>{}){return search(c,o,progress,null)}
+function checkResolution(c,o,b,progress=()=>{}){
+  validate(c,o);
+  if(!Array.isArray(b)||b.length!==o.variables.length)throw Error('Select a trial before refining.');
+  const n=Math.min(260,2*Math.floor(480/c.elements.length),2*Math.ceil(.75*c.n));
+  const euler=o.flow==='euler';
+  if(euler?o.level>=3:n<=c.n)throw Error('The selected model is already at its maximum resolution.');
+  const fine={...o,level:euler?o.level+1:o.level};
+  const result=search(c,fine,progress,{b,n:euler?c.n:n});
+  return {n:euler?null:n,level:euler?fine.level:null,rows:result.rows};
+}
+function search(c,o,progress,check){
+  validate(c,o);
+  if(check)o={...o,budget:2};
+  const inverse=o.mode==='inverse',euler=o.flow==='euler',limits=o.limits;
+  const base=F.inspect(F.geometry(c));if(base.errors.length)throw Error(base.errors.join(' '));
+  const initial=c.elements.map(metrics),weights=o.points.map(p=>p.weight),rows=[],memo=new Map();
+  const offsets=o.variables.map(v=>v.max-v.min),n=offsets.length,zeros=offsets.map(()=>0);
+  const stationWeights=inverse?o.targets.flatMap(t=>t.rows.map(a=>a[2]*weights[t.point])):[];
+  const totalWeight=stationWeights.reduce((a,b)=>a+b,0);
+  const goal=inverse?o.targets.flatMap(t=>t.rows.map(a=>a[1])):[];
+  let best=-1,stop='Evaluation budget reached';
+  function evaluate(vector){
+    const b=vector.map((d,i)=>clamp(d,o.variables[i].min,o.variables[i].max));
+    const key=b.map(x=>x.toFixed(9)).join(',');
+    if(memo.has(key))return memo.get(key);
+    if(rows.length>=o.budget)return null;
+    const index=rows.length,a={index,b,cases:[],reasons:[],flags:[],violation:0,valid:false,feasible:false};
+    const violation=(amount,scale,label)=>{
+      if(amount>1e-9){a.violation+=amount/scale;a.reasons.push(label)}
+    };
+    try{
+      const z=build(c,o,b,base.pairs);
+      // Preserve the original slot placement during independent re-paneling.
+      if(check)z.n=check.n;
+      const newGeom=F.inspect(F.geometry(z));
+      if(newGeom.errors.length)throw Error(newGeom.errors.join(' '));
+      a.gap=newGeom.pairs.length?100*Math.min(...newGeom.pairs.map(p=>p.gap)):null;
+      if(a.gap!==null)violation(limits.gap-a.gap,1,'Clearance below minimum');
+      a.area=Infinity;a.thickness=Infinity;
+      for(const [k,e] of z.elements.entries()){
+        const m=metrics(e),ref=initial[k];
+        const thickness=100*Math.min(...m.widths.map((v,j)=>v/ref.widths[j])),area=100*m.area/ref.area;
+        a.thickness=Math.min(a.thickness,thickness);a.area=Math.min(a.area,area);
+        violation(limits.thickness-thickness,10,e.name+' thickness below minimum');
+        violation(limits.area-area,10,e.name+' area below minimum');
+      }
+      // Reuse the same influence matrix for all operating points on one candidate.
+      const prepared=euler?null:F.prepare(z),predicted=[];
+      for(const [i,p] of o.points.entries()){
+        const r=pointRun(z,o,p,prepared,(step,total,detail)=>{
+          if(detail?.meshing||detail?.step%100===0)progress(index+(i+step/total)/o.points.length,o.budget,{index,point:i,step:detail.step,best:rows[best]?.value});
+        });
+        const q=compact(r,p,euler),label='Point '+(i+1)+' · ';
+        if(![q.cl,q.cm,q.cpmin].every(Number.isFinite)||((limits.cd!=null||!inverse&&['cd','ld'].includes(o.objective))&&!Number.isFinite(q.cd)))
+          throw Error(label+'Incomplete flow result.');
+        if(limits.cl!=null)violation(limits.cl-q.cl,.1,label+'lift below minimum');
+        if(limits.cd!=null)violation(q.cd-limits.cd,.01,label+'drag above maximum');
+        if(limits.cm!=null)violation(Math.abs(q.cm)-limits.cm,.05,label+'moment outside limit');
+        if(limits.cpmin!=null)violation(limits.cpmin-q.cpmin,1,label+'suction exceeds limit');
+        if(inverse)o.targets.forEach((t,j)=>{
+          if(t.point===i)predicted[j]=t.rows.map(v=>sample(r,t,v[0],euler));
+        });
+        a.cases.push(q);a.flags.push(...q.flags.map(t=>label+t));
+      }
+      for(const k of ['cl','cd','ld','cm','cpmin']){
+        const values=a.cases.map(p=>p[k]);
+        a[k]=values.every(Number.isFinite)?mean(values,weights):null;
+      }
+      if(inverse){
+        a.samples=predicted;
+        a.residuals=predicted.flat().map((v,i)=>(v-goal[i])*Math.sqrt(stationWeights[i]/totalWeight));
+        a.value=Math.hypot(...a.residuals);a.cost=a.value;
+      }else{
+        const f=o.objective;
+        a.value=['moment','target'].includes(f)?mean(a.cases.map(p=>Math.abs(f==='target'?p.cl-o.targetCL:p.cm)),weights):a[f];
+        a.cost=['ld','cl','cpmin'].includes(f)?-a.value:a.value;
+      }
+      if(!Number.isFinite(a.cost)||!Number.isFinite(a.value))throw Error('Objective unavailable at this point.');
+      a.valid=true;a.feasible=!a.reasons.length;
+    }catch(err){
+      a.reasons.push(err.message);a.cases=[];a.value=null;
+    }
+    rows.push(a);memo.set(key,a);
+    if(a.feasible&&(best<0||a.cost<rows[best].cost-1e-12))best=index;
+    a.best=best;
+    progress(rows.length,o.budget,{index,done:true,best:rows[best]?.value});
+    return a;
+  }
+  function better(a,b){
+    if(!a?.valid)return false;
+    if(!b?.valid)return true;
+    if(a.feasible!==b.feasible)return a.feasible;
+    if(Math.abs(a.violation-b.violation)>1e-9)return a.violation<b.violation;
+    return a.cost<b.cost-1e-10;
+  }
+  const shift=(a,j,h)=>a.b.map((v,i)=>v+(i===j?h*offsets[i]:0));
+  let current=evaluate(zeros);
+  if(check){
+    const selected=evaluate(check.b);
+    return {rows:[current,selected]};
+  }
+  if(inverse){
+    if(!current.valid)throw Error('The baseline pressure solution failed. '+current.reasons.join(' '));
+    // Gauss-Newton on weighted Cp residuals in scaled coordinates. Difference
+    // probes count against the same evaluation budget as line-search trials.
+    const dot=(u,v)=>u.reduce((s,x,i)=>s+x*v[i],0);
+    for(let iter=0;iter<24&&rows.length<o.budget;iter++){
+      if(current.feasible&&current.value<1e-5){stop='Pressure tolerance reached';break}
+      const J=[];
+      let probe=current;
+      for(let j=0;j<n&&rows.length<o.budget;j++){
+        let col=null;
+        const size=euler?.06:.012;
+        for(const h of [size,-size]){
+          const v=evaluate(shift(current,j,h)),delta=v?(v.b[j]-current.b[j])/offsets[j]:0;
+          if(!v?.valid||Math.abs(delta)<1e-6)continue;
+          col=v.residuals.map((x,k)=>(x-current.residuals[k])/delta);
+          if(better(v,probe))probe=v;
+          break;
+        }
+        J.push(col||current.residuals.map(()=>0));
+      }
+      if(J.length<n||rows.length>=o.budget)break;
+      const A=J.map((v,i)=>J.map((w,j)=>dot(v,w)+(i===j?(euler?1e-4:1e-5):0)));
+      const step=F.factor(A)(J.map(v=>-dot(v,current.residuals)));
+      let next=probe;
+      for(const f of [1,.5,.25,.125,.0625,.03125]){
+        const a=evaluate(current.b.map((u,i)=>u+step[i]*f*offsets[i]));
+        if(better(a,next)){next=a;break}
+      }
+      if(next===current){stop='No improving bounded pressure step';break}
+      current=next;if(iter===23)stop='Iteration limit reached';
+    }
+  }else{
+    // Bounded pattern search. Poll a full coordinate set about the incumbent,
+    // then test the combined improving move and a step along the best direction.
+    let radius=.25,pass=0;
+    while(rows.length<o.budget&&radius>=1/256){
+      let next=current;
+      const combined=current.b.slice();
+      for(let j=0;j<n&&rows.length<o.budget;j++){
+        const k=(j+pass)%n;
+        let local=current;
+        for(const sign of [1,-1]){
+          const trial=evaluate(shift(current,k,sign*radius));
+          if(better(trial,local))local=trial;
+        }
+        combined[k]=local.b[k];
+        if(better(local,next))next=local;
+      }
+      if(next!==current){
+        const joint=evaluate(combined);
+        if(better(joint,next))next=joint;
+        const extended=evaluate(next.b.map((x,i)=>2*x-current.b[i]));
+        if(better(extended,next))next=extended;
+        current=next;
+      }else{
+        // Diagonal poll can find a feasible combination when a single edit cannot.
+        const d=current.b.map((x,i)=>x+radius*offsets[i]*Math.sin((pass+1)*(i+1)*2.4));
+        for(const v of [d,current.b.map((x,i)=>2*x-d[i])]){
+          const trial=evaluate(v);if(better(trial,next))next=trial;
+        }
+        if(next===current)radius*=.5;
+        current=next;
+      }
+      pass++;
+    }
+    if(radius<1/256)stop='Search step below 0.4% of variable range';
+  }
+  const eligible=rows.filter(a=>a.feasible);
+  const front=eligible.filter(a=>a.cd!=null&&!eligible.some(b=>b.cd!=null&&b.cd<=a.cd&&b.cl>=a.cl&&(b.cd<a.cd||b.cl>a.cl))).map(a=>a.index);
+  progress(o.budget,o.budget,{done:true,index:rows.length-1,best:rows[best]?.value});
+  return {c,o,rows,best,front,stop};
+}
+function candidate(study,i,point=0){
+  const {c,o,rows}=study,a=rows[i],p=o.points[point];
+  if(!a?.feasible||!p)throw Error('Select a feasible candidate and operating point.');
+  const z=build(c,o,a.b);
+  if(o.flow==='panel')Object.assign(z,{alpha:a.cases[point].alpha,mach:p.mach,re:p.re});
+  return z;
+}
+function label(v){
+  return 'E'+(v.k+1)+' '+types[v.type]+(isShape(v)?' @ '+v.x:isSlot(v)?' vs E'+(v.j+1):'')+' ('+(v.type==='angle'?'deg':isShape(v)?'% local c':'% ref c')+')';
+}
+function table(study){
+  const {rows,o,front}=study;
+  const data=[['trial','feasible','best_so_far','sampled_CL_CD_front','objective','value','min_gap_pct','retained_thickness_pct','retained_area_pct',
+    'point','weight','Mach','Re','alpha_deg','CL',o.flow==='euler'?'CD_pressure':'CD_est','LD','Cm','Cp_min','shock_x_local','shock_element','shock_side','reasons','cautions',...o.variables.map(label)]];
+  for(const a of rows)for(const [i,p] of o.points.entries()){
+    const q=a.cases[i];
+    data.push([a.index,a.feasible,a.best<0?null:a.best,front.includes(a.index),o.mode==='inverse'?'Cp RMS':o.objective,a.value,a.gap,a.thickness,a.area,
+      i+1,p.weight,p.mach,o.flow==='panel'?p.re:null,q?.alpha,q?.cl,q?.cd,q?.ld,q?.cm,q?.cpmin,q?.shock,q?.shockElement==null?null:q.shockElement+1,q?.shockSide,
+      a.reasons.join(' '),a.flags.join(' '),...a.b]);
+  }
+  return data;
+}
+function pressures(study,i){
+  const {o,rows,c}=study,table=[['point','element','side','x_local','target_Cp','weight','baseline_Cp','candidate_Cp','residual']];
+  o.targets.forEach((t,j)=>t.rows.forEach(([x,y,w],k)=>{
+    const value=rows[i].samples[j][k];
+    table.push([t.point+1,c.elements[t.k].name,t.side,x,y,w,rows[0].samples[j][k],value,value-y]);
+  }));
+  return table;
+}
+return {run,checkResolution,defaults,variable,validate,validatePoints,parseTargets,read,candidate,metrics,build,label,table,pressures,types,objectives,isShape,isSlot,panelPoint,main};
+})();
+if(typeof module!=='undefined')module.exports=Designer;
 </script>
 <script id="worker" type="text/plain">let cacheKey='',cache=null;
 onmessage=({data})=>{
@@ -1760,6 +2260,9 @@ onmessage=({data})=>{
       if(!cache||cacheKey!==k){cache=Aero.prepare(c);cacheKey=k}
       result=o.trim?Aero.target(c,o.goal,cache):Aero.solve(c,cache);
     }else if(task==='field')result=Aero.field(o.r,o.bounds,o.res);
+    else if(task==='designCheck')result=Designer.checkResolution(c,o.settings,o.b,progress);
+    else if(task==='designRun')result=Designer.run(c,o,progress);
+    else if(task==='readTargets')result=Designer.read(c,o,progress);
     else if(task==='euler')result=Euler.run(c,o,progress);
     else if(['viscousPolar','sweep','rigStudy','inverse'].includes(task))result=Studies[task](c,o,progress);
     else throw Error('Unknown task.');
@@ -1801,7 +2304,7 @@ const paths={
 function icon(name,s=18){return '<svg aria-hidden="true" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" stroke="currentColor" fill="'+(['play','pause'].includes(name)?'currentColor':'none')+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'}
 function icons(){all('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i,['down','right'].includes(i.dataset.i)?15:18))}
 icons();
-let c=F.preset(),preset='three',r=null,pin=null,polar=null,reference=null,study=null,inv=null,active=-1,trim=false,goal=1.5,tab='analysis',plot='cp',view='speed',design='rig',blVar='cf',dirty=true,task='',timing=0,selected=-1,importNotes=[];
+let c=F.preset(),preset='three',r=null,pin=null,polar=null,reference=null,study=null,active=-1,trim=false,goal=1.5,tab='analysis',plot='cp',view='speed',design='inverse',blVar='cf',dirty=true,task='',timing=0,selected=-1,importNotes=[];
 const source=['core','algorithms','worker'].map(id=>$(id).textContent).join('\n');
 const workerURL=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
 let worker=null,fieldWorker=null,req=0,ftoken=0,debounce,toastTimer,fieldTimer,updateTimer;
@@ -1811,17 +2314,19 @@ $('close').onclick=()=>$('dialog').close();
 function msg(text,kind='info',cancel=false){
   const e=$('notice');e.hidden=!text;e.className='row '+kind;
   e.innerHTML=text?'<span>'+esc(text)+'</span>'+(cancel?'<button id="cancel">Cancel</button>':''):'';
-  if(cancel)$('cancel').onclick=()=>{if(task==='euler'){abort();msg('Euler calculation cancelled.');return}abort();msg(dirty?'Inputs have changed. Run the analysis to refresh results.':'')};
+  if(cancel)$('cancel').onclick=()=>{if(dsJob(task)){abort();msg('Design calculation cancelled.');return}if(task==='euler'){abort();msg('Euler calculation cancelled.');return}abort();msg(dirty?'Inputs have changed. Run the analysis to refresh results.':'')};
 }
 function abort(){
   clearTimeout(debounce);req++;if(worker&&task){worker.terminate();worker=null}
+  if(dsJob(task))dsBusy(false);
   if(task==='euler')txBusy(false);
   task='';$('run').disabled=false;
 }
 function compute(type,o,done,config=c){
-  abort();task=type;const id=++req,start=performance.now(),title=({euler:'Solving Euler flow',solve:'Solving flow',sweep:'Computing polar',viscousPolar:'Computing viscous polars',rigStudy:'Evaluating rigging',inverse:'Matching pressure',compare:'Solving comparison'})[type];
+  abort();task=type;const id=++req,start=performance.now(),title=({designCheck:'Checking resolution',designRun:'Searching designs',readTargets:'Reading pressures',euler:'Solving Euler flow',solve:'Solving flow',sweep:'Computing polar',viscousPolar:'Computing viscous polars',rigStudy:'Evaluating rigging',inverse:'Matching pressure',compare:'Solving comparison'})[type];
   const fail=e=>{abort();$('fieldStatus').hidden=true;msg(e,'bad');if(type==='solve'){dirty=true;r=null;renderAnalysis();draw()}};
   $('run').disabled=true;
+  if(dsJob(type))dsBusy(true);
   if(type==='euler')txBusy(true);
   if(type!=='solve')msg(title+'…','info',true);
   try{
@@ -1829,8 +2334,9 @@ function compute(type,o,done,config=c){
     worker.onerror=e=>fail(e.message||'Local worker failed. Open the downloaded HTML directly in a current browser.');
     worker.onmessage=ev=>{
       const d=ev.data;if(d.id!==id||req!==id)return;
-      if(d.progress!=null){if(type==='euler'){txProgress(d);return}msg(title+' · '+Math.round(d.progress*100)+'%','info',true);return}
+      if(d.progress!=null){if(dsJob(type)){dsProgress(d);return}if(type==='euler'){txProgress(d);return}msg(title+' · '+Math.round(d.progress*100)+'%','info',true);return}
       if(d.error)return fail(d.error);
+      if(dsJob(type))dsBusy(false);
       if(type==='euler')txBusy(false);
       task='';$('run').disabled=false;msg('');done(d.result,performance.now()-start);
     };
@@ -1846,14 +2352,15 @@ function solve(){
     timing=ms;c.alpha=d.alpha;r=d;dirty=false;$('fieldStatus').hidden=true;
     if(trim)conditions();
     renderAnalysis();
-    if(tab==='analysis'){draw();requestField()}else if(tab==='design'&&design==='inv'&&!inv)inverseView();
+    if(tab==='analysis'){draw();requestField()}else if(tab==='design'&&design==='inverse')dsAutofill();
   });
 }
 function changed(geom=false,fit=false){
-  abort();dirty=true;invalidateField();r=null;polar=null;study=null;inv=null;selected=-1;
+  abort();dirty=true;invalidateField();r=null;polar=null;study=null;dsReset(!fit);selected=-1;
   if(geom){preset='custom';$('config').value=preset}
   if(fit)camera=null;
   resetViscous();txReset(fit&&!geom);
+  if(tab==='design'&&design!=='rig'){msg('');designView();return}
   if(tab==='transonic'){msg('');txView();return}
   if(tab==='viscous')viscousView(false);
   else if(tab!=='analysis')activate('analysis');
@@ -1864,7 +2371,7 @@ function changed(geom=false,fit=false){
 function apply(z,keepPolar=false,keepViscous=false){
   txReset(true);if(!keepViscous)resetViscous();
   abort();invalidateField();c=copy(z);trim=false;active=-1;preset='custom';dirty=true;r=null;camera=null;
-  if(!keepPolar){polar=null;polarIdx=-1}study=null;inv=null;
+  if(!keepPolar){polar=null;polarIdx=-1}study=null;dsReset();
   controls();activate('analysis');if(task!=='solve')solve();
 }
 function opt(values,sel){return values.map(t=>'<option value="'+esc(t[0])+'" '+(String(t[0])===String(sel)?'selected':'')+'>'+esc(t[1])+'</option>').join('')}
@@ -2236,7 +2743,7 @@ function lineChart(id,series,opt={}){
   const tip=el.nextElementSibling,points=series.flatMap(s=>s.data.filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)));
   const dataX=points.map(p=>p.x),dataY=points.map(p=>p.y);
   const x0=Math.min(...dataX),x1=Math.max(...dataX),y0=Math.min(...dataY),y1=Math.max(...dataY);
-  let hover=null,coords=[];
+  let hover=null,coords=[],editor=null,limits=null;
   function paint(){
     const d=dims(el);if(!d)return;
     const {g,w,h}=d;g.clearRect(0,0,w,h);
@@ -2250,6 +2757,7 @@ function lineChart(id,series,opt={}){
       return {mi:mi*step,ma:ma*step,list,dec:Math.max(0,-Math.floor(Math.log10(step)+1e-8))};
     }
     const tx=ticks(opt.xmin??x0,opt.xmax??x1,Math.max(3,w/92)),ty=ticks(opt.ymin??y0,opt.ymax??y1,Math.max(3,h/45));
+    limits={top,bottom,min:ty.mi,max:ty.ma};
     const X=x=>left+(x-tx.mi)/(tx.ma-tx.mi)*(right-left);
     const Y=y=>opt.flip?top+(y-ty.mi)/(ty.ma-ty.mi)*(bottom-top):bottom-(y-ty.mi)/(ty.ma-ty.mi)*(bottom-top);
     coords=[];
@@ -2273,7 +2781,7 @@ function lineChart(id,series,opt={}){
       for(const p of s.data){
         if(!Number.isFinite(p.y)||!Number.isFinite(p.x)){first=true;continue}
         const x=X(p.x),y=Y(p.y);
-        if(first){g.moveTo(x,y);first=false}else g.lineTo(x,y);
+        if(first||s.scatter){g.moveTo(x,y);first=false}else g.lineTo(x,y);
         coords.push({x,y,p,s});
       }
       g.stroke();g.setLineDash([]);
@@ -2294,7 +2802,22 @@ function lineChart(id,series,opt={}){
     for(let k of coords){const v=(k.x-x)**2+(k.y-y)**2;if(v<ds){ds=v;q=k}}
     return q;
   };
+  if(opt.onDrag){
+    el.style.touchAction='none';el.style.cursor='ns-resize';
+    el.onpointerdown=e=>{
+      const b=el.getBoundingClientRect();
+      const q=coords.filter(a=>a.s.editable).map(a=>({...a,dist:Math.hypot(a.x+b.left-e.clientX,a.y+b.top-e.clientY)})).sort((a,b)=>a.dist-b.dist)[0];
+      if(!q||q.dist>20)return;
+      editor={p:q.p,limits};el.setPointerCapture(e.pointerId);tip.hidden=true;hover=null;
+    };
+    el.onpointercancel=el.onpointerup=()=>{if(editor){editor=null;paint()}};
+  }
   el.onpointermove=e=>{
+    if(editor){
+      const {p,limits:{min,max,top,bottom}}=editor;
+      const v=(e.clientY-el.getBoundingClientRect().top-top)/(bottom-top);
+      p.y=opt.onDrag(p.idx,min+(max-min)*(opt.flip?v:1-v));paint();return;
+    }
     const q=nearest(e);if(!q)return;
     hover=q;paint();tip.hidden=false;
     tip.innerHTML='<strong>'+esc(q.s.label)+'</strong><br>'+esc(opt.x||'x / c')+' '+fmt(q.p.x,opt.xdigits||4)+' &nbsp; '+esc(opt.y||'Cₚ')+' '+fmt(q.p.y,opt.digits||4)+(q.p.note?'<br>'+esc(q.p.note):'');
@@ -2469,12 +2992,6 @@ function paintPolar(){
   lineChart('polarChart',arr,{x:drag?'CD (est.)':variables[key],y:drag?'CL':traces[polarY].split(' · ').at(-1),onClick:polarSelect,digits:6});
 }
 const objectives={cl:'Highest CL',ld:'Highest L/D',cd:'Lowest estimated CD',moment:'Smallest |Cm|',cpmin:'Least suction peak'};
-function designView(){
-  if(c.elements.length===1)design='inv';
-  $('design').innerHTML='<div class="row viewhead"><h1>Design</h1><div class="seg"><button id="desRig" class="'+(design==='rig'?'active':'')+'" '+(c.elements.length<2?'disabled':'')+'>Rigging study</button><button id="desInv" class="'+(design==='inv'?'active':'')+'">Pressure matching</button></div></div><div id="desBody" style="display:contents"></div>';
-  $('desRig').onclick=()=>{design='rig';designView()};$('desInv').onclick=()=>{design='inv';designView()};
-  if(design==='rig')rigView();else inverseView();
-}
 function rigView(){
   const o=study?.o,k=o?.k??(active>=0?active:c.elements.length-1),a=c.elements[k].angle,d=S.getPair(c,k);
   const g0=raw(Math.max(.1,d.gap*100-1.5),2);
@@ -2515,34 +3032,6 @@ function showCandidate(i){
     '<div class="row"><p class="smallprint muted">'+(study.best<0?'No eligible sample for this objective.':'Attached-flow ranking on this grid only.')+'</p>'+(study.best>=0&&study.best!==i?'<button class="text" id="best">Select best sample</button>':'')+'</div>';
   if($('best'))$('best').onclick=()=>showCandidate(study.best);
   $('accept').onclick=()=>{let z=copy(study.c);z.elements[o.k]=p.element;pin=r;apply(z)};
-}
-function inverseView(){
-  const o=inv?.o,k=o?.k??(active>=0?active:Math.max(0,c.elements.findIndex(e=>e.name==='Main')));
-  $('desBody').innerHTML='<div class="card pad"><h2>Pressure matching</h2><p class="prose">Set target pressure coefficients for a surface at the current angle of attack. The solver fits five bounded Hicks-Henne shape modes while keeping all elements in the flow solution.</p>'+
-    '<div class="forms">'+select('invK','Element',elementOptions(),k)+select('invSide','Surface',[['U','Upper'],['L','Lower']],o?.side??'U')+num('invLimit','Mode limit (% local c)',o?o.limit*100:1,.05,3)+'</div>'+
-    '<div class="row"><label for="targets">Local x/c and target Cp, one pair per line</label><button id="currentTargets" class="text">Read current Cp</button></div><textarea rows="7" id="targets" spellcheck="false"></textarea>'+
-    '<div class="row"><p class="smallprint muted">Use 2 to 60 stations between 0.02 and 0.98. Edit the second column to set a target.</p><button class="primary" id="match">'+icon('play',16)+'Fit shape</button></div></div><div id="invResult" class="card pad"></div>';
-  function load(){
-    if(!r){$('targets').value='';$('invResult').textContent='Run the current geometry in Analysis first.';return}
-    $('targets').value=[.08,.15,.25,.4,.55,.7,.85,.93].map(x=>x.toFixed(3)+'   '+S.valueAt(r,+$('invK').value,$('invSide').value,x).toFixed(5)).join('\n');
-  }
-  $('currentTargets').onclick=load;$('invK').onchange=load;$('invSide').onchange=load;
-  if(o)$('targets').value=o.targets.map(t=>t.join('   ')).join('\n');else load();
-  $('match').onclick=()=>guard(()=>{
-    const targets=$('targets').value.trim().split(/\n+/).map(l=>l.trim().split(/[\s,;]+/).map(Number)).sort((a,b)=>a[0]-b[0]);
-    const params={targets,k:+$('invK').value,side:$('invSide').value,limit:numVal('invLimit')/100};
-    compute('inverse',params,d=>{inv=d;if(tab==='design'&&design==='inv')inverseView()});
-  });
-  if(inv){
-    const b=inv.best;
-    $('invResult').innerHTML='<div class="row"><h2>RMS pressure error &nbsp; '+fmt(inv.zero.rms,6)+' to '+fmt(b.rms,6)+'</h2><button id="acceptShape" class="primary" '+(inv.zero.rms-b.rms<1e-7?'disabled':'')+'>Apply shape</button></div>'+
-      '<div class="legend">'+swatch('Initial','#96a7be')+swatch('Target','#dc7327')+swatch('Fit','#1a64ed')+'</div>'+chartArea('matchChart')+
-      '<p class="prose">Fitted CL '+fmt(b.r.cl,4)+' · Cm '+fmt(b.r.cm,4)+' · '+(inv.history.length-1)+' iterations. Applying the shape pins the original analysis.</p>'+(b.r.flags.length?'<p class="warn">'+esc(b.r.flags.join(' '))+'</p>':'')+
-      (inv.zero.rms-b.rms<1e-7?'<p class="info">No measurable improvement. Change the target pressures or limits.</p>':'');
-    const set=(ys,col,label,dash)=>({col,label,dots:true,dash,data:ys.map((y,i)=>({x:o.targets[i][0],y}))});
-    lineChart('matchChart',[set(inv.zero.samples,'#96a7be','Initial'),set(b.samples,'#1a64ed','Fit'),set(o.targets.map(t=>t[1]),'#dc7327','Target',true)],{x:'Local x/c',flip:true});
-    $('acceptShape').onclick=()=>{pin=r;apply(b.z)};
-  }else if(r)$('invResult').innerHTML='<h2>Starting pressures</h2><p class="prose">The initial table comes from the selected surface. For a first trial, change Cp at x/c = 0.40 by −0.05 and choose Fit shape. The fit stays separate until you apply it.</p>';
 }
 
 // Local-only data exchange. No remote code, uploads, or persistence services.
@@ -2637,12 +3126,20 @@ function loadProject(t){
   importNotes=Array.isArray(p.importNotes)?p.importNotes.slice(0,6).map(String):[];pin=null;reference=null;
   if(p.viscousPolar)S.viscousPlan(p.config,p.viscousPolar);
   if(p.transonic)txValidate(p.transonic,p.config);
+  if(p.designStudy)Designer.validate(p.config,p.designStudy);
   apply(p.config);
-  if(p.viscousPolar){visSaved=p.viscousPolar;activate('viscous');toast('Viscous polar inputs restored. Run the sweep to regenerate results.')}
+  if(p.viscousPolar){
+    visSaved=p.viscousPolar;
+    if(!p.activeStudy||p.activeStudy==='viscous'){activate('viscous');toast('Viscous polar inputs restored. Run the sweep to regenerate results.')}
+  }
   if(p.trim&&Number.isFinite(p.goal)&&Math.abs(p.goal)<=6){trim=true;goal=p.goal;conditions();solve()}
   if(p.transonic){
     txSaved=p.transonic;
     if(p.activeStudy==='transonic'){activate('transonic');toast('Transonic inputs restored. Run the solver to regenerate results.')}
+  }
+  if(p.designStudy){
+    dsDraft[p.designStudy.mode]=p.designStudy;
+    if(p.activeStudy==='design'){design=p.designStudy.mode;activate('design');toast('Design inputs restored. Run the study to regenerate the results.')}
   }
 }
 function saveProject(){
@@ -2652,7 +3149,8 @@ function saveProject(){
   if(viscousPolar)S.viscousPlan(c,viscousPolar);
   const transonic=tab==='transonic'?txInputs():txSaved;
   if(transonic)txValidate(transonic,c);
-  saveFile('MultiElementAirfoil_project.json',JSON.stringify({format:'MultiElementAirfoil/1',config:c,trim,goal,importNotes,viscousPolar,transonic,activeStudy:tab},null,2),'application/json');
+  const designStudy=tab==='design'&&design!=='rig'?dsInputs():null;
+  saveFile('MultiElementAirfoil_project.json',JSON.stringify({format:'MultiElementAirfoil/1',config:c,trim,goal,importNotes,viscousPolar,transonic,designStudy,activeStudy:tab},null,2),'application/json');
 }
 function exportProfile(){
   modal('Export a profile',select('datElt','Element',elementOptions(),active>=0?active:0)+'<p>Exports the panelled section with unit local chord, before translation and rotation. The full assembly is available in blade format.</p><button class="primary" id="getDAT">Save DAT</button>');
@@ -2663,15 +3161,16 @@ function menu(btn,options){
   if(!m.hidden&&m.dataset.which===btn.id){m.hidden=true;return}
   m.dataset.which=btn.id;
   m.innerHTML=options.map(([i,t,fn,off],k)=>'<button data-option="'+k+'" '+(off?'disabled':'')+'>'+icon(i,16)+esc(t)+'</button>').join('');
-  m.style.top=(rect.bottom+7)+'px';m.style.right=Math.max(8,window.innerWidth-rect.right)+'px';m.hidden=false;
+  m.hidden=false;m.style.top=Math.max(5,Math.min(rect.bottom+7,window.innerHeight-m.offsetHeight-8))+'px';
+  m.style.right=Math.max(8,Math.min(window.innerWidth-m.offsetWidth-8,window.innerWidth-rect.right))+'px';
   all('[data-option]').forEach(b=>b.onclick=()=>{m.hidden=true;guard(options[+b.dataset.option][2])});
 }
-document.addEventListener('click',e=>{if(!e.target.closest('#menu,#export,#project'))$('menu').hidden=true});
+document.addEventListener('click',e=>{if(!e.target.closest('#menu,#export,#project,#dsSave'))$('menu').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('menu').hidden=true});
 $('chartExport').onclick=surfaceCSV;
 $('import').onclick=()=>importDialog();
 $('project').onclick=()=>menu($('project'),[['folder','Open project',()=>chooseFile('.json',loadProject)],['save','Save project JSON',saveProject],['upload','Import coordinates',()=>importDialog()],['help','Methods and help',()=>help()]]);
-$('export').onclick=()=>menu($('export'),tab==='transonic'?txExports():[
+$('export').onclick=()=>menu($('export'),tab==='transonic'?txExports():tab==='design'&&design!=='rig'?dsExports():[
   ['table','Surface and BL · CSV',surfaceCSV,!r],['layers','Element loads · CSV',loadsCSV,!r],['flow','Visible field · CSV',fieldCSV,!mesh||!r],
   ['chart','Polar · CSV',polarCSV,!polar],['chart','Viscous polars · CSV',viscousCSV,!visStudy],['design','Rigging study · CSV',studyCSV,!study],['photo','Flow view · PNG',picture,!r||tab!=='analysis'||(!mesh&&view!=='geom')],
   ['download','Element profile · DAT',exportProfile],['download','Assembly · blade',()=>saveFile('blade.MultiElementAirfoil',F.blade(c))]]);
@@ -2681,6 +3180,8 @@ function help(){
     '<h3>Set up a case</h3><p>Choose a preset or import coordinates. Click a section name to change its NACA code, chord, leading edge, deflection, trips or shape. You can drag any element. Drag the background to pan, use the wheel to zoom and select the ruler to measure slots. Use the fit button to recentre.</p>'+
     '<p>All coordinates and loads use a fixed reference chord of 1. The example sections are illustrative. Deflection is positive trailing-edge down. Set the moment centre in Solver settings. Re is in millions. A trip at 1 permits natural transition.</p>'+
     '<h3>Compare and design</h3><p>Pin a case for a pressure overlay. In Element loads, select the main element alone and use Solve and pin to quantify the combined change due to the slat and flap. In Polars, select a sweep and click a point to open it in Analysis. Choose Design to vary gap and deflection together or edit target pressures on a surface. Use Project to save and restore inputs. Export results separately as CSV, DAT, blade or PNG.</p>'+
+    '<h3>Inverse design</h3><p>In Design, adjust the target Cp stations by dragging orange points or editing their values. Use separate curves for each surface, element and flow point. Choose shape variables and bounds, then fit the geometry. The solver minimises weighted RMS pressure error.</p>'+
+    '<h3>Geometry optimisation</h3><p>Choose the objective, operating points, variable bounds and constraints. The direct search compares complete assemblies. Bounds are changes from the starting shape. Panel estimates can use fixed lift or incidence. Euler design uses fixed incidence and inviscid pressure drag. Inspect the geometry overlay, trial log and loads for each point before applying a result. Export the trial history or candidate geometry. Project saves the current study inputs.</p>'+
     '<h3>Viscous polars</h3><p>Enter angles and up to five Reynolds numbers in millions. Compare free transition with trips on each surface. The simplified e<sup>N</sup> model accumulates an amplification envelope until Ncrit. A lower threshold tends to move transition upstream. Michel uses a local Reynolds-number criterion. A trip or laminar separation can trigger earlier transition. Click a curve or row to inspect the corresponding element stations, then open the point in Analysis.</p>'+
     '<p>Iterative mode feeds the change in boundary-layer mass deficit back through a source sheet. One-way mode keeps pressure fixed. Unconverged points have no drag or L/D estimate. Inspect flags before interpreting a curve. The surface table can still show the last iterate for diagnosis.</p>'+
     '<h3>Transonic flow and shock prediction</h3><p>Choose your assembly or the NACA 0012 benchmark. The Euler solver uses independent Mach, incidence and mesh settings. Select a Mach sweep to compare points on one mesh. The white sonic line bounds locally supersonic regions. Shock markers indicate sharp surface compressions near Mach 1 crossings. Review pressure jumps, convergence and grid sensitivity. Wheel to zoom, drag to pan, and use Export for the full field or surface data.</p>'+
@@ -3185,15 +3686,481 @@ function txExports(){
   ];
 }
 
+// Design studies are separate from the Analysis case until a candidate is applied.
+const D=Designer,dsModes={inverse:'Inverse design',optimise:'Geometry optimisation',rig:'Rigging study'};
+let dsDraft={},dsStudies={},dsBackup=null,dsCurve=0,dsTrial=0,dsPoint=0,dsPlot='history',dsImported='',dsInvalid=false;
+const dsJob=t=>t==='designRun'||t==='readTargets'||t==='designCheck';
+const dsOpt=()=>dsDraft[design],dsStudy=()=>dsStudies[design];
+const dsName=k=>esc(c.elements[k].name);
+const dsRound=x=>+x.toFixed(6);
+const dsText=rows=>rows.map(a=>a.map(dsRound).join('   ')).join('\n');
+const dsSide=s=>s==='U'?'Upper':'Lower';
+const dsColours=['#175bdd','#008883','#c46217','#914abb'];
+const dsPoints=o=>o.points.map((p,i)=>[i,'P'+(i+1)+' · '+(p.mode==='alpha'?'α '+fmt(p.value,2)+'°':'CL '+fmt(p.value))+' · M '+fmt(p.mach)]);
+function dsNewCurve(k,side,point){
+  return {k,side,point,rows:[.05,.1,.18,.26,.35,.45,.55,.65,.78,.89,.95].map(x=>[x,0,1])};
+}
+function dsReset(keepInputs=false){
+  dsBackup=null;$('dsRestore').hidden=true;
+  if(!keepInputs){dsDraft={};dsCurve=0;dsImported=''}
+  else if(dsDraft.inverse)dsImported='Targets retained. Use Read current Cp to reset the active curve.';
+  dsStudies={};dsTrial=0;dsPoint=0;dsInvalid=false;
+}
+function dsClear(){
+  if(dsJob(task)){abort();msg('Design inputs changed. Calculation cancelled.')}
+  else if(!task)msg('');
+  if(dsStudy()){delete dsStudies[design];if($('dsResult'))$('dsResult').innerHTML=''}
+}
+function dsBusy(busy){
+  if(!$('dsRun'))return;
+  $('dsRun').disabled=busy;
+  if($('dsCheck'))$('dsCheck').disabled=busy;
+  $('dsRun').innerHTML=busy?'Computing…':icon('play',16)+(design==='inverse'?'Fit geometry':'Optimise geometry');
+  $('dsBar').hidden=!busy;
+  if(busy)$('dsBar').value=0;
+}
+function dsProgress(d){
+  const h=d.detail;
+  if(!$('dsBar'))return;
+  $('dsBar').value=d.progress;
+  const name=task==='designCheck'?'Resolution check '+((h?.index??0)+1)+' / 2':task==='designRun'?'Trial '+((h?.index??0)+1)+' of '+d.total:'Reading target pressures';
+  const status=name+(h?.step!=null?' · Euler point '+(h.point+1)+' · Step '+h.step:'')+
+    (Number.isFinite(h?.best)?' · Best '+fmt(h.best,6):'');
+  if($('cancel'))$('notice').firstElementChild.textContent=status;
+  else msg(status,'info',true);
+}
+function dsInputs(){
+  if(dsInvalid)throw Error('Correct the pressure station table before proceeding.');
+  const o=dsOpt();D.validate(c,o);return copy(o);
+}
+function dsField(id,ref,key,kind='number',rerender=false,fn=null){
+  const input=$(id);
+  input[kind==='number'||kind==='optional'?'oninput':'onchange']=()=>{
+    dsClear();
+    const v=kind==='text'?input.value:kind==='int'?+input.value:kind==='optional'&&input.value===''?null:input.valueAsNumber;
+    ref[key]=v;
+    if(fn)fn(v);
+    if(rerender)dsRender();
+  };
+}
+function dsNumber(id,label,x,min,max,step='any'){
+  return num(id,label,Number.isFinite(x)?x:'',min,max,step);
+}
+function dsAutofill(){
+  if(design!=='inverse'||!dsDraft.inverse||dsDraft.inverse.targets.length||!r||dirty)return;
+  const o=dsOpt(),k=D.main(c),t=dsNewCurve(k,'U',0);
+  for(const a of t.rows)a[1]=S.valueAt(r,k,t.side,a[0]);
+  o.targets=[t];dsExample(t);dsRender();
+}
+function dsExample(t){
+  for(const a of t.rows)a[1]=dsRound(a[1]-.08*Math.exp(-((a[0]-.4)**2)/.043));
+  dsImported='Example target · Extra suction centred at x/c 0.40';
+}
+function designView(){
+  if(c.elements.length===1&&design==='rig')design='inverse';
+  document.body.classList.toggle('dsActive',design!=='rig');
+  $('design').innerHTML='<div class="row viewhead dsHead"><h1>Design</h1><div class="seg">'+
+    Object.entries(dsModes).map(([id,name])=>'<button data-design="'+id+'" class="'+(id===design?'active':'')+'" '+(id==='rig'&&c.elements.length<2?'disabled':'')+'>'+name+'</button>').join('')+
+    '</div></div><div id="desBody" style="display:contents"></div>';
+  all('[data-design]').forEach(b=>b.onclick=()=>guard(()=>{
+    if(design===b.dataset.design)return;
+    if(dsJob(task)||task==='rigStudy'){abort();msg('')}
+    if(dsInvalid)throw Error('Correct the target stations or read the current Cp before switching studies.');
+    design=b.dataset.design;designView();
+  }));
+  if(design==='rig'){rigView();return}
+  if(!dsOpt())dsDraft[design]=D.defaults(c,design);
+  dsTrial=dsStudy()?Math.max(0,dsStudy().best):0;dsPoint=0;
+  if(design==='inverse'&&!dsOpt().targets.length){
+    dsCurve=0;
+    if(r&&!dirty){dsAutofill();return}
+    if(!task){
+      const t=dsNewCurve(D.main(c),'U',0);
+      dsOpt().targets=[t];dsRender();dsRead(true);return;
+    }
+  }
+  dsRender();
+}
+function dsRender(){
+  const o=dsOpt(),inv=design==='inverse',eu=o.flow==='euler',s=dsStudy();
+  const goals=Object.entries(D.objectives).filter(([k])=>!(eu&&k==='ld')).map(([k,v])=>[k,k==='cd'&&eu?'Minimise pressure drag':v]);
+  const wasOpen=$('dsLimits')?.open;
+  $('desBody').innerHTML='<div class="card dsPad"><div class="dsSetup">'+
+    select('dsFlow','Flow model',[['panel',c.viscous?'Viscous panels':'Inviscid panels'],['euler','Transonic Euler']],o.flow)+
+    (!inv?select('dsObjective','Objective',goals,o.objective)+(o.objective==='target'?dsNumber('dsTargetCL','Target CL',o.targetCL,-6,6):''):'')+
+    (eu?select('dsMesh','Mesh',txLevels.map((t,i)=>[i,t]),o.level)+dsNumber('dsSteps','Step limit',o.steps,100,8000,1):'')+
+    dsNumber('dsBudget','Trial budget',o.budget,4,250,1)+'<button class="primary" id="dsRun"></button></div>'+
+    '<progress max="1" value="0" id="dsBar" hidden></progress><div id="dsConditions"></div>'+
+    '<div class="row dsRow"><button id="dsAddPoint" class="text" '+(o.points.length>=4?'disabled':'')+'>'+icon('plus',15)+'Operating point</button>'+
+    '<span class="muted smallprint">'+(eu?'Each trial runs a full Euler solve per point. Pressure drag excludes friction.':
+      c.n+' panels per element · '+(c.viscous?(c.coupled?'Iterative displacement':'One-way boundary layers'):'Inviscid')+' · '+(inv?'Weighted Cp RMS':'Weighted mean objective'))+'</span></div></div>'+
+    '<div id="dsResult"></div>'+(inv?'<div class="card dsPad" id="dsTarget"></div>':'')+
+    '<div class="card dsPad" id="dsVars"></div><details class="card dsPad" id="dsLimits" '+(wasOpen?'open':'')+'><summary>Geometry and aerodynamic constraints</summary><div id="dsBounds"></div></details>'+
+    '<p class="smallprint muted">This local search compares sampled geometries. Inspect solver warnings and repeat promising designs at finer resolution. The model does not establish maximum lift or stall.</p>';
+  dsField('dsFlow',o,'flow','text',true,v=>{
+    if(v==='euler'){
+      if(o.objective==='ld')o.objective='cd';
+      o.points.forEach(p=>{p.value=p.mode==='alpha'?F.clamp(p.value,-15,15):0;p.mode='alpha';if(p.mach<.35)p.mach=c.elements.length>1?.64:.78});
+      o.budget=Math.min(o.budget,12);
+    }else o.points.forEach(p=>{if(p.mach>.6)p.mach=c.mach});
+    if(inv)dsImported='Targets retained. Check Cp against the new flow conditions.';
+  });
+  if(!inv)dsField('dsObjective',o,'objective','text',true);
+  if($('dsTargetCL'))dsField('dsTargetCL',o,'targetCL');
+  if(eu){dsField('dsMesh',o,'level','int');dsField('dsSteps',o,'steps')}
+  dsField('dsBudget',o,'budget');
+  $('dsConditions').innerHTML=o.points.map((p,i)=>'<div class="dsCondition"><b>P'+(i+1)+'</b>'+
+    (eu?'':select('dsMode'+i,'Control',[['alpha','Fixed α'],['cl','Target CL']],p.mode))+
+    dsNumber('dsValue'+i,p.mode==='alpha'?'Angle α (°)':'Target CL',p.value,p.mode==='cl'?-6:eu?-15:-30,p.mode==='cl'?6:eu?15:30)+
+    dsNumber('dsMach'+i,'Mach',p.mach,eu?.35:0,eu?.95:.6)+
+    (eu?'':dsNumber('dsRe'+i,'Re (millions)',p.re/1e6,.01,100))+
+    dsNumber('dsWeight'+i,'Weight',p.weight,.001,1000)+
+    '<button class="plain" id="dsDelPoint'+i+'" title="Remove point '+(i+1)+'" '+(o.points.length===1?'disabled':'')+'>'+icon('x',16)+'</button></div>').join('');
+  o.points.forEach((p,i)=>{
+    if(!eu){
+      dsField('dsMode'+i,p,'mode','text',true,v=>{p.value=v==='cl'?(r?+r.cl.toFixed(3):1):c.alpha});
+      $('dsRe'+i).oninput=()=>{dsClear();p.re=$('dsRe'+i).valueAsNumber*1e6};
+    }
+    for(const [name,key] of [['Value','value'],['Mach','mach'],['Weight','weight']])dsField('ds'+name+i,p,key,'number',false,()=>{
+      if($('dsOp')&&inv&&o.targets[dsCurve])$('dsOp').innerHTML=opt(dsPoints(o),o.targets[dsCurve].point);
+    });
+    $('dsDelPoint'+i).onclick=()=>guard(()=>{
+      if(o.targets.some(t=>t.point===i))throw Error('Reassign or remove curves using this operating point first.');
+      dsClear();o.points.splice(i,1);o.targets.forEach(t=>{if(t.point>i)t.point--});dsRender();
+    });
+  });
+  $('dsAddPoint').onclick=()=>{
+    dsClear();const p=copy(o.points.at(-1));p.value=dsRound(p.value+(p.mode==='alpha'?1:.1));o.points.push(p);dsRender();
+  };
+  $('dsRun').onclick=()=>guard(()=>{
+    const params=dsInputs();
+    dsClear();dsPoint=0;dsPlot=inv?'pressure':'history';
+    document.querySelector('main').scrollTop=0;
+    compute('designRun',params,(result,ms)=>{
+      result.ms=ms;dsStudies[design]=result;dsTrial=Math.max(0,result.best);dsResult();
+      $('dsResult').scrollIntoView({block:'start',behavior:'smooth'});
+    });
+  });
+  dsBusy(dsJob(task));
+  if(inv)dsTargets();
+  dsVariables();dsLimits();
+  if(s)dsResult();
+}
+function dsLimits(){
+  const l=dsOpt().limits;
+  const fields=[['thickness','Thickness retained (%)',0,100],['area','Section area retained (%)',0,100],
+    ...(c.elements.length>1?[['gap','Min. gap (% ref c)',0,50]]:[]),['cl','Min. CL',-6,6],
+    ['cd',dsOpt().flow==='euler'?'Max. CD,p':'Max. CD',0,4],['cm','Max. |Cm|',0,10],['cpmin','Min. allowable Cp',-100,0]];
+  $('dsBounds').innerHTML='<div class="forms">'+fields.map(([k,t,a,b])=>dsNumber('dsLimit'+k,t,l[k],a,b)).join('')+'</div>'+
+    '<p class="smallprint muted">Retain a fraction of each starting section’s local thickness at 1% to 99% chord and its normalised area. Gaps use the common reference chord. Aerodynamic limits apply at every point. Leave them blank to omit.</p>';
+  for(const [k] of fields)dsField('dsLimit'+k,l,k,['cl','cd','cm','cpmin'].includes(k)?'optional':'number');
+}
+function dsRead(example=false){
+  guard(()=>{
+    const o=dsOpt(),t=o.targets[dsCurve];
+    D.validatePoints(c,o);
+    dsClear();
+    const accept=data=>{
+      t.rows=data[0].rows;dsInvalid=false;
+      dsImported='Baseline Cp loaded for this curve';
+      if(example)dsExample(t);
+      dsTargets();
+    };
+    // Use an already solved matching panel case when it is available.
+    const p=o.points[t.point];
+    if(r&&!dirty&&o.flow==='panel'&&p.mode==='alpha'&&p.value===r.alpha&&p.mach===r.mach&&p.re===r.re&&!r.warnings.length){
+      accept([{rows:t.rows.map(([x,,w])=>[x,S.valueAt(r,t.k,t.side,x),w])}]);return;
+    }
+    compute('readTargets',{...o,targets:[t]},accept);
+  });
+}
+function dsTargets(){
+  const o=dsOpt(),curves=o.targets;
+  if(!curves.length){$('dsTarget').innerHTML='<p>Waiting for the baseline pressure distribution.</p>';return}
+  dsCurve=Math.min(dsCurve,curves.length-1);
+  const t=curves[dsCurve];
+  const options=curves.map((a,i)=>[i,'P'+(a.point+1)+' · '+c.elements[a.k].name+' '+dsSide(a.side).toLowerCase()]);
+  $('dsTarget').innerHTML='<div class="row dsRow"><h2>'+icon('chart')+'Pressure targets</h2><div class="row dsRow">'+
+    '<select aria-label="Active curve" id="dsCurve">'+opt(options,dsCurve)+'</select><button id="dsAddCurve" class="outline" '+(curves.length>=Math.min(o.points.length*c.elements.length*2,12)?'disabled':'')+'>'+icon('plus',15)+'Add curve</button>'+
+    '<button class="plain" id="dsDropCurve" title="Delete selected curve" '+(curves.length<=1?'disabled':'')+'>'+icon('x',16)+'</button></div></div>'+
+    '<div class="dsTargetGrid"><div><div class="dsTools">'+select('dsEntity','Element',elementOptions(),t.k)+select('dsSide','Surface',[['U','Upper'],['L','Lower']],t.side)+
+    select('dsOp','Operating point',dsPoints(o),t.point)+'</div>'+
+    '<div class="legend">'+swatch('Target Cp','#dd741c')+'<span>Drag a marker vertically to edit</span></div>'+chartArea('dsEditor')+
+    '</div><div class="dsStations"><div class="row"><label for="dsText">x/c &nbsp; · &nbsp; Cp &nbsp; · &nbsp; Weight</label><button class="text" id="dsImport">'+icon('upload',15)+'CSV</button></div>'+
+    '<textarea id="dsText" spellcheck="false" aria-label="Target stations" rows="9"></textarea>'+
+    '<p class="muted smallprint">2 to 80 rows · x/c from 0.02 to 0.98 · Weight defaults to 1</p></div></div>'+
+    '<div class="row dsRow"><div class="row dsRow"><button id="dsRead" class="outline">Read current Cp</button><button class="text" id="dsExample">Example target</button></div><span id="dsNote" class="smallprint muted"></span></div>';
+  const text=$('dsText'),note=$('dsNote');
+  text.value=dsText(t.rows);note.textContent=dsImported;
+  dsInvalid=false;
+  function plot(){
+    const series={label:'Target Cp',col:'#dd741c',dots:true,editable:true,data:t.rows.map(([x,y,w],idx)=>({x,y,idx,note:'Weight '+fmt(w,2)}))};
+    lineChart('dsEditor',[series],{x:'Local x / c',y:'Target Cp',xmin:0,xmax:1,flip:true,onDrag:(i,y)=>{
+      dsClear();t.rows[i][1]=dsRound(F.clamp(y,-50,2));text.value=dsText(t.rows);dsInvalid=false;
+      note.textContent=dsImported='x/c '+fmt(t.rows[i][0])+' · Cp '+fmt(t.rows[i][1],5);
+      return t.rows[i][1];
+    }});
+  }
+  plot();
+  text.oninput=()=>{
+    dsClear();
+    try{
+      t.rows=D.parseTargets(text.value);dsInvalid=false;note.textContent=dsImported='Custom target · '+t.rows.length+' stations';plot();
+    }catch(e){dsInvalid=true;note.textContent=e.message}
+    text.setAttribute('aria-invalid',String(dsInvalid));
+  };
+  $('dsImport').onclick=()=>chooseFile('.csv,.txt,.dat',s=>{text.value=s;text.oninput()});
+  $('dsRead').onclick=()=>dsRead();
+  $('dsExample').onclick=()=>dsRead(true);
+  $('dsCurve').onchange=()=>{
+    if(task==='readTargets'){abort();msg('')}
+    dsCurve=+$('dsCurve').value;dsImported='';dsTargets();
+    if(dsStudy()&&dsPlot==='pressure')dsResult();
+  };
+  function addModes(a){
+    if(o.variables.some(v=>v.k===a.k&&D.isShape(v)&&(v.type===a.side||['T','B'].includes(v.type))))return;
+    if(o.variables.length+5<=18)for(const x of [.08,.23,.45,.67,.86])o.variables.push(D.variable(c,a.k,a.side,x,1));
+  }
+  function update(k,side,point){
+    if(curves.some(a=>a!==t&&a.k===k&&a.side===side&&a.point===point)){
+      dsTargets();msg('This curve already exists. Select it in the curve list.','bad');return;
+    }
+    dsClear();
+    if(curves.length===1&&o.variables.every(v=>v.type===t.side&&v.k===t.k))o.variables.forEach(v=>{v.type=side;v.k=k});
+    Object.assign(t,{k,side,point});addModes(t);dsImported='';dsTargets();dsVariables();dsRead();
+  }
+  $('dsEntity').onchange=()=>update(+$('dsEntity').value,t.side,t.point);
+  $('dsSide').onchange=()=>update(t.k,$('dsSide').value,t.point);
+  $('dsOp').onchange=()=>update(t.k,t.side,+$('dsOp').value);
+  $('dsDropCurve').onclick=()=>{
+    dsClear();curves.splice(dsCurve,1);dsCurve=0;dsImported='';dsTargets();
+  };
+  $('dsAddCurve').onclick=()=>{
+    for(const point of new Set([t.point,...o.points.keys()]))for(const k of new Set([t.k,...c.elements.keys()]))for(const side of ['U','L']){
+      if(curves.some(a=>a.point===point&&a.k===k&&a.side===side))continue;
+      dsClear();const a=dsNewCurve(k,side,point);
+      dsCurve=curves.push(a)-1;addModes(a);dsImported='';dsTargets();dsVariables();dsRead();return;
+    }
+  };
+}
+function dsVariables(){
+  const o=dsOpt(),vars=o.variables;
+  const types=Object.entries(D.types).filter(([v])=>c.elements.length>1||!['gap','overlap'].includes(v));
+  const choices=elementOptions();
+  const marker=(v,i)=>D.isShape(v)?dsNumber('dsX'+i,'Peak x/c',v.x,.02,.98):
+    D.isSlot(v)?select('dsAnchor'+i,'Reference',choices.filter(([j])=>j!==v.k),v.j):
+    '<span class="dsUnit">'+(v.type==='angle'?'°':'% ref c')+'</span>';
+  const varRows=vars.map((v,i)=>{
+    const m=D.isShape(v)?4:v.type==='angle'?45:60;
+    return '<div class="dsVar">'+select('dsK'+i,'Element',choices,v.k)+select('dsType'+i,'Variable',types,v.type)+marker(v,i)+
+      dsNumber('dsMin'+i,'Min Δ',v.min,-m,0)+dsNumber('dsMax'+i,'Max Δ',v.max,0,m)+
+      '<button class="plain" id="dsRemove'+i+'" title="Remove variable '+(i+1)+'">'+icon('x',15)+'</button></div>';
+  }).join('');
+  $('dsVars').innerHTML='<div class="row dsRow"><h2>'+icon('sliders')+'Design variables · '+vars.length+'</h2>'+
+    '<div class="row dsRow"><button class="text" id="dsDefault">Reset variables</button><button id="dsAddVar" class="outline" '+(vars.length>=18?'disabled':'')+'>'+icon('plus',16)+'Add variable</button></div></div>'+
+    '<p class="muted smallprint">Bounds are changes from the original geometry. Bumps, camber and full thickness use % of local chord. Positions, chord and slot changes use % of reference chord. Positive deflection rotates the trailing edge down.</p>'+
+    (design==='optimise'?'<div id="dsPreview"></div>':'')+'<div class="dsVarList">'+varRows+'</div>';
+  if($('dsPreview'))$('dsPreview').innerHTML=dsGeometry(c,null);
+  for(const [i,v] of vars.entries()){
+    dsField('dsK'+i,v,'k','int',true,k=>{if(D.isSlot(v))v.j=F.adjacent(c,k)});
+    $('dsType'+i).onchange=()=>{
+      dsClear();vars[i]=D.variable(c,v.k,$('dsType'+i).value,v.x??.4);dsVariables();
+    };
+    if(D.isShape(v))dsField('dsX'+i,v,'x');
+    if(D.isSlot(v))dsField('dsAnchor'+i,v,'j','int');
+    dsField('dsMin'+i,v,'min');dsField('dsMax'+i,v,'max');
+    $('dsRemove'+i).onclick=()=>{dsClear();vars.splice(i,1);dsVariables()};
+  }
+  $('dsAddVar').onclick=()=>{
+    dsClear();
+    const k=design==='inverse'?(o.targets[dsCurve]?.k??D.main(c)):D.main(c);
+    const x=[.4,.6,.25,.75,.5,.15,.85,.32,.68].find(x=>!vars.some(v=>v.type==='B'&&v.k===k&&v.x===x));
+    vars.push(D.variable(c,k,x?'B':'T',x??.33));dsVariables();
+  };
+  $('dsDefault').onclick=()=>{
+    dsClear();o.variables=D.defaults(c,design).variables;
+    if(design==='inverse'&&o.targets.length){
+      const t=o.targets[dsCurve];for(const v of o.variables){v.k=t.k;v.type=t.side}
+    }
+    dsVariables();
+  };
+}
+// Equal scales for original and candidate, including deflection and translation.
+function dsGeometry(base,z){
+  const orig=F.geometry(base),other=z?F.geometry(z):[],allPts=[...orig,...other].flatMap(a=>a.G);
+  const x=allPts.map(p=>p[0]),y=allPts.map(p=>p[1]);
+  const cx=(Math.min(...x)+Math.max(...x))*.5,cy=(Math.min(...y)+Math.max(...y))*.5;
+  const span=Math.max(Math.max(...x)-Math.min(...x),(Math.max(...y)-Math.min(...y))*4.4);
+  const path=g=>g.G.map(([x,y],j)=>(j?'L':'M')+(480+(x-cx)*866/span).toFixed(2)+','+(127-(y-cy)*866/span).toFixed(2)).join('')+'Z';
+  const style='stroke-width="1.7" vector-effect="non-scaling-stroke"';
+  return '<svg class="dsGeom" viewBox="0 0 960 250" role="img" aria-label="'+(z?'Initial and proposed contours at equal scale':'Current airfoil assembly')+'">'+
+    Array.from({length:19},(_,i)=>'<path d="M'+(i+1)*48+' 0v250" stroke="#e4ecf6"/>').join('')+
+    Array.from({length:5},(_,i)=>'<path d="M0 '+(127+48*(i-2))+'h960" stroke="#e4ecf6"/>').join('')+
+    (z?other:orig).map((g,k)=>'<path d="'+path(g)+'" stroke="'+color(k,base)+'" '+style+' fill="'+color(k,base)+'" fill-opacity=".12"/>').join('')+
+    (z?orig.map(g=>'<path d="'+path(g)+'" stroke="#485e7e" '+style+' stroke-dasharray="6,4" fill="none"/>').join(''):'')+
+    '</svg><div class="legend">'+(z?swatch('Original','#485e7e',true):'')+base.elements.map((e,k)=>swatch(e.name,color(k,base))).join('')+'</div>';
+}
+function dsResult(){
+  const s=dsStudy();if(!s||!$('dsResult'))return;
+  const {o,rows,best,front}=s,inv=o.mode==='inverse',eu=o.flow==='euler',a=rows[dsTrial],base=rows[0],eligible=rows.filter(t=>t.feasible);
+  const title=inv?'Weighted Cp RMS':o.objective==='cd'&&eu?'Minimise pressure drag':D.objectives[o.objective];
+  const z=a.feasible?D.candidate(s,dsTrial,dsPoint):null;
+  const digits=inv||o.objective==='cd'?6:4;
+  const metric=(label,k,d)=>'<div><span>'+label+'</span><strong>'+fmt(a[k],d)+'</strong><small>Start '+fmt(base[k],d)+'</small></div>';
+  const canRefine=eu?o.level<3:s.c.n<Math.min(260,2*Math.floor(480/s.c.elements.length));
+  const cnt=eligible.length,warning=!cnt?'No feasible design found. Check the trial log, constraints and solver settings.':
+    best===0?'The starting design is the best feasible trial. No improvement was found within these bounds.':'';
+  const links=[...(inv?[['pressure','Pressure fit']]:[]),['history','Search history'],...(front.length?[['trade','Lift vs drag']]:[]),
+    ['points','Operating points'],['changes','Variables'],['log','Trial log']];
+  if(!links.some(v=>v[0]===dsPlot))dsPlot='history';
+  $('dsResult').innerHTML='<div class="card dsPad"><div class="row dsRow"><h2>'+esc(title)+'</h2>'+
+    '<span class="muted smallprint">'+cnt+' / '+rows.length+' feasible · '+fmt(s.ms/1000,1)+' s · '+esc(s.stop)+'</span></div>'+
+    (warning?'<p class="warn">'+warning+'</p>':'')+
+    '<div class="dsMetrics">'+metric(inv?'Cp RMS':'Objective','value',digits)+metric('Lift CL','cl',4)+metric(eu?'Pressure CD,p':'Est. CD','cd',6)+
+    metric('Moment Cm','cm',4)+(eu?metric('Min. Cp','cpmin',3):metric('L/D','ld',2))+'</div>'+
+    (o.points.length>1?'<p class="smallprint muted">Coefficients are weighted means. The constraints are checked separately at each operating point.</p>':'')+
+    (z?dsGeometry(s.c,z):'')+
+    '<div class="row dsRow dsAction"><div class="row dsRow"><select aria-label="Trial" id="dsTrial">'+opt(rows.map(t=>[t.index,'#'+t.index+(t.index===best?' · Best':'')+(!t.index?' · Start':'')+' · '+(t.feasible?fmt(t.value,digits):'Excluded')]),dsTrial)+'</select>'+
+    (dsTrial!==best&&cnt?'<button class="text" id="dsBest">Show best</button>':'')+
+    (o.points.length>1?'<select aria-label="Point to apply" id="dsPoint">'+opt(dsPoints(o),dsPoint)+'</select>':'')+'</div>'+
+    '<div class="row dsRow">'+(canRefine&&dsTrial&&a.feasible?'<button class="outline" id="dsCheck">'+icon('nodes',16)+'Check resolution</button>':'')+'<button class="outline" id="dsSave">'+icon('download',16)+'Export</button><button class="primary" id="dsApply" '+(!a.feasible||!dsTrial?'disabled':'')+'>'+(eu?'Apply in Transonic':'Apply in Analysis')+'</button></div></div>'+
+    (a.valid?'<p class="smallprint muted">Minimum thickness retained '+fmt(a.thickness,1)+'% · Minimum section area retained '+fmt(a.area,1)+'%'+(a.gap==null?'':' · Minimum gap '+fmt(a.gap,3)+'% c')+'</p>':'')+
+    (a.reasons.length?'<p class="bad">'+esc(a.reasons.join(' '))+'</p>':'')+
+    (a.flags.length?'<p class="warn">'+esc(a.flags.join(' '))+'</p>':'')+
+    '<div id="dsFine"></div>'+
+    '<div class="tabs dsTabs">'+links.map(([k,t])=>'<button data-dsplot="'+k+'" class="'+(dsPlot===k?'active':'')+'">'+t+'</button>').join('')+'</div>'+
+    '<div id="dsPlot"></div></div>';
+  function choose(i){dsTrial=i;dsResult()}
+  if($('dsCheck')){
+    const trial=dsTrial;
+    $('dsCheck').disabled=dsJob(task);
+    $('dsCheck').onclick=()=>{
+      document.querySelector('main').scrollTop=0;
+      compute('designCheck',{settings:s.o,b:a.b},result=>{
+        (s.refined??={})[trial]=result;
+        if(dsStudy()===s&&dsTrial===trial){dsRefined(result,s,trial);$('dsFine').scrollIntoView({block:'nearest'})}
+      },s.c);
+    };
+    if(s.refined?.[dsTrial])dsRefined(s.refined[dsTrial],s,dsTrial);
+  }
+  $('dsSave').onclick=()=>menu($('dsSave'),dsExports());
+  $('dsTrial').onchange=()=>choose(+$('dsTrial').value);
+  if($('dsBest'))$('dsBest').onclick=()=>choose(best);
+  if($('dsPoint'))$('dsPoint').onchange=()=>{dsPoint=+$('dsPoint').value;dsResult()};
+  $('dsApply').onclick=()=>guard(()=>dsAccept(s,z));
+  all('[data-dsplot]').forEach(b=>b.onclick=()=>{dsPlot=b.dataset.dsplot;dsResult()});
+  const el=$('dsPlot');
+  if(dsPlot==='pressure'){
+    const t=o.targets[dsCurve];
+    if(!a.samples){el.innerHTML='<p class="muted">No pressure solution for this trial.</p>';return}
+    const set=(label,col,values,dash=false)=>({label,col,dash,dots:true,data:t.rows.map(([x,y,w],i)=>({x,y:values[i],note:'Weight '+w}))});
+    const series=[set('Start','#899bb7',base.samples[dsCurve],true),set('Target','#dd741c',t.rows.map(v=>v[1]),true),
+      set('Trial '+dsTrial,'#185be1',a.samples[dsCurve])];
+    el.innerHTML='<div class="row dsRow"><div class="legend">'+series.map(p=>swatch(p.label,p.col,p.dash)).join('')+'</div>'+
+      '<select aria-label="Pressure comparison" id="dsPlotCurve">'+opt(o.targets.map((v,i)=>[i,'P'+(v.point+1)+' · '+s.c.elements[v.k].name+' '+dsSide(v.side)]),dsCurve)+'</select></div>'+chartArea('dsChart');
+    lineChart('dsChart',series,{x:'Local x / c',y:'Cp',flip:true});
+    $('dsPlotCurve').onchange=()=>{dsCurve=+$('dsPlotCurve').value;dsImported='';dsTargets();dsResult()};
+  }else if(dsPlot==='history'||dsPlot==='trade'){
+    const trade=dsPlot==='trade';
+    const sample=t=>({x:trade?t.cd:t.index,y:trade?t.cl:t.value,idx:t.index,mark:t===a?'#df6b22':null,selected:t===a,note:'Trial '+t.index+' · '+fmt(t.value,digits)});
+    const series=[{label:'Feasible trials',col:'#728ab3',scatter:true,dots:true,data:eligible.map(sample)},
+      {label:trade?'Sampled frontier':'Best so far',col:'#008578',dots:trade,data:trade?front.map(i=>sample(rows[i])).sort((a,b)=>a.x-b.x):
+        rows.map(t=>({x:t.index,y:rows[t.best]?.value,idx:t.best>=0?t.best:null}))}];
+    el.innerHTML='<div class="legend">'+series.map(p=>swatch(p.label,p.col)).join('')+swatch('Selected','#df6b22')+'</div>'+chartArea('dsChart')+
+      '<p class="muted smallprint">Click a point to inspect the trial. '+(trade?'The frontier shows non-dominated lift and drag pairs among the sampled feasible designs.':'Only feasible designs are ranked.')+'</p>';
+    lineChart('dsChart',series,{x:trade?(eu?'Pressure CD,p':'Est. CD'):'Trial',y:trade?'CL':inv?'Cp RMS':'Objective',digits,xdigits:trade?6:0,wideY:true,onClick:choose});
+  }else if(dsPlot==='log'){
+    el.innerHTML='<div class="dsLog">'+table(['Trial','State','Objective','CL',eu?'CD,p':'CD','Cm','Details'],
+      rows.map(t=>tr(['<button class="text" data-dsrow="'+t.index+'">#'+t.index+'</button>',t.feasible?'Feasible':'Excluded',fmt(t.value,digits),
+        fmt(t.cl,4),fmt(t.cd,6),fmt(t.cm,4),esc(t.reasons.concat(t.flags).join(' '))],t===a?'class="chosen"':'')).join(''))+'</div>';
+    all('[data-dsrow]').forEach(b=>b.onclick=()=>choose(+b.dataset.dsrow));
+  }else if(dsPlot==='points'){
+    el.innerHTML=table(['Point','Mach','α (°)','Start CL','Trial CL',eu?'Start CD,p':'Start CD',eu?'Trial CD,p':'Trial CD','Cm','Min Cp',eu?'Shock x/c':'L/D'],
+      o.points.map((p,i)=>{
+        const b=base.cases[i],q=a.cases[i];return tr(['P'+(i+1),fmt(p.mach),fmt(q?.alpha),fmt(b?.cl,4),fmt(q?.cl,4),fmt(b?.cd,6),fmt(q?.cd,6),fmt(q?.cm,4),fmt(q?.cpmin),
+          eu?(q?.shock!=null?dsName(q.shockElement)+' '+esc(q.shockSide)+' '+fmt(q.shock):'–'):fmt(q?.ld,2)]);
+      }).join(''));
+  }else{
+    el.innerHTML=table(['Element','Variable','Lower Δ','Trial Δ','Upper Δ'],o.variables.map((v,i)=>
+      tr([dsName(v.k),esc(D.label(v)),fmt(v.min,4),fmt(a.b[i],5),fmt(v.max,4)])).join(''));
+  }
+}
+function dsRefined(result,s,i){
+  const [start,test]=result.rows;
+  const name=result.n?result.n+' panels per element':txLevels[result.level]+' Euler mesh';
+  const original=s.rows[0],selected=s.rows[i];
+  const ok=start.feasible&&test.feasible;
+  const direction=ok?(test.cost<start.cost-1e-10?'The selected design still improves on the baseline.':
+    test.cost>start.cost+1e-10?'The selected design performs worse at this resolution.':'The refined values are effectively tied.'):
+    'At least one refined point is excluded. '+start.reasons.concat(test.reasons).join(' ');
+  const title=ok&&test.cost<start.cost-1e-10?'ok':'warn';
+  $('dsFine').innerHTML='<div class="'+title+'"><b>'+esc(name)+'</b> · '+esc(direction)+
+    '<br>Objective at initial resolution &nbsp; '+fmt(original.value,6)+' → '+fmt(selected.value,6)+
+    '<br>Objective at finer resolution &nbsp; '+fmt(start.value,6)+' → '+fmt(test.value,6)+
+    (test.flags.length?'<br>'+esc(test.flags.join(' ')):'')+'</div>';
+}
+function dsEulerSettings(s){
+  const o=s.o,p=o.points[dsPoint];
+  return {...txDefaults(),mach:p.mach,alpha:p.value,steps:o.steps,level:o.level};
+}
+function dsAccept(s,z){
+  const backup={config:copy(c),mode:design,study:s,trim,goal,pin,r,curve:dsCurve,trial:dsTrial,point:dsPoint,plot:dsPlot};
+  const eu=s.o.flow==='euler',params=eu?dsEulerSettings(s):null;
+  pin=!eu&&r&&!dirty&&r.mach===z.mach&&r.re===z.re&&Math.abs(r.alpha-z.alpha)<1e-6?r:null;
+  apply(z);
+  if(eu){txSaved=params;activate('transonic');toast('Geometry applied. Run Euler to inspect the field.')}
+  dsBackup=backup;$('dsRestore').hidden=false;
+}
+$('dsUndo').onclick=()=>{
+  const b=dsBackup;if(!b)return;
+  pin=b.pin;apply(b.config);goal=b.goal;trim=b.trim;conditions();
+  if(trim)solve();
+  design=b.mode;dsDraft[design]=copy(b.study.o);dsStudies[design]=b.study;dsCurve=b.curve;
+  activate('design');dsTrial=b.trial;dsPoint=b.point;dsPlot=b.plot;dsResult();
+};
+function dsExports(){
+  const s=dsStudy(),a=s?.rows[dsTrial],blocked=!a?.feasible;
+  const title='MultiElementAirfoil_'+design,config=()=>D.candidate(s,dsTrial,dsPoint);
+  return [
+    ['table','All trials · CSV',()=>csv(title+'_trials',D.table(s)),!s],
+    ...(design==='inverse'?[
+      ['chart','Pressure comparison · CSV',()=>csv(title+'_pressure',D.pressures(s,dsTrial)),!a?.samples],
+      ['table','Active target · CSV',()=>csv(title+'_target',[['x_local','Cp','weight'],...dsInputs().targets[dsCurve].rows]),!dsOpt().targets.length]
+    ]:[]),
+    ...(s?.refined?.[dsTrial]?[['table','Resolution check · CSV',()=>{
+      const d=s.refined[dsTrial];
+      csv(title+'_check', [['trial','panels_per_element','Euler_mesh','feasible','objective','CL','CD','Cm','messages'],...
+        d.rows.map((q,i)=>[i?dsTrial:0,d.n,d.level==null?'':txLevels[d.level],q.feasible,q.value,q.cl,q.cd,q.cm,q.reasons.concat(q.flags).join(' ')])]);
+    }]]:[]),
+    ['save','Design inputs · JSON',saveProject],
+    ['save','Selected geometry · JSON',()=>{
+      const eu=s.o.flow==='euler';
+      saveFile(title+'_candidate.json',JSON.stringify({format:'MultiElementAirfoil/1',config:config(),trim:false,goal:1,
+        activeStudy:eu?'transonic':'analysis',transonic:eu?dsEulerSettings(s):null},null,2),'application/json');
+    },blocked],
+    ['layers','Selected assembly · blade',()=>saveFile('blade.'+title,F.blade(config())),blocked],
+    ['download','Selected profile · DAT',()=>{
+      const z=config();
+      modal('Export candidate profile',select('dsProfile','Element',elementOptions(),D.main(c))+'<p>Unit local chord, before translation and deflection.</p><button class="primary" id="dsDAT">Save DAT</button>');
+      $('dsDAT').onclick=()=>{
+        const k=+$('dsProfile').value;
+        saveFile(title+'_E'+(k+1)+'.dat',title+' E'+(k+1)+'\n'+F.coords(F.local(z.elements[k],240))+'\n');$('dialog').close();
+      };
+    },blocked]
+  ];
+}
+
 function activate(next){
-  const leftEuler=tab==='transonic'&&next!=='transonic';
+  const resume=(tab==='transonic'||tab==='design')&&next==='analysis';
+  if(tab==='design'&&next!=='design'&&dsJob(task)){abort();msg('Design calculation cancelled.')}
+  document.body.classList.toggle('dsActive',next==='design'&&design!=='rig');
   if(tab==='transonic'&&next!=='transonic'&&task==='euler'){abort();msg('Euler calculation cancelled.')}
   document.body.classList.toggle('txActive',next==='transonic');
   $('txInfo').hidden=next!=='transonic';
   tab=next;all('[data-tab]').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
   for(let id of ['analysis','polars','viscous','transonic','design'])$(id).hidden=id!==tab;
   document.querySelector('main').scrollTop=0;
-  if(tab==='analysis'){renderAnalysis();draw();if(r&&!mesh)requestField();else if(leftEuler&&dirty&&!task&&$('live').checked)solve()}
+  if(tab==='analysis'){renderAnalysis();draw();if(r&&!mesh)requestField();else if(resume&&dirty&&!task&&$('live').checked)solve()}
   if(tab==='polars')polarView();
   if(tab==='viscous')viscousView();
   if(tab==='transonic'){
@@ -3202,7 +4169,11 @@ function activate(next){
     if(!task)msg('');
     txView();
   }
-  if(tab==='design')designView();
+  if(tab==='design'){
+    clearTimeout(debounce);
+    if(!task)msg('');
+    designView();
+  }
 }
 all('[data-tab]').forEach(t=>t.onclick=()=>activate(t.dataset.tab));
 controls();scale();renderAnalysis();draw();solve();requestAnimationFrame(animate);

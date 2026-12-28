@@ -86,4 +86,26 @@ PASS | Euler CSV columns and populated rows |
 PASS | Unstructured VTK topology and nodal data | 
 PASS | Mesh, operating bounds and sweep-size guards | 
 PASS | Bundled Euler worker agrees with direct module at step limit | 
-88 tests, 0 failures. These are numerical checks, not wind-tunnel validation.
+PASS | Two-point upper and lower pressure recovery | 0.0150815 -> 0.0000002
+PASS | Synthetic shape coefficients recovered | 0.2500002, -0.1699930, 0.0999991
+PASS | Pressure export contains weighted station targets and residuals | 
+PASS | Target import sorts stations and rejects duplicates and missing values | 
+PASS | Three-element lift search with shape and slot constraints | 1.6952462 -> 2.0442533
+PASS | Design progress, budget and immutable baselines | 
+PASS | Search respects all variable bounds and only ranks feasible points | 
+PASS | Reopening a selected geometry reproduces its loads | 
+PASS | Refinement preserves the exact selected assembly and checks both cases | 
+PASS | Maximum resolution prevents a redundant refinement | 
+PASS | Sampled lift and drag frontier is non-dominated | 
+PASS | Infeasible study leaves no winner or applicable geometry | 
+PASS | Constrained multi-point drag objective at fixed lift | 0.0061481
+PASS | Selected point, solved incidence and trial export agree | 
+PASS | Symmetric thickness delta changes full local thickness | 
+PASS | Section area and station thickness guards reject thinning | 
+PASS | Reject cyclic and conflicting controls, fixed lift objectives, excess budgets and duplicate curves | 
+PASS | Simultaneous gap, overlap and deflection adjustments | 
+PASS | Standalone design worker agrees with direct search | 
+PASS | Worker samples the requested pressure stations | 
+PASS | Standalone refinement worker returns both designs | 
+PASS | Non-converged Euler trials cannot enter rankings | 
+110 tests, 0 failures. These are numerical checks, not wind-tunnel validation.

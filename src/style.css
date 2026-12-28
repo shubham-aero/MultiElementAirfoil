@@ -364,3 +364,102 @@ tr[data-vpoint]{cursor:pointer}
   nav button{font-size:clamp(.68rem,2.72vw,.83rem);padding-inline:2px;flex:auto}
   #transonic .tabs button{font-size:.76rem;padding-inline:7px}
 }
+
+/* Inverse design and constrained geometry search */
+.dsActive #lowFlow,.dsActive .runbox{display:none}
+.dsActive #settings{padding-bottom:16px}
+#dsRestore{margin:0 auto 12px;flex-wrap:wrap;max-width:1900px}
+#dsRestore button{background:white}
+.dsActive #notice{position:sticky;top:0;z-index:5;box-shadow:0 4px 10px #10244212}
+#design{grid-template-columns:minmax(0,1fr)}
+.dsHead,.dsRow,.dsAction{flex-wrap:wrap}
+.dsHead .seg{max-width:100%;overflow:auto}
+.dsPad{padding:17px 20px;min-width:0}
+.dsPad h2{font-size:1.03rem}
+.dsPad .row>select{width:auto;max-width:100%}
+.dsPad label,.dsPad select,.dsPad input,.dsPad textarea{max-width:100%;min-width:0}
+.dsPad select,.dsPad textarea{width:100%}
+.dsPad .smallprint{line-height:1.5}
+.dsPad p{margin-top:9px}
+.dsSetup,.dsTools,.dsCondition,.dsVar{display:grid;align-items:end;gap:10px}
+.dsSetup{grid-template-columns:repeat(auto-fit,minmax(138px,1fr));padding-bottom:13px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.dsSetup .primary{min-height:36px}
+.dsCondition{grid-template-columns:26px repeat(5,minmax(75px,1fr)) 30px;margin-bottom:5px}
+.dsCondition:has(> :nth-child(5):last-child){grid-template-columns:26px repeat(3,minmax(75px,1fr)) 30px}
+.dsCondition b{color:var(--blue);font-size:.84rem;padding-bottom:9px}
+.dsCondition .plain,.dsVar .plain{padding:9px 7px}
+#dsBar{width:100%;height:6px;accent-color:var(--blue)}
+.dsRow>.text{padding:6px 0}
+.dsTargetGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(216px,29%);gap:20px;margin:9px 0 12px}
+.dsTools{grid-template-columns:1fr .9fr 1.6fr;margin-bottom:14px}
+#dsText{resize:vertical;min-height:210px;font-size:.82rem;line-height:1.67;background:#f8fafc;white-space:pre;display:block}
+#dsText[aria-invalid=true]{border-color:#cb5137}
+#dsEditor,#dsChart{height:clamp(205px,27vh,360px)}
+.dsVarList{margin-top:12px}
+.dsVar{grid-template-columns:1fr 1.18fr .86fr .62fr .62fr 30px;margin-bottom:9px}
+.dsVar:not(:first-child) label{font-size:0}
+.dsVar:not(:first-child) input,.dsVar:not(:first-child) select{margin-top:0}
+.dsUnit{display:block;font-size:.855rem;padding-bottom:9px;color:var(--muted)}
+#dsLimits summary{font-size:1rem;cursor:pointer;font-weight:600}
+#dsBounds .forms{grid-template-columns:repeat(auto-fit,minmax(156px,1fr))}
+#dsResult{scroll-margin-top:6px}
+#dsResult:empty{display:none}
+#dsResult .warn,#dsResult .bad{margin-top:11px}
+.dsGeom{display:block;width:100%;max-height:245px;margin:13px 0 9px;background:#f7faff;border-radius:9px;border:1px solid var(--line)}
+.dsMetrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:14px 0 5px;border-block:1px solid var(--line);padding:11px 0}
+.dsMetrics div{padding-inline:13px;border-left:1px solid var(--line)}
+.dsMetrics div:first-child{padding-left:0;border:0}
+.dsMetrics div:first-child strong{color:var(--blue)}
+.dsMetrics span,.dsMetrics small{display:block;color:var(--muted);font-size:.8rem}
+.dsMetrics strong{display:block;font-size:clamp(1.08rem,1.6vw,1.55rem);letter-spacing:-.4px;font-weight:620;font-variant-numeric:tabular-nums}
+.dsAction{margin:14px 0 6px}
+.dsTabs{height:48px;border-bottom:1px solid var(--line);margin:9px 0 15px}
+.dsLog{max-height:385px;overflow:auto}
+.dsLog .tablewrap{overflow:visible}
+.dsLog td{padding:4px 9px}
+.dsLog td:last-child{white-space:normal;min-width:230px;text-align:left;font-size:.8rem}
+@media(max-width:1120px){
+ .dsPad{padding:15px}
+ .dsSetup{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+ .dsTargetGrid{gap:12px;grid-template-columns:minmax(0,1fr) 190px}
+ .dsTools{grid-template-columns:1fr 1fr}
+ .dsTools label:last-child{grid-column:span 2}
+ .dsVar{grid-template-columns:1fr 1.1fr .9fr .65fr .65fr 26px;gap:7px}
+ .dsMetrics{grid-template-columns:repeat(auto-fit,minmax(116px,1fr));row-gap:12px}
+ .dsCondition{gap:6px}
+}
+@media(max-width:940px){
+ .dsTargetGrid{grid-template-columns:1fr}
+ .dsTools{grid-template-columns:1fr .95fr 1.5fr}
+ .dsTools label:last-child{grid-column:auto}
+ #dsText{min-height:120px;height:152px}
+ .dsVar{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding:8px 0 4px}
+ .dsVar:not(:first-child) label{font-size:.875rem}
+ .dsVar:not(:first-child) input,.dsVar:not(:first-child) select{margin-top:5px}
+ .dsCondition{grid-template-columns:26px repeat(3,minmax(0,1fr))}
+ .dsCondition label:nth-child(5){grid-column:2}
+ .dsHead .seg button{padding:7px;font-size:.82rem}
+}
+@media(max-width:810px){
+ #dsResult{scroll-margin-top:105px}
+ .dsActive #notice{top:100px}
+ .dsPad{padding:12px}
+}
+@media(max-width:560px){
+ .dsHead .seg{display:grid;grid-template-columns:1fr 1.3fr .9fr;gap:2px;width:100%}
+ .dsHead .seg button{font-size:.78rem;white-space:normal;line-height:1.28;padding:5px}
+ .dsCondition,.dsCondition:has(> :nth-child(5):last-child){grid-template-columns:22px repeat(2,minmax(0,1fr));gap:7px}
+ .dsCondition label:nth-child(4),.dsCondition label:nth-child(6){grid-column:2}
+ .dsCondition label:nth-child(5){grid-column:3}
+ .dsMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dsMetrics div:nth-child(odd){padding-left:0;border:none}
+ .dsTools{grid-template-columns:1fr 1fr}
+ .dsTools label:last-child{grid-column:span 2}
+ .dsVar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dsAction>div{width:100%}
+ .dsPad .dsAction button{font-size:.82rem;padding-inline:9px}
+ .dsSetup{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.dsHead .seg button{flex:0 1 auto;min-width:max-content}
+#dsFine:not(:empty){margin-top:12px;line-height:1.65}
+@media(max-width:560px){.dsHead .seg button{min-width:0}}

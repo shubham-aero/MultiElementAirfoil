@@ -32,7 +32,7 @@ const paths={
 function icon(name,s=18){return '<svg aria-hidden="true" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" stroke="currentColor" fill="'+(['play','pause'].includes(name)?'currentColor':'none')+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'}
 function icons(){all('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i,['down','right'].includes(i.dataset.i)?15:18))}
 icons();
-let c=F.preset(),preset='three',r=null,pin=null,polar=null,reference=null,study=null,inv=null,active=-1,trim=false,goal=1.5,tab='analysis',plot='cp',view='speed',design='rig',blVar='cf',dirty=true,task='',timing=0,selected=-1,importNotes=[];
+let c=F.preset(),preset='three',r=null,pin=null,polar=null,reference=null,study=null,active=-1,trim=false,goal=1.5,tab='analysis',plot='cp',view='speed',design='inverse',blVar='cf',dirty=true,task='',timing=0,selected=-1,importNotes=[];
 const source=['core','algorithms','worker'].map(id=>$(id).textContent).join('\n');
 const workerURL=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
 let worker=null,fieldWorker=null,req=0,ftoken=0,debounce,toastTimer,fieldTimer,updateTimer;
@@ -42,17 +42,19 @@ $('close').onclick=()=>$('dialog').close();
 function msg(text,kind='info',cancel=false){
   const e=$('notice');e.hidden=!text;e.className='row '+kind;
   e.innerHTML=text?'<span>'+esc(text)+'</span>'+(cancel?'<button id="cancel">Cancel</button>':''):'';
-  if(cancel)$('cancel').onclick=()=>{if(task==='euler'){abort();msg('Euler calculation cancelled.');return}abort();msg(dirty?'Inputs have changed. Run the analysis to refresh results.':'')};
+  if(cancel)$('cancel').onclick=()=>{if(dsJob(task)){abort();msg('Design calculation cancelled.');return}if(task==='euler'){abort();msg('Euler calculation cancelled.');return}abort();msg(dirty?'Inputs have changed. Run the analysis to refresh results.':'')};
 }
 function abort(){
   clearTimeout(debounce);req++;if(worker&&task){worker.terminate();worker=null}
+  if(dsJob(task))dsBusy(false);
   if(task==='euler')txBusy(false);
   task='';$('run').disabled=false;
 }
 function compute(type,o,done,config=c){
-  abort();task=type;const id=++req,start=performance.now(),title=({euler:'Solving Euler flow',solve:'Solving flow',sweep:'Computing polar',viscousPolar:'Computing viscous polars',rigStudy:'Evaluating rigging',inverse:'Matching pressure',compare:'Solving comparison'})[type];
+  abort();task=type;const id=++req,start=performance.now(),title=({designCheck:'Checking resolution',designRun:'Searching designs',readTargets:'Reading pressures',euler:'Solving Euler flow',solve:'Solving flow',sweep:'Computing polar',viscousPolar:'Computing viscous polars',rigStudy:'Evaluating rigging',inverse:'Matching pressure',compare:'Solving comparison'})[type];
   const fail=e=>{abort();$('fieldStatus').hidden=true;msg(e,'bad');if(type==='solve'){dirty=true;r=null;renderAnalysis();draw()}};
   $('run').disabled=true;
+  if(dsJob(type))dsBusy(true);
   if(type==='euler')txBusy(true);
   if(type!=='solve')msg(title+'…','info',true);
   try{
@@ -60,8 +62,9 @@ function compute(type,o,done,config=c){
     worker.onerror=e=>fail(e.message||'Local worker failed. Open the downloaded HTML directly in a current browser.');
     worker.onmessage=ev=>{
       const d=ev.data;if(d.id!==id||req!==id)return;
-      if(d.progress!=null){if(type==='euler'){txProgress(d);return}msg(title+' · '+Math.round(d.progress*100)+'%','info',true);return}
+      if(d.progress!=null){if(dsJob(type)){dsProgress(d);return}if(type==='euler'){txProgress(d);return}msg(title+' · '+Math.round(d.progress*100)+'%','info',true);return}
       if(d.error)return fail(d.error);
+      if(dsJob(type))dsBusy(false);
       if(type==='euler')txBusy(false);
       task='';$('run').disabled=false;msg('');done(d.result,performance.now()-start);
     };
@@ -77,14 +80,15 @@ function solve(){
     timing=ms;c.alpha=d.alpha;r=d;dirty=false;$('fieldStatus').hidden=true;
     if(trim)conditions();
     renderAnalysis();
-    if(tab==='analysis'){draw();requestField()}else if(tab==='design'&&design==='inv'&&!inv)inverseView();
+    if(tab==='analysis'){draw();requestField()}else if(tab==='design'&&design==='inverse')dsAutofill();
   });
 }
 function changed(geom=false,fit=false){
-  abort();dirty=true;invalidateField();r=null;polar=null;study=null;inv=null;selected=-1;
+  abort();dirty=true;invalidateField();r=null;polar=null;study=null;dsReset(!fit);selected=-1;
   if(geom){preset='custom';$('config').value=preset}
   if(fit)camera=null;
   resetViscous();txReset(fit&&!geom);
+  if(tab==='design'&&design!=='rig'){msg('');designView();return}
   if(tab==='transonic'){msg('');txView();return}
   if(tab==='viscous')viscousView(false);
   else if(tab!=='analysis')activate('analysis');
@@ -95,7 +99,7 @@ function changed(geom=false,fit=false){
 function apply(z,keepPolar=false,keepViscous=false){
   txReset(true);if(!keepViscous)resetViscous();
   abort();invalidateField();c=copy(z);trim=false;active=-1;preset='custom';dirty=true;r=null;camera=null;
-  if(!keepPolar){polar=null;polarIdx=-1}study=null;inv=null;
+  if(!keepPolar){polar=null;polarIdx=-1}study=null;dsReset();
   controls();activate('analysis');if(task!=='solve')solve();
 }
 function opt(values,sel){return values.map(t=>'<option value="'+esc(t[0])+'" '+(String(t[0])===String(sel)?'selected':'')+'>'+esc(t[1])+'</option>').join('')}

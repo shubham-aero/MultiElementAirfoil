@@ -11,7 +11,7 @@ function lineChart(id,series,opt={}){
   const tip=el.nextElementSibling,points=series.flatMap(s=>s.data.filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)));
   const dataX=points.map(p=>p.x),dataY=points.map(p=>p.y);
   const x0=Math.min(...dataX),x1=Math.max(...dataX),y0=Math.min(...dataY),y1=Math.max(...dataY);
-  let hover=null,coords=[];
+  let hover=null,coords=[],editor=null,limits=null;
   function paint(){
     const d=dims(el);if(!d)return;
     const {g,w,h}=d;g.clearRect(0,0,w,h);
@@ -25,6 +25,7 @@ function lineChart(id,series,opt={}){
       return {mi:mi*step,ma:ma*step,list,dec:Math.max(0,-Math.floor(Math.log10(step)+1e-8))};
     }
     const tx=ticks(opt.xmin??x0,opt.xmax??x1,Math.max(3,w/92)),ty=ticks(opt.ymin??y0,opt.ymax??y1,Math.max(3,h/45));
+    limits={top,bottom,min:ty.mi,max:ty.ma};
     const X=x=>left+(x-tx.mi)/(tx.ma-tx.mi)*(right-left);
     const Y=y=>opt.flip?top+(y-ty.mi)/(ty.ma-ty.mi)*(bottom-top):bottom-(y-ty.mi)/(ty.ma-ty.mi)*(bottom-top);
     coords=[];
@@ -48,7 +49,7 @@ function lineChart(id,series,opt={}){
       for(const p of s.data){
         if(!Number.isFinite(p.y)||!Number.isFinite(p.x)){first=true;continue}
         const x=X(p.x),y=Y(p.y);
-        if(first){g.moveTo(x,y);first=false}else g.lineTo(x,y);
+        if(first||s.scatter){g.moveTo(x,y);first=false}else g.lineTo(x,y);
         coords.push({x,y,p,s});
       }
       g.stroke();g.setLineDash([]);
@@ -69,7 +70,22 @@ function lineChart(id,series,opt={}){
     for(let k of coords){const v=(k.x-x)**2+(k.y-y)**2;if(v<ds){ds=v;q=k}}
     return q;
   };
+  if(opt.onDrag){
+    el.style.touchAction='none';el.style.cursor='ns-resize';
+    el.onpointerdown=e=>{
+      const b=el.getBoundingClientRect();
+      const q=coords.filter(a=>a.s.editable).map(a=>({...a,dist:Math.hypot(a.x+b.left-e.clientX,a.y+b.top-e.clientY)})).sort((a,b)=>a.dist-b.dist)[0];
+      if(!q||q.dist>20)return;
+      editor={p:q.p,limits};el.setPointerCapture(e.pointerId);tip.hidden=true;hover=null;
+    };
+    el.onpointercancel=el.onpointerup=()=>{if(editor){editor=null;paint()}};
+  }
   el.onpointermove=e=>{
+    if(editor){
+      const {p,limits:{min,max,top,bottom}}=editor;
+      const v=(e.clientY-el.getBoundingClientRect().top-top)/(bottom-top);
+      p.y=opt.onDrag(p.idx,min+(max-min)*(opt.flip?v:1-v));paint();return;
+    }
     const q=nearest(e);if(!q)return;
     hover=q;paint();tip.hidden=false;
     tip.innerHTML='<strong>'+esc(q.s.label)+'</strong><br>'+esc(opt.x||'x / c')+' '+fmt(q.p.x,opt.xdigits||4)+' &nbsp; '+esc(opt.y||'Cₚ')+' '+fmt(q.p.y,opt.digits||4)+(q.p.note?'<br>'+esc(q.p.note):'');

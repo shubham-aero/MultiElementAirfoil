@@ -76,3 +76,38 @@ for(const [name,config,options] of [
   putCSV(name+'.csv',Euler.table(study));
   putCSV(name+'_shocks.csv',Euler.table(study,'shocks'));
 }
+
+// Reproducible design projects and trial archives for offline use.
+const D=require('./design.js');
+function designCase(name,config,designStudy){
+  write(name+'.json',JSON.stringify({format:'MultiElementAirfoil/1',config,trim:false,goal:1,
+    activeStudy:'design',designStudy},null,2)+'\n');
+  const result=D.run(config,designStudy);
+  if(result.best<=0)throw Error('Design example has no improving trial '+name);
+  const best=result.rows[result.best];
+  putCSV(name+'_trials.csv',D.table(result));
+  if(designStudy.mode==='inverse')putCSV(name+'_pressures.csv',D.pressures(result,result.best));
+  const check=D.checkResolution(config,designStudy,best.b);
+  const report=[['panels','trial','feasible','objective','CL','CD','Cm','LD','notes']];
+  for(const [n,rows] of [[config.n,[result.rows[0],best]],[check.n,check.rows]]){
+    rows.forEach((a,i)=>report.push([n,i?result.best:0,a.feasible,a.value,a.cl,a.cd,a.cm,a.ld,a.reasons.concat(a.flags).join(' ')]));
+  }
+  putCSV(name+'_check.csv',report);
+  write(name+'_candidate.json',JSON.stringify({format:'MultiElementAirfoil/1',config:D.candidate(result,result.best),
+    trim:false,goal:1,activeStudy:'analysis'},null,2)+'\n');
+}
+{
+  const c=F.preset('single'),o=D.defaults(c,'inverse');
+  o.variables=[D.variable(c,0,'U',.26),D.variable(c,0,'L',.49),D.variable(c,0,'B',.73)];
+  o.points.push({...o.points[0],value:1,weight:2,re:1.5e6});
+  const target=D.build(c,o,[.25,-.17,.1]);
+  o.targets=o.points.flatMap((p,point)=>['U','L'].map(side=>({k:0,point,side,
+    rows:[.06,.12,.23,.33,.51,.67,.8,.94].map(x=>[x,0,x===.33?3:1])})));
+  o.targets=D.read(target,o);
+  putCSV('Inverse_target.csv',[['x_local','Cp','weight'],...o.targets[0].rows]);
+  designCase('Inverse_two_points',c,o);
+}
+{
+  const c=F.preset('three'),o=D.defaults(c,'optimise');
+  designCase('Optimise_slat_main_flap',c,o);
+}
