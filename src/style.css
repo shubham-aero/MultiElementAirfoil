@@ -291,3 +291,76 @@ tr[data-vpoint]{cursor:pointer}
   .vGrid{grid-template-columns:minmax(0,1fr)}
   .vGrid .vAngles{grid-column:auto}
 }
+
+/* Transonic workbench */
+.txActive #settings,.txActive #lowFlow,.txActive .runbox{display:none}
+#txInfo{padding:20px;border-top:1px solid var(--line)}
+#txInfo p{margin-top:8px}
+#transonic,#txOutput{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:1900px;margin:auto;width:100%}
+#txOutput{scroll-margin-top:15px}
+.txPad{padding:16px 19px}
+#txForm{display:grid;grid-template-columns:1.45fr 1.2fr .8fr .8fr 1fr .8fr auto;align-items:end;gap:11px;margin:13px 0 10px}
+#txForm label,#txForm select{min-width:0;width:100%}
+#txForm button{min-height:36px}
+.txPad .row,.txSummary,.txMapFoot,.txToolbar{flex-wrap:wrap}
+.txSummary,.txMapFoot{font-size:.84rem;color:var(--muted);margin:0 3px;gap:6px}
+.txSummary b,.txGuide h2{color:var(--ink)}
+.txSummary button{padding-block:1px}
+.txSummary label{display:flex;align-items:center;gap:9px}
+.txBadge{background:#e8f0fd;color:#1850b9;font-size:.79rem;font-weight:600;padding:5px 10px;border-radius:7px}
+.txBadge.ok{color:#08634f;background:#dcf5ee}
+.txBadge.caution{color:#8d460f;background:#ffeed6}
+.txPreview,.txPlot{overflow:hidden;position:relative}
+#txMap{display:block;width:100%;height:clamp(285px,40vh,585px);touch-action:none;cursor:crosshair;background:#102a49}
+.txPreview #txMap{height:clamp(235px,32vh,430px);cursor:auto;touch-action:auto}
+.txCaption{background:#102a49;color:#c9dfef;font-size:.85rem;padding:0 16px 15px}
+.txGuide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;font-size:.87rem;color:var(--muted)}
+.txGuide h2{margin-bottom:7px}
+.txToolbar{padding:9px 14px}
+.txToolbar label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.txToolbar input{accent-color:var(--blue)}
+.txToolbar button{padding:6px 9px}
+.txMapFoot{padding:9px 12px;font-variant-numeric:tabular-nums}
+.txLimit{line-height:1.55;margin-inline:4px}
+#txDetail .chart{margin-top:8px;height:clamp(215px,29vh,435px)}
+#txDetail p,#txDetail .tablewrap{margin-top:12px}
+#txDetail .txSelected{background:#edf4ff}
+#txDetail .legend{flex:1;min-width:180px}
+#txDetail .row select,.txToolbar select{width:auto;max-width:100%}
+#menu{max-height:calc(100dvh - 88px);overflow:auto}
+@media(max-width:1450px){
+  header{gap:18px}nav{gap:3px}nav button{padding-inline:10px;gap:6px}
+  #txForm{grid-template-columns:1.42fr 1.18fr .85fr .85fr 1.1fr .88fr auto;gap:8px}
+}
+@media(max-width:1300px){
+  header{gap:10px}.brand{width:auto;font-size:1.12rem}.tools{gap:6px}
+  nav button{padding-inline:8px}
+  #txForm{grid-template-columns:1.3fr 1fr 1fr 1fr}
+}
+@media(max-width:1190px){nav button svg{display:none}.tools button span{display:none}#project svg:last-child,#export svg:last-child{display:none}}
+@media(max-width:1000px){
+  nav{gap:1px}nav button{font-size:.84rem;padding-inline:7px}
+  .txGuide{grid-template-columns:1fr;gap:14px}.txPad{padding:14px}
+  #txForm{grid-template-columns:1.35fr 1fr 1fr}
+  #transonic .metric .label span{display:none}
+  #transonic .metric strong{font-size:1.14rem}
+}
+@media(max-width:920px){
+  header{flex-wrap:wrap;padding:6px 12px 0;align-content:space-between}
+  :root{--head:100px}
+  nav{order:5;width:100%;height:44px;justify-content:space-between}
+  nav button{flex:1}
+}
+@media(max-width:810px){#txOutput{scroll-margin-top:108px}#transonic,#txOutput{gap:10px}}
+@media(max-width:620px){
+  #txForm{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #txForm button{grid-column:span 2}
+  #transonic .metric{padding:0 4px;text-align:center}
+  #transonic .metric strong{font-size:clamp(.83rem,3.22vw,1.1rem);letter-spacing:-.2px}
+  #transonic h1{font-size:1.17rem}.txBadge{padding:4px 7px;font-size:.72rem}
+  .txMapFoot{min-height:65px}.txToolbar{padding:9px;gap:6px}
+  .txToolbar .row{order:4;width:100%;justify-content:space-around}
+  .txPreview #txMap{height:180px}#txDetail .legend{gap:7px}
+  nav button{font-size:clamp(.68rem,2.72vw,.83rem);padding-inline:2px;flex:auto}
+  #transonic .tabs button{font-size:.76rem;padding-inline:7px}
+}

@@ -61,3 +61,18 @@ for(const [alpha,cl,cd] of refs){
     cd,f.cd?100*(f.cd/cd-1):null,f.interaction.iterations,f.interaction.defect,[...f.warnings,...f.cautions,...f.notes].join(' ')]);
 }
 putCSV('TMR0012_viscous.csv',comparison);
+
+// The Euler study has independent free-stream inputs. Keep the panel case usable.
+const Euler=require('./euler.js');
+for(const [name,config,options] of [
+  ['Transonic_NACA0012',F.preset('symmetric'),{mach:.8,alpha:1.25,level:1,sweep:false,end:.84,increment:.02}],
+  ['Transonic_three',F.preset('three'),{mach:.6,alpha:0,level:0,sweep:true,end:.68,increment:.04}]
+]){
+  const transonic={...options,demo:false,steps:2600};
+  write(name+'.json',JSON.stringify({format:'MultiElementAirfoil/1',config,trim:false,goal:1,
+    activeStudy:'transonic',transonic},null,2)+'\n');
+  const study=Euler.run(config,transonic);
+  if(!study.cases.every(a=>a.converged))throw Error('Example did not converge '+name);
+  putCSV(name+'.csv',Euler.table(study));
+  putCSV(name+'_shocks.csv',Euler.table(study,'shocks'));
+}

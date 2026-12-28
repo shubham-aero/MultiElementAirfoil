@@ -89,16 +89,23 @@ function loadProject(t){
   const err=F.inspect(F.geometry(p.config)).errors;if(err.length)throw Error(err[0]);
   importNotes=Array.isArray(p.importNotes)?p.importNotes.slice(0,6).map(String):[];pin=null;reference=null;
   if(p.viscousPolar)S.viscousPlan(p.config,p.viscousPolar);
+  if(p.transonic)txValidate(p.transonic,p.config);
   apply(p.config);
   if(p.viscousPolar){visSaved=p.viscousPolar;activate('viscous');toast('Viscous polar inputs restored. Run the sweep to regenerate results.')}
   if(p.trim&&Number.isFinite(p.goal)&&Math.abs(p.goal)<=6){trim=true;goal=p.goal;conditions();solve()}
+  if(p.transonic){
+    txSaved=p.transonic;
+    if(p.activeStudy==='transonic'){activate('transonic');toast('Transonic inputs restored. Run the solver to regenerate results.')}
+  }
 }
 function saveProject(){
   F.check(c);
   const err=F.inspect(F.geometry(c)).errors;if(err.length)throw Error(err[0]);
   const viscousPolar=tab==='viscous'&&$('vSetup')?visInputs():visSaved;
   if(viscousPolar)S.viscousPlan(c,viscousPolar);
-  saveFile('MultiElementAirfoil_project.json',JSON.stringify({format:'MultiElementAirfoil/1',config:c,trim,goal,importNotes,viscousPolar},null,2),'application/json');
+  const transonic=tab==='transonic'?txInputs():txSaved;
+  if(transonic)txValidate(transonic,c);
+  saveFile('MultiElementAirfoil_project.json',JSON.stringify({format:'MultiElementAirfoil/1',config:c,trim,goal,importNotes,viscousPolar,transonic,activeStudy:tab},null,2),'application/json');
 }
 function exportProfile(){
   modal('Export a profile',select('datElt','Element',elementOptions(),active>=0?active:0)+'<p>Exports the panelled section with unit local chord, before translation and rotation. The full assembly is available in blade format.</p><button class="primary" id="getDAT">Save DAT</button>');
@@ -117,21 +124,23 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('menu').hidden=tru
 $('chartExport').onclick=surfaceCSV;
 $('import').onclick=()=>importDialog();
 $('project').onclick=()=>menu($('project'),[['folder','Open project',()=>chooseFile('.json',loadProject)],['save','Save project JSON',saveProject],['upload','Import coordinates',()=>importDialog()],['help','Methods and help',()=>help()]]);
-$('export').onclick=()=>menu($('export'),[
+$('export').onclick=()=>menu($('export'),tab==='transonic'?txExports():[
   ['table','Surface and BL · CSV',surfaceCSV,!r],['layers','Element loads · CSV',loadsCSV,!r],['flow','Visible field · CSV',fieldCSV,!mesh||!r],
   ['chart','Polar · CSV',polarCSV,!polar],['chart','Viscous polars · CSV',viscousCSV,!visStudy],['design','Rigging study · CSV',studyCSV,!study],['photo','Flow view · PNG',picture,!r||tab!=='analysis'||(!mesh&&view!=='geom')],
   ['download','Element profile · DAT',exportProfile],['download','Assembly · blade',()=>saveFile('blade.MultiElementAirfoil',F.blade(c))]]);
 function help(){
   modal('MultiElementAirfoil · Methods and help',
-    '<div class="info" style="margin-top:14px">This independent low-speed model supports preliminary comparisons. It has no dependency on MIT MSES. All calculations and files stay in your browser.</div>'+
+    '<div class="info" style="margin-top:14px">These independent models support preliminary comparisons. It has no dependency on MIT MSES. All calculations and files stay in your browser.</div>'+
     '<h3>Set up a case</h3><p>Choose a preset or import coordinates. Click a section name to change its NACA code, chord, leading edge, deflection, trips or shape. You can drag any element. Drag the background to pan, use the wheel to zoom and select the ruler to measure slots. Use the fit button to recentre.</p>'+
     '<p>All coordinates and loads use a fixed reference chord of 1. The example sections are illustrative. Deflection is positive trailing-edge down. Set the moment centre in Solver settings. Re is in millions. A trip at 1 permits natural transition.</p>'+
     '<h3>Compare and design</h3><p>Pin a case for a pressure overlay. In Element loads, select the main element alone and use Solve and pin to quantify the combined change due to the slat and flap. In Polars, select a sweep and click a point to open it in Analysis. Choose Design to vary gap and deflection together or edit target pressures on a surface. Use Project to save and restore inputs. Export results separately as CSV, DAT, blade or PNG.</p>'+
     '<h3>Viscous polars</h3><p>Enter angles and up to five Reynolds numbers in millions. Compare free transition with trips on each surface. The simplified e<sup>N</sup> model accumulates an amplification envelope until Ncrit. A lower threshold tends to move transition upstream. Michel uses a local Reynolds-number criterion. A trip or laminar separation can trigger earlier transition. Click a curve or row to inspect the corresponding element stations, then open the point in Analysis.</p>'+
     '<p>Iterative mode feeds the change in boundary-layer mass deficit back through a source sheet. One-way mode keeps pressure fixed. Unconverged points have no drag or L/D estimate. Inspect flags before interpreting a curve. The surface table can still show the last iterate for diagnosis.</p>'+
-    '<h3>Flow model</h3><p>Linear-strength vortex panels enforce no penetration and one Kutta condition per element. Pressure integration supplies lift and nose-up moment. Nonzero Mach applies a Kármán-Tsien pressure correction. The velocity view is incompressible. Colours saturate at the displayed limits. Tracers illustrate a steady velocity field.</p>'+
+    '<h3>Transonic flow and shock prediction</h3><p>Choose your assembly or the NACA 0012 benchmark. The Euler solver uses independent Mach, incidence and mesh settings. Select a Mach sweep to compare points on one mesh. The white sonic line bounds locally supersonic regions. Shock markers indicate sharp surface compressions near Mach 1 crossings. Review pressure jumps, convergence and grid sensitivity. Wheel to zoom, drag to pan, and use Export for the full field or surface data.</p>'+
+    '<p>Euler pressure drag includes numerical dissipation. Slip walls exclude viscous drag and shock-induced separation. Reynolds number, boundary layers and trips apply only to the low-speed studies. A steady calculation cannot predict buffet.</p>'+
+    '<h3>Low-speed flow model</h3><p>Linear-strength vortex panels enforce no penetration and one Kutta condition per element. Pressure integration supplies lift and nose-up moment. Nonzero Mach applies a Kármán-Tsien pressure correction. The velocity view is incompressible. Colours saturate at the displayed limits. Tracers illustrate a steady velocity field.</p>'+
     '<p>Boundary layers are marched from the stagnation region with Thwaites and Head integral methods. The current transition model, trips or laminar separation trigger transition. Immediate turbulent reattachment after laminar separation is assumed. Estimated profile drag sums Squire-Young extrapolations near the trailing edges. The last 1.5% of each chord is omitted. Turbulent separation at or beyond 95% uses the last attached point. Earlier separation suppresses total drag and L/D.</p>'+
-    '<div class="warn">Displacement feedback is approximate. The model omits wake mixing, resolved bubbles, stall, shocks, full stability analysis and a coupled Euler solution. Check panel sensitivity and compare high-lift results with measurements or higher-fidelity CFD.</div>'+
+    '<div class="warn">Displacement feedback is approximate. The low-speed model omits wake mixing, resolved bubbles, stall, shocks, full stability analysis and a coupled Euler solution. Check panel sensitivity and compare high-lift results with measurements or higher-fidelity CFD.</div>'+
     '<h3>Numerical checks and limits</h3><p>The incompressible, 220-panel symmetric Joukowski test at 5° gave C<sub>L</sub> = 0.59749 against the analytic 0.59740. The three-element example at Mach 0 gave 1.67788 and 1.67771 with 100 and 160 panels per element.</p>'+
     '<p>In one-way mode with Michel transition, for the <a target="_blank" rel="noopener" href="https://tmbwg.github.io/turbmodels/naca0012_val.html">TMR modified NACA 0012</a> at Mach 0.15, Re = 6 million and trips at 1%, lift was 12.3% higher at 10° and 19.2% higher at 15° than the <a target="_blank" rel="noopener" href="https://tmbwg.github.io/turbmodels/naca0012_val_sa.html">CFL3D Spalart-Allmaras results</a>. This is a single-section comparison. There is no experimental multi-element calibration.</p>'+
     '<h3>Further reading</h3><p><a target="_blank" rel="noopener" href="https://www.engapplets.vt.edu/fluids/vpm/vpminfo.html">Vortex panels</a> · <a target="_blank" rel="noopener" href="https://elth.ucv.ro/fisiere/anale/2011/14.pdf">Integral boundary layers</a> · <a target="_blank" rel="noopener" href="https://www.iag.uni-stuttgart.de/dateien/pdf/arbeitsgruppe-laminarwindkanal/stab96.pdf">Amplification envelope</a> · <a target="_blank" rel="noopener" href="https://web.mit.edu/drela/Public/web/mses/mses.pdf">MSES file conventions</a>. These optional links require internet access.</p>');

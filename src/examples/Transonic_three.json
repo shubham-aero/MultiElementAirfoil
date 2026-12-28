@@ -1,0 +1,63 @@
+{
+  "format": "MultiElementAirfoil/1",
+  "config": {
+    "elements": [
+      {
+        "name": "Slat",
+        "code": "4412",
+        "chord": 0.165,
+        "x": -0.136,
+        "y": -0.018,
+        "angle": -24,
+        "tripU": 1,
+        "tripL": 1,
+        "shape": [],
+        "custom": null
+      },
+      {
+        "name": "Main",
+        "code": "2412",
+        "chord": 0.76,
+        "x": 0,
+        "y": 0,
+        "angle": 0,
+        "tripU": 1,
+        "tripL": 1,
+        "shape": [],
+        "custom": null
+      },
+      {
+        "name": "Flap",
+        "code": "2412",
+        "chord": 0.265,
+        "x": 0.738,
+        "y": -0.037,
+        "angle": 15,
+        "tripU": 1,
+        "tripL": 1,
+        "shape": [],
+        "custom": null
+      }
+    ],
+    "alpha": 3,
+    "re": 2000000,
+    "mach": 0.12,
+    "n": 100,
+    "viscous": true,
+    "refX": 0.25,
+    "refY": 0
+  },
+  "trim": false,
+  "goal": 1,
+  "activeStudy": "transonic",
+  "transonic": {
+    "mach": 0.6,
+    "alpha": 0,
+    "level": 0,
+    "sweep": true,
+    "end": 0.68,
+    "increment": 0.04,
+    "demo": false,
+    "steps": 2600
+  }
+}

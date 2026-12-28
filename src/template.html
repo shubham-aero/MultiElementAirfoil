@@ -11,7 +11,7 @@
 <header>
   <button id="mobile" class="plain" title="Show or hide setup"><i data-i="sliders"></i></button>
   <div class="brand"><svg width="40" height="36" viewBox="0 0 44 36" aria-hidden="true"><path fill="#215cf5" d="M1 20Q3 -2 43 6Q25 7 11 17Q5 22 1 20Z"/><path d="M2 24Q7 26 16 19Q28 10 43 10Q29 14 20 23Q8 33 2 24" fill="#168af8"/><path fill="#19b8ca" d="M7 31Q14 33 24 24Q32 17 42 15Q32 20 25 28Q14 37 7 31"/></svg>MultiElementAirfoil</div>
-  <nav id="nav"><button data-tab="analysis" class="active"><i data-i="flow"></i>Analysis</button><button data-tab="polars"><i data-i="chart"></i>Polars</button><button data-tab="viscous"><i data-i="layers"></i>Viscous polars</button><button data-tab="design"><i data-i="design"></i>Design</button></nav>
+  <nav id="nav"><button data-tab="analysis" class="active"><i data-i="flow"></i>Analysis</button><button data-tab="polars"><i data-i="chart"></i>Polars</button><button data-tab="viscous"><i data-i="layers"></i>Viscous polars</button><button data-tab="transonic"><i data-i="shock"></i>Transonic</button><button data-tab="design"><i data-i="design"></i>Design</button></nav>
   <div class="tools">
     <button class="plain" id="help" title="Methods and help"><i data-i="help"></i></button>
     <button id="project" class="plain"><i data-i="folder"></i><span>Project</span><i data-i="down"></i></button>
@@ -25,14 +25,14 @@
     <select id="config" aria-label="Airfoil configuration"><option value="single">Single element</option><option value="symmetric">Single · NACA 0012</option><option value="two">Two elements</option><option value="three" selected>Three elements</option><option value="four">Four elements</option><option value="custom" disabled>Custom geometry</option></select>
     <div id="elements"></div><button class="text" id="add"><i data-i="plus"></i>Add element</button>
     </section>
-    <section><h2><i data-i="sliders"></i>Flow conditions</h2>
+    <section id="lowFlow"><h2><i data-i="sliders"></i>Flow conditions</h2>
     <div class="seg small" id="mode"><button class="active" data-trim="false">Fixed α</button><button data-trim="true">Target C<sub>L</sub></button></div>
     <div id="conditions"></div>
     </section>
     <section id="settings"><button class="plain row wide" id="settingsToggle" aria-expanded="false"><h2><i data-i="settings"></i>Solver settings</h2><i data-i="down"></i></button>
     <div id="advanced" hidden></div><p class="muted smallprint" id="summary"></p></section>
   </div>
-  <div class="runbox"><div class="row"><label class="switch"><input type="checkbox" id="live" checked><span></span>Auto-run</label><button class="plain" id="reset"><i data-i="reset"></i>Reset</button></div>
+  <div id="txInfo" hidden></div><div class="runbox"><div class="row"><label class="switch"><input type="checkbox" id="live" checked><span></span>Auto-run</label><button class="plain" id="reset"><i data-i="reset"></i>Reset</button></div>
     <button id="run" class="primary wide"><i data-i="play"></i>Run analysis</button>
   </div>
 </aside>
@@ -65,7 +65,7 @@
     </div>
     <div id="statusbar"></div>
   </div>
-  <div id="polars" hidden></div><div id="viscous" hidden></div><div id="design" hidden></div>
+  <div id="polars" hidden></div><div id="viscous" hidden></div><div id="transonic" hidden></div><div id="design" hidden></div>
 </main>
 </div>
 <div id="menu" hidden></div>

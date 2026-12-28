@@ -7,6 +7,7 @@ const raw=(x,n=5)=>+x.toFixed(n);
 const colors=['#008f91','#2864ec','#e36b23','#a450c5','#c44769','#668c20'];
 const color=(k,config=c)=>colors[config.elements.length===1?1:config.elements[0]?.name==='Main'?(k+1)%6:k%6];
 const paths={
+  shock:'M2 7h8l4-4v6h8M2 12h8l4-2v4h8M2 17h8l4 4v-5h8',
   flow:'M2 7C9 9 10 2 22 5M2 12C10 15 12 6 22 10M2 17C11 20 14 12 22 15',
   layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
   sliders:'M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M8 4v4h4V4zM14 10v4h4v-4zM6 16v4h4v-4z',
@@ -41,24 +42,27 @@ $('close').onclick=()=>$('dialog').close();
 function msg(text,kind='info',cancel=false){
   const e=$('notice');e.hidden=!text;e.className='row '+kind;
   e.innerHTML=text?'<span>'+esc(text)+'</span>'+(cancel?'<button id="cancel">Cancel</button>':''):'';
-  if(cancel)$('cancel').onclick=()=>{abort();msg(dirty?'Inputs have changed. Run the analysis to refresh results.':'')};
+  if(cancel)$('cancel').onclick=()=>{if(task==='euler'){abort();msg('Euler calculation cancelled.');return}abort();msg(dirty?'Inputs have changed. Run the analysis to refresh results.':'')};
 }
 function abort(){
   clearTimeout(debounce);req++;if(worker&&task){worker.terminate();worker=null}
+  if(task==='euler')txBusy(false);
   task='';$('run').disabled=false;
 }
 function compute(type,o,done,config=c){
-  abort();task=type;const id=++req,start=performance.now(),title=({solve:'Solving flow',sweep:'Computing polar',viscousPolar:'Computing viscous polars',rigStudy:'Evaluating rigging',inverse:'Matching pressure',compare:'Solving comparison'})[type];
+  abort();task=type;const id=++req,start=performance.now(),title=({euler:'Solving Euler flow',solve:'Solving flow',sweep:'Computing polar',viscousPolar:'Computing viscous polars',rigStudy:'Evaluating rigging',inverse:'Matching pressure',compare:'Solving comparison'})[type];
   const fail=e=>{abort();$('fieldStatus').hidden=true;msg(e,'bad');if(type==='solve'){dirty=true;r=null;renderAnalysis();draw()}};
   $('run').disabled=true;
+  if(type==='euler')txBusy(true);
   if(type!=='solve')msg(title+'…','info',true);
   try{
     if(!worker)worker=new Worker(workerURL);
     worker.onerror=e=>fail(e.message||'Local worker failed. Open the downloaded HTML directly in a current browser.');
     worker.onmessage=ev=>{
       const d=ev.data;if(d.id!==id||req!==id)return;
-      if(d.progress!=null){msg(title+' · '+Math.round(d.progress*100)+'%','info',true);return}
+      if(d.progress!=null){if(type==='euler'){txProgress(d);return}msg(title+' · '+Math.round(d.progress*100)+'%','info',true);return}
       if(d.error)return fail(d.error);
+      if(type==='euler')txBusy(false);
       task='';$('run').disabled=false;msg('');done(d.result,performance.now()-start);
     };
     worker.postMessage({task:type==='compare'?'solve':type,c:config,id,o});
@@ -80,7 +84,8 @@ function changed(geom=false,fit=false){
   abort();dirty=true;invalidateField();r=null;polar=null;study=null;inv=null;selected=-1;
   if(geom){preset='custom';$('config').value=preset}
   if(fit)camera=null;
-  resetViscous();
+  resetViscous();txReset(fit&&!geom);
+  if(tab==='transonic'){msg('');txView();return}
   if(tab==='viscous')viscousView(false);
   else if(tab!=='analysis')activate('analysis');
   renderAnalysis();draw();
@@ -88,10 +93,10 @@ function changed(geom=false,fit=false){
   else msg('Inputs have changed. Run the analysis to refresh results.');
 }
 function apply(z,keepPolar=false,keepViscous=false){
-  if(!keepViscous)resetViscous();
+  txReset(true);if(!keepViscous)resetViscous();
   abort();invalidateField();c=copy(z);trim=false;active=-1;preset='custom';dirty=true;r=null;camera=null;
   if(!keepPolar){polar=null;polarIdx=-1}study=null;inv=null;
-  controls();activate('analysis');solve();
+  controls();activate('analysis');if(task!=='solve')solve();
 }
 function opt(values,sel){return values.map(t=>'<option value="'+esc(t[0])+'" '+(String(t[0])===String(sel)?'selected':'')+'>'+esc(t[1])+'</option>').join('')}
 function select(id,label,values,sel){return '<label>'+label+'<select id="'+id+'">'+opt(values,sel)+'</select></label>'}

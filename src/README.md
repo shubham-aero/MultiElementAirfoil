@@ -1,12 +1,60 @@
 # MultiElementAirfoil
 
-MultiElementAirfoil is a self-contained, two-dimensional airfoil workbench for comparing low-speed sections, slats and slotted flaps. It includes an independent potential-flow solver and an integral boundary-layer estimate. There is no MIT code, binary, licence dependency, server or package installation.
+MultiElementAirfoil is a self-contained, two-dimensional airfoil workbench for comparing single sections, slats and slotted flaps. It includes a low-speed panel solver with integral boundary layers and a separate compressible Euler solver for transonic flow. There is no MIT code, binary, licence dependency, server or package installation.
 
 ## Run it
 
 Open `dist/index.html` from the unzipped source directly in a current desktop browser with JavaScript enabled. The separate standalone HTML download contains the same application. The app uses local Web Workers for solves. A document preview or a locked-down browser that blocks JavaScript or blob workers may prevent execution.
 
 All cases run locally. The only external links are optional references in Help. Save an input case with **Project > Save project JSON** before closing the tab. The app does not autosave. Pinned comparisons and study results live in memory. Export tables separately.
+
+## Transonic flow and shock prediction
+
+Select **Transonic** to solve the steady, two-dimensional compressible Euler equations on the current assembly. **NACA 0012 test** temporarily substitutes a unit symmetric section with a quarter-chord reference. **Current assembly** brings back the editor geometry. Set incidence, Mach and mesh density here. The low-speed Mach setting, panel count, Reynolds number and boundary-layer controls do not set Euler flow conditions. The moment centre for the current assembly comes from **Analysis > Solver settings**.
+
+1. Start with the NACA 0012 test at M∞ = 0.80, α = 1.25°, Standard mesh and 2,600 steps. Click **Run Euler**. Inspect the white M = 1 contour, then switch from Mach to Cp, total pressure ratio or density gradient. Scroll to zoom, drag to pan, hover to probe, and toggle the mesh.
+2. Read **Shocks** for upper and lower local x/c, sample spacing, pre- and post-compression Mach, static pressure ratio and ΔCp. The headline position is the largest ΔCp among the current candidates. Check the element and side when comparing operating points. Click a marker label to open the table. **Surface** overlays the upper and lower traces. Markers on traces use the downstream endpoint of the steepest edge.
+3. Review **Convergence**, then rerun with a finer mesh. A small residual indicates that the discrete equations have settled. Shock strength, location and small pressure drag can still depend on mesh spacing and the outer boundary.
+4. Try the three-element preset at M∞ = 0.64, α = 0° on Quick. In **Mach sweep**, enter 0.60 to 0.68 in steps of 0.04. Click a row or point to inspect its field. Each Mach point starts independently on the same mesh. Sweeps can descend, take 2 to 21 points, and stop at the last step inside the interval. Supported inputs are 0.35 ≤ M∞ ≤ 0.95 and −15° ≤ α ≤ 15°. Large deflections and narrow passages can produce unrealistic attached flow, poor mesh quality or failure to converge.
+5. **Export** provides CSV files for the full sweep, shock candidates, element loads, surface nodes and residual histories. The selected field is available as an ASCII unstructured triangular VTK file for ParaView and as a PNG view. **Project** stores inputs, including the geometry choice. The field is recomputed on demand.
+
+Ready-to-run studies are in [Transonic_NACA0012.json](examples/Transonic_NACA0012.json) and [Transonic_three.json](examples/Transonic_three.json). Their CSV files contain computed values. These cases test numerical behaviour. No experimental multi-element transonic validation has been performed.
+
+### Euler formulation and interpretation
+
+The implementation in `euler.js` uses an ideal gas with γ = 1.4, density scaled by ρ∞, velocity by a∞, and pressure by ρ∞ a∞². The far field fixes the free-stream state at a radius of 14 assembly spans in the section plane, using the larger of the horizontal and vertical extents. Solid surfaces carry slip-wall pressure fluxes. The wall sampling tightens at the nose, trailing edge and narrow gaps. The mesher inserts points into a Delaunay triangulation, removes solid interiors, smooths interior points and checks that every prescribed boundary edge survives. The four mesh levels target 44, 76, 120 and 176 intervals per side on the longest element before local refinement.
+
+The conservative state advances by vertex-centred finite volumes on median duals. Roe fluxes use an acoustic entropy fix. A first-order startup blends into weighted least-squares reconstruction with pressure-jump limiting. Lower-upper symmetric Gauss-Seidel sweeps accelerate local pseudo-time stepping. Local updates are reduced when density or pressure leaves the numerical safeguards. The scaled RMS combines the mass and momentum residuals with 0.4 times the energy residual, each scaled by the local sum of spectral radii. The stopping criterion is RMS below 10⁻⁶ at or after step 160, checked every 20 steps and at the requested limit. If the limit is reached without convergence, inspect the diagnostic iterate and history. The summary and load exports withhold performance and shock estimates. Failed sweep points retain an explanation.
+
+Cp = (p − p∞) / (½ ρ∞ V∞²). The pressure force is integrated over each wall and resolved perpendicular and parallel to the free stream. All elements share the assembly reference chord. Cm is nose-up positive. CD,p includes wave effects and numerical dissipation. It is neither a pure wave-drag coefficient nor total viscous drag. The total pressure plot shows local Pt/Pt∞ from the ideal-gas stagnation relation. The density-gradient display uses log₁₀(1 + |∇ρ|) on each triangle in reference coordinates. Colour scales saturate at the displayed limits.
+
+Surface scanning proceeds from the leading edge toward the trailing edge on both branches. A detector looks near each downward sonic crossing for a concentrated pressure rise. It requires at least two supersonic samples, forward flow at the jump samples, M₁ ≥ 1.04, M₂ < 1, a Mach drop above 0.065, p₂/p₁ > 1.075 and a single-edge rise above 1.7%. The peak pressure gradient must exceed 1.19 times the neighbourhood mean. The reported local x/c is the steepest edge midpoint. Neighbouring monotone samples supply the jump estimates. Weak flags indicate M₁ < 1.13 or an edge pressure rise below 5%. These thresholds are implementation choices. Smooth recompression can give a weak candidate. A pocket ending at the last node does not establish a shock. Off-body waves are visible in the fields but the table reports wall intersections only.
+
+The Euler and boundary-layer models run independently. There is no shock-induced separation, viscous shock interaction, transition response, stall or buffet model in this mode. The method is intended for exploratory comparisons. It does not reproduce full MSES capability.
+
+### NACA 0012 numerical comparison
+
+| Mesh at M∞ 0.80, α 1.25° | Nodes | CL | CD,p | Upper shock x/c |
+| --- | ---: | ---: | ---: | ---: |
+| Quick | 1,541 | 0.3402 | 0.02299 | 0.617 |
+| Standard | 2,091 | 0.3407 | 0.02213 | 0.625 |
+| Fine | 2,817 | 0.3368 | 0.02156 | 0.626 |
+
+For orientation, [Nogueira et al., Table 2](https://juanesgroup.mit.edu/lcueto/pubs?action=AttachFile&do=get&target=nogueira_etal_cmame2_2010.pdf#page=10) give reference coefficients CL = 0.347 and CD = 0.02221. [Aerospace 10(3), 267, section 4.2](https://www.mdpi.com/2226-4310/10/3/267) describes an upper shock near x/c = 0.64 and a weaker lower shock. This implementation uses a closed trailing edge, finite outer boundary, and its own grids and pressure-jump detector. These comparisons check order of magnitude and location for one inviscid case. Refinement alone does not guarantee monotonically improving agreement.
+
+For scripted studies, run the following from the source directory.
+
+```js
+const F = require('./solver.js')
+const E = require('./euler.js')
+const study = E.run(F.preset('three'), {
+  mach: 0.60, end: 0.68, increment: 0.04, sweep: true,
+  alpha: 0, steps: 2600, level: 0
+})
+console.table(E.table(study, 'summary'))
+console.table(E.table(study, 'shocks'))
+require('node:fs').writeFileSync('field.vtk', E.vtk(study.geom, study.cases[1]))
+```
 
 ## First high-lift study
 
@@ -42,7 +90,7 @@ Single-point analysis retains the economical one-way Michel calculation by defau
 | Angle | Positive incidence gives the oncoming velocity a positive y component in body coordinates. A positive element deflection rotates its trailing edge down about its leading edge. |
 | Gap | Smallest Euclidean distance between the two panelled contours, as a percentage of reference chord. The automatic setter places a downstream element below an upstream trailing edge or an upstream element above a downstream nose. Use manual coordinates for other arrangements. |
 | Overlap | Upstream trailing-edge x minus downstream leading-edge x. A positive value means longitudinal overlap. A gap sweep holds overlap fixed and vice versa. Deflection sweeps alone hold the leading-edge position fixed. |
-| Re and Mach | Re uses the reference chord and is entered in millions. The Mach input has a 0 to 0.6 numerical range. Use low-speed, subcritical conditions and inspect warnings. Zero Mach switches off the pressure correction. |
+| Re and Mach | Re uses the reference chord and is entered in millions. The low-speed Mach input has a 0 to 0.6 numerical range. Use low-speed, subcritical conditions and inspect warnings. Zero Mach switches off the pressure correction. |
 | Force reference | Sectional CL and estimated CD use dynamic pressure times the common chord. Cm uses dynamic pressure times chord squared, with nose-up positive. Default moment point is (0.25, 0). The per-element LE moment column uses that element’s leading edge and the same reference chord. |
 | Target CL | Solves for incidence on the attached-flow branch within ±25°. A converged numerical target can be physically unattainable. Geometry studies use the resulting fixed incidence unless the swept variable is target CL. |
 | Transition | Trip x/c is local to the element. Setting it to 1 leaves transition free. An earlier natural trigger takes precedence. The boundary-layer chart uses assembly x/c, while the event table reports local positions. |
@@ -77,7 +125,7 @@ The simplified envelope uses equations 1 to 4 of the Stuttgart reference below. 
 
 The source update starts with relaxation 0.35 and reduces it on a growing residual, bounded below by 0.13. Success requires the maximum unrelaxed change in σ/V∞ to fall below 0.0005 after at least two updates. The default limit is 32 checks. Unusable stagnation points, excessive slopes, sonic flow and exhaustion of the iteration budget interrupt the iteration. Incomplete points carry a reason and are omitted from performance curves. High-incidence results remain uncertain even after numerical convergence. Recheck with finer panels and compare the event locations as well as CL and CD.
 
-These methods support preliminary low-speed comparisons. The model lacks resolved wakes and a wake displacement sheet, rigorous viscous interaction through slots, shear contributions to lift and moment, full stability analysis, shock resolution, resolved separation bubbles and a post-stall model. The friction integral is a separate diagnostic and should not be added to profile drag. The solver cannot predict maximum lift or reproduce full MSES capability. Compare high-lift designs with appropriate CFD and measurements before making design decisions.
+These methods support preliminary low-speed comparisons. The low-speed model lacks resolved wakes and a wake displacement sheet, rigorous viscous interaction through slots, shear contributions to lift and moment, full stability analysis, shock resolution, resolved separation bubbles and a post-stall model. The friction integral is a separate diagnostic and should not be added to profile drag. The solver cannot predict maximum lift or reproduce full MSES capability. Compare high-lift designs with appropriate CFD and measurements before making design decisions.
 
 ## Reproducible checks
 

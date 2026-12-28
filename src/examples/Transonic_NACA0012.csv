@@ -1,0 +1,2 @@
+"Mach_inf","alpha_deg","level","nodes","ref_x","ref_y","status","step","scaled_RMS","CL","CD_pressure","Cm","peak_Mach","peak_wall_Mach","pockets","candidates","strongest_element","side","shock_x_local","pressure_ratio"
+0.8,1.25,1,2091,0.25,0,"converged",1200,9.98180203438829e-7,0.3406987357771629,0.0221320540020754,-0.037353924374347855,1.3916230354719936,1.3916230354719936,2,2,"Main","Upper",0.6248863568127274,2.0430427250780525

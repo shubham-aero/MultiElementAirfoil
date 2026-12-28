@@ -71,4 +71,19 @@ PASS | Failed points retain messages and omit polar coefficients |
 PASS | Sweep rejects invalid Re, run size and trips | 
 PASS | Multi-element sweep exports six branch rows per point | 
 PASS | Standalone Web Worker reproduces the viscous study | 
-73 tests, 0 failures. These are numerical checks, not wind-tunnel validation.
+PASS | Euler residual convergence and progress | 1200 steps RMS 9.982e-7
+PASS | NACA 0012 Euler at Mach 0.8, 1.25 deg vs published coefficients | 0.3406987 0.0221321
+PASS | Upper compression near x/c 0.64 | 0.6248864 p2/p1 2.0430427
+PASS | Weaker lower compression is labelled separately | 0.3371721
+PASS | Finite states, positive pressure and density, free-stream normalisation | 
+PASS | Local chord orientation and unchanged panel case | 
+PASS | NACA 0012 Standard to Fine refinement | 0.3368174 0.0215605 x/c 0.6262015
+PASS | Subcritical symmetric section has no shock | -0.0000521 0.0009225
+PASS | Three-element main upper shock at Mach 0.64 | 0.7316234
+PASS | All pressure loads add to the assembly in reference coordinates | 
+PASS | Descending sweep retains diagnostics and suppresses unconverged loads and candidates | 
+PASS | Euler CSV columns and populated rows | 
+PASS | Unstructured VTK topology and nodal data | 
+PASS | Mesh, operating bounds and sweep-size guards | 
+PASS | Bundled Euler worker agrees with direct module at step limit | 
+88 tests, 0 failures. These are numerical checks, not wind-tunnel validation.

@@ -158,4 +158,45 @@ const vGroup=S.viscousPolar(multi,{...vo,mode:'natural',re:[2e6],start:3,end:4,s
 check(vGroup.rows[0].parts.length===3&&near(vGroup.rows[0].cl,mj.cl)&&S.viscousTable(vGroup).length===13,'Multi-element sweep exports six branch rows per point');
 mock.onmessage({data:{id:3,task:'viscousPolar',c:visc,o:vo}});
 check(mock.output.result?.rows.length===vs.rows.length&&near(mock.output.result.rows.at(-1).cd,candidate.cd),'Standalone Web Worker reproduces the viscous study');
+// Independent Euler checks, including the standalone worker and export schemas.
+{
+  const E=require('./euler.js'),foil=F.preset('symmetric'),three=F.preset('three');
+  const o={mach:.8,alpha:1.25,level:1,steps:2600},original=JSON.stringify(foil);
+  const fractions=[],study=E.run(foil,o,(i,n)=>fractions.push(i/n)),{geom:g,cases:[p]}=study;
+  const up=p.events.find(e=>e.side==='Upper'),low=p.events.find(e=>e.side==='Lower');
+  check(p.converged&&p.norm<1e-6&&p.step>=160&&fractions.at(-1)===1&&fractions.every((u,i)=>!i||u>=fractions[i-1]),
+    'Euler residual convergence and progress',p.step+' steps RMS '+p.norm.toExponential(3));
+  check(Math.abs(p.cl-.347)<.02&&Math.abs(p.cdp-.02221)<.002,'NACA 0012 Euler at Mach 0.8, 1.25 deg vs published coefficients',nice(p.cl)+' '+nice(p.cdp));
+  check(up?.u>.58&&up.u<.68&&up.m1>1&&up.m2<1&&up.ratio>1.4&&up.dcp>0&&up.width<.02&&p.strongest===up,
+    'Upper compression near x/c 0.64',nice(up?.u)+' p2/p1 '+nice(up?.ratio));
+  check(low?.status==='Weak candidate'&&low.u<up.u&&low.ratio<up.ratio,'Weaker lower compression is labelled separately',nice(low?.u));
+  check([p.cp,p.M,p.pt,p.P,p.U,p.V,p.D].every(a=>a.length===g.x.length&&a.every(Number.isFinite))&&
+    p.D.every(d=>d>0)&&p.P.every(v=>v>0)&&near(p.pt[g.nw],1)&&near(p.M[g.nw],o.mach)&&near(p.cp[g.nw],0),
+    'Finite states, positive pressure and density, free-stream normalisation');
+  check(JSON.stringify(foil)===original&&p.surfaces.every(s=>s.row[0].u<.001&&s.row.at(-1).u>.999),'Local chord orientation and unchanged panel case');
+  const fine=E.run(foil,{...o,level:2}).cases[0];
+  check(fine.converged&&Math.abs(fine.strongest.u-up.u)<.025&&Math.abs(fine.cl-p.cl)<.02&&Math.abs(fine.cdp-p.cdp)<.002,
+    'NACA 0012 Standard to Fine refinement',nice(fine.cl)+' '+nice(fine.cdp)+' x/c '+nice(fine.strongest?.u));
+  const sub=E.run(foil,{...o,mach:.5,alpha:0,level:0}).cases[0];
+  check(sub.converged&&Math.abs(sub.cl)<.003&&Math.abs(sub.cdp)<.003&&sub.peak<1&&!sub.events.length&&!sub.pockets.length,
+    'Subcritical symmetric section has no shock',nice(sub.cl)+' '+nice(sub.cdp));
+  const set=E.run(three,{...o,level:0,alpha:0,mach:.64}),q=set.cases[0];
+  check(q.converged&&q.loads.length===3&&q.surfaces.length===6&&q.strongest?.k===1&&q.strongest?.side==='Upper'&&q.strongest?.u>.65&&q.strongest?.u<.82,
+    'Three-element main upper shock at Mach 0.64',nice(q.strongest?.u));
+  check(['cl','cdp','cm'].every(k=>near(q[k],q.loads.reduce((s,d)=>s+d[k],0))),'All pressure loads add to the assembly in reference coordinates');
+  const incomplete=E.run(foil,{...o,steps:100,level:0,sweep:true,end:.78,increment:.02});
+  check(incomplete.cases.length===2&&incomplete.cases[1].mach===.78&&incomplete.cases.every(a=>!a.converged&&!a.events.length&&a.history?.length)
+    &&E.table(incomplete).slice(1).every(a=>a[9]==null)&&E.table(incomplete,'loads').length===1,'Descending sweep retains diagnostics and suppresses unconverged loads and candidates');
+  check(['summary','loads','surfaces','shocks','history'].every(k=>{const rows=E.table(study,k);return rows.length>1&&rows.every(row=>row.length===rows[0].length)}),
+    'Euler CSV columns and populated rows');
+  const vtk=E.vtk(g,p);
+  check(vtk.includes('CELLS '+g.tri.length/3+' '+g.tri.length/3*4)&&vtk.includes('POINT_DATA '+g.x.length)&&vtk.includes('VECTORS velocity_ainf')&&!/NaN|undefined/.test(vtk),
+    'Unstructured VTK topology and nodal data');
+  const overlap=F.preset('two');overlap.elements[1]={...overlap.elements[0]};
+  check(rejects(()=>E.run(overlap,o))&&rejects(()=>E.plan(foil,{...o,mach:1}))&&rejects(()=>E.plan(foil,{...o,sweep:true,end:.9,increment:.001}))
+    &&rejects(()=>E.plan(foil,{...o,alpha:16}))&&rejects(()=>E.plan(foil,{...o,level:-1})),'Mesh, operating bounds and sweep-size guards');
+  mock.onmessage({data:{id:4,task:'euler',c:foil,o:{...o,steps:100,level:0}}});
+  const last=mock.output.result?.cases[0];
+  check(!last?.converged&&near(last?.norm,incomplete.cases[0].norm)&&!!last?.history,'Bundled Euler worker agrees with direct module at step limit');
+}
 console.log(n+' tests, '+bad+' failures. These are numerical checks, not wind-tunnel validation.');process.exitCode=bad?1:0;

@@ -1,0 +1,39 @@
+{
+  "format": "MultiElementAirfoil/1",
+  "config": {
+    "elements": [
+      {
+        "name": "Main",
+        "code": "0012",
+        "chord": 1,
+        "x": 0,
+        "y": 0,
+        "angle": 0,
+        "tripU": 1,
+        "tripL": 1,
+        "shape": [],
+        "custom": null
+      }
+    ],
+    "alpha": 3,
+    "re": 2000000,
+    "mach": 0.12,
+    "n": 100,
+    "viscous": true,
+    "refX": 0.25,
+    "refY": 0
+  },
+  "trim": false,
+  "goal": 1,
+  "activeStudy": "transonic",
+  "transonic": {
+    "mach": 0.8,
+    "alpha": 1.25,
+    "level": 1,
+    "sweep": false,
+    "end": 0.84,
+    "increment": 0.02,
+    "demo": false,
+    "steps": 2600
+  }
+}

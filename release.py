@@ -26,7 +26,7 @@ def publish():
     (docs / 'index.html').write_bytes(html)
     (docs / '.nojekyll').write_bytes(b'')
     files = [SRC / f for f in ('README.md', 'app.js', 'build.py', 'charts.js',
-             'examples.js', 'experiments.js', 'files.js', 'scene.js', 'solver.js',
+             'euler.js', 'transonic.js', 'examples.js', 'experiments.js', 'files.js', 'scene.js', 'solver.js',
              'start.js', 'studies.js', 'style.css', 'template.html', 'verification.txt',
              'verify.js', 'viscous.js', 'worker.js', 'dist/index.html')]
     files += sorted(f for f in (SRC / 'examples').iterdir()
