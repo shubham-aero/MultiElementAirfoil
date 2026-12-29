@@ -2,7 +2,7 @@
 
 [**Open the interactive airfoil tool**](https://shubham-aero.github.io/MultiElementAirfoil/) · [Offline HTML](https://github.com/shubham-aero/MultiElementAirfoil/raw/refs/heads/main/MultiElementAirfoil.html) · [Source ZIP](https://github.com/shubham-aero/MultiElementAirfoil/raw/refs/heads/main/MultiElementAirfoil_Source.zip)
 
-MultiElementAirfoil runs single-section and multi-element airfoil studies in your browser. Start with a NACA section or a slat, main and flap assembly, or import your own coordinates. The independent solver runs locally. Save the HTML and open it directly for offline use.
+MultiElementAirfoil is an interactive tool for analysing and designing single- and multi-element airfoils. Open it online through GitHub Pages or download the standalone HTML file to work offline. Both versions run the same solver in your browser. You can study slats and flaps, generate viscous polars, estimate transonic shock locations, fit airfoil shapes to target pressure distributions and optimise geometry.
 
 ## Inverse design and geometry optimisation
 
